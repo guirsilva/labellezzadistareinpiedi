@@ -4,33 +4,11 @@ import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { ItalyBrazilRoute } from "./italy-brazil-route";
 
 type ItalyBrazilProps = {
   content: Dictionary["home"]["italyBrazil"];
 };
-
-/** Ponte decorativa entre dois pontos (Itália ↔ Brasil). */
-function Bridge() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 320 120"
-      fill="none"
-      className="w-full max-w-md text-gold"
-    >
-      <path
-        d="M20 100 C 90 0, 230 0, 300 100"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeDasharray="4 6"
-      />
-      <circle cx="20" cy="100" r="9" className="fill-sage" />
-      <circle cx="20" cy="100" r="3" className="fill-cream" />
-      <circle cx="300" cy="100" r="9" className="fill-sage" />
-      <circle cx="300" cy="100" r="3" className="fill-cream" />
-    </svg>
-  );
-}
 
 export function ItalyBrazil({ content }: ItalyBrazilProps) {
   return (
@@ -45,7 +23,7 @@ export function ItalyBrazil({ content }: ItalyBrazilProps) {
           <p className="font-heading text-2xl leading-snug text-gold italic sm:text-3xl">
             <Phrases text={content.lead} />
           </p>
-          <Bridge />
+          <ItalyBrazilRoute className="max-w-lg" />
         </Reveal>
         <Reveal delay={120}>
           <Prose
