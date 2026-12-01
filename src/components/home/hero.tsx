@@ -45,7 +45,7 @@ export function Hero({ locale, hero }: HeroProps) {
         </div>
 
         <div className="hidden animate-reveal [animation-delay:150ms] lg:col-span-4 lg:block">
-          <ProsthesisTilt className="mx-auto h-[30rem] w-full max-w-xs xl:h-[34rem]" />
+          <ProsthesisTilt className="mx-auto h-[24rem] w-full max-w-[16rem] xl:h-[27rem]" />
         </div>
       </div>
     </section>
