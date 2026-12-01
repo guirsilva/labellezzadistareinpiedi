@@ -1,5 +1,14 @@
-import { BadgeCheckIcon } from "lucide-react";
-import { BulletList } from "@/components/shared/bullet-list";
+import {
+  ActivityIcon,
+  BadgeCheckIcon,
+  Building2Icon,
+  FootprintsIcon,
+  type LucideIcon,
+  PackageIcon,
+  ShieldCheckIcon,
+  StethoscopeIcon,
+  WrenchIcon,
+} from "lucide-react";
 import { CtaGroup } from "@/components/shared/cta-group";
 import { Prose } from "@/components/shared/prose";
 import { Reveal } from "@/components/shared/reveal";
@@ -9,6 +18,14 @@ import { StepList } from "@/components/shared/step-list";
 import { href } from "@/i18n/config";
 import { getDictionary, resolveLocale } from "@/i18n/dictionaries";
 import { buildPageMetadata, type LangParams } from "@/i18n/metadata";
+
+/** Ícones decorativos, na ordem da lista: próteses, componentes, etapas, reabilitação. */
+const resourceIcons: LucideIcon[] = [
+  FootprintsIcon,
+  WrenchIcon,
+  StethoscopeIcon,
+  ActivityIcon,
+];
 
 export function generateMetadata({ params }: LangParams) {
   return buildPageMetadata(params, "transparency");
@@ -75,30 +92,85 @@ export default async function TransparencyPage({ params }: LangParams) {
 
       {/* Recursos + clínicas */}
       <Section tone="sand" width="wide">
-        <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
-          <Reveal className="flex flex-col gap-6">
+        {/* Como os recursos são utilizados */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="flex flex-col gap-5 lg:col-span-5">
             <SectionHeading
               title={resources.title}
-              className="[&_h2]:text-3xl sm:[&_h2]:text-4xl lg:[&_h2]:text-4xl"
+              className="[&_h2]:text-3xl sm:[&_h2]:text-4xl lg:[&_h2]:text-[2.75rem]"
             />
             <Prose
               paragraphs={resources.paragraphs}
+              size="lg"
               className="text-forest/85"
             />
-            <BulletList
-              items={resources.list}
-              className="rounded-2xl bg-card p-5 font-heading text-lg text-forest sm:p-6"
-            />
-            <Prose paragraphs={resources.after} className="text-forest/85" />
           </Reveal>
 
-          <Reveal delay={120} className="flex flex-col gap-6">
+          <div className="flex flex-col gap-5 lg:col-span-7">
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {resources.list.map((item, index) => {
+                const Icon = resourceIcons[index] ?? PackageIcon;
+                return (
+                  <li key={item}>
+                    <Reveal
+                      delay={index * 90}
+                      className="flex h-full items-center gap-4 rounded-2xl border border-border bg-card px-5 py-4 transition-colors hover:border-sage/60"
+                    >
+                      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sage/15 text-forest">
+                        <Icon aria-hidden="true" className="size-5" />
+                      </span>
+                      <span className="font-heading text-lg leading-snug text-forest first-letter:uppercase">
+                        {item}
+                      </span>
+                    </Reveal>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <Reveal
+              delay={120}
+              className="flex gap-4 rounded-3xl bg-forest p-6 text-cream sm:gap-5 sm:p-8"
+            >
+              <ShieldCheckIcon
+                aria-hidden="true"
+                className="mt-1 size-6 shrink-0 text-gold"
+              />
+              <div className="flex flex-col gap-3 leading-relaxed">
+                {resources.after.map((paragraph, index) => (
+                  <p
+                    key={paragraph}
+                    className={
+                      index === 0
+                        ? "font-heading text-xl leading-snug text-cream"
+                        : "text-cream/85"
+                    }
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+              </div>
+            </Reveal>
+          </div>
+        </div>
+
+        {/* Onde os atendimentos acontecem */}
+        <div className="mt-16 grid gap-8 border-t border-forest/15 pt-14 sm:mt-20 sm:pt-16 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
             <SectionHeading
               title={where.title}
-              className="[&_h2]:text-3xl sm:[&_h2]:text-4xl lg:[&_h2]:text-4xl"
+              className="[&_h2]:text-3xl sm:[&_h2]:text-4xl lg:[&_h2]:text-[2.75rem]"
             />
-            <p className="leading-relaxed text-forest/85">{where.intro}</p>
-            <p className="rounded-2xl border border-sage/40 bg-card px-5 py-6 text-center font-heading text-2xl text-forest sm:text-3xl">
+          </Reveal>
+          <Reveal delay={120} className="flex flex-col gap-5 lg:col-span-7">
+            <p className="text-lg leading-relaxed text-forest/85 sm:text-xl">
+              {where.intro}
+            </p>
+            <p className="inline-flex items-center gap-2 self-start rounded-full border border-sage/50 bg-card px-4 py-2 font-label text-sm font-semibold tracking-[0.12em] text-forest uppercase">
+              <Building2Icon
+                aria-hidden="true"
+                className="size-4 shrink-0 text-sage"
+              />
               {where.clinics}
             </p>
             <Prose paragraphs={where.paragraphs} className="text-forest/85" />

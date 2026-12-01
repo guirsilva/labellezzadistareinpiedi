@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CtaGroup } from "@/components/shared/cta-group";
 import { ImagePlaceholder } from "@/components/shared/image-placeholder";
 import { Prose } from "@/components/shared/prose";
@@ -9,6 +10,14 @@ import { getDictionary, resolveLocale } from "@/i18n/dictionaries";
 import { buildPageMetadata, type LangParams } from "@/i18n/metadata";
 import { format } from "@/lib/format";
 import { cn } from "@/lib/utils";
+
+/** Fotos por nome (como aparece no texto). Quem não tem foto mantém o placeholder. */
+const photos: Record<string, string | undefined> = {
+  Juliana: "/images/stories/juliana.jpg",
+  Isabela: "/images/stories/isabela.jpg",
+  Malu: "/images/stories/malu.jpg",
+  Raiely: "/images/stories/raiely.jpg",
+};
 
 export function generateMetadata({ params }: LangParams) {
   return buildPageMetadata(params, "stories");
@@ -52,11 +61,23 @@ export default async function StoriesPage({ params }: LangParams) {
                       reversed && "md:order-2 md:col-start-8",
                     )}
                   >
-                    <ImagePlaceholder
-                      label={format(ui.photoOf, { name: person.name })}
-                      ratio="4 / 5"
-                      className="mx-auto max-w-sm md:max-w-none"
-                    />
+                    {photos[person.name] ? (
+                      <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl bg-placeholder md:max-w-none">
+                        <Image
+                          src={photos[person.name] as string}
+                          alt={format(ui.photoOf, { name: person.name })}
+                          fill
+                          sizes="(min-width: 768px) 40vw, (min-width: 640px) 384px, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    ) : (
+                      <ImagePlaceholder
+                        label={format(ui.photoOf, { name: person.name })}
+                        ratio="4 / 5"
+                        className="mx-auto max-w-sm md:max-w-none"
+                      />
+                    )}
                   </Reveal>
                   <Reveal
                     delay={120}

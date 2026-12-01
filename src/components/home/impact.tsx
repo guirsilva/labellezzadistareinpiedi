@@ -1,3 +1,4 @@
+import { Phrases } from "@/components/shared/phrases";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -14,7 +15,7 @@ export function Impact({ content }: ImpactProps) {
         <Reveal className="flex flex-col gap-6 lg:col-span-6">
           <SectionHeading id="impacto" title={content.title} tone="dark" />
           <p className="font-heading text-2xl leading-snug text-cream italic sm:text-3xl">
-            {content.lead}
+            <Phrases text={content.lead} />
           </p>
         </Reveal>
         <Reveal delay={100} className="flex items-end lg:col-span-6">

@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Phrases } from "./phrases";
 
 type SectionHeadingProps = {
   title: string;
@@ -55,7 +56,7 @@ export function SectionHeading({
           tone === "dark" ? "text-cream" : "text-forest",
         )}
       >
-        {title}
+        <Phrases text={title} />
       </Heading>
     </div>
   );

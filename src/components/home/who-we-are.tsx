@@ -1,3 +1,10 @@
+import {
+  FootprintsIcon,
+  KeyRoundIcon,
+  type LucideIcon,
+  MapIcon,
+  SignpostIcon,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import { BulletList } from "@/components/shared/bullet-list";
 import { CtaGroup } from "@/components/shared/cta-group";
@@ -16,6 +23,14 @@ type WhoWeAreProps = {
   content: Dictionary["home"]["whoWeAre"];
   photoOf: string;
 };
+
+/** Ícones decorativos de "A beleza de seguir em frente": escolhas, acesso, autonomia, planos. */
+const beautyIcons: LucideIcon[] = [
+  SignpostIcon,
+  KeyRoundIcon,
+  FootprintsIcon,
+  MapIcon,
+];
 
 /** Bloco editorial: título à esquerda (fixo no desktop), texto à direita. */
 function Chapter({ title, children }: { title: string; children: ReactNode }) {
@@ -123,40 +138,66 @@ export function WhoWeAre({ locale, content, photoOf }: WhoWeAreProps) {
         </div>
       </Section>
 
-      <Section tone="sand" width="prose" aria-labelledby="beleza-seguir">
-        <Reveal className="flex flex-col items-center text-center">
-          <SectionHeading
-            id="beleza-seguir"
-            level="h3"
-            title={beauty.title}
-            align="center"
-            className="[&_h3]:text-3xl sm:[&_h3]:text-5xl"
-          />
-          <Prose
-            paragraphs={beauty.paragraphs}
-            size="lg"
-            className="mt-8 text-forest/85"
-          />
-        </Reveal>
-        <ul className="mt-10 flex flex-col items-center gap-3 text-center">
-          {beauty.list.map((item, index) => (
-            <li key={item}>
-              <Reveal
-                delay={index * 120}
-                className="font-heading text-3xl leading-tight text-forest italic sm:text-4xl"
+      <Section tone="sand" width="wide" aria-labelledby="beleza-seguir">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-5">
+            <SectionHeading
+              id="beleza-seguir"
+              level="h3"
+              title={beauty.title}
+              className="[&_h3]:text-3xl [&_h3]:leading-tight sm:[&_h3]:text-4xl lg:[&_h3]:text-5xl"
+            />
+          </Reveal>
+          <Reveal delay={100} className="flex flex-col gap-4 lg:col-span-7">
+            {beauty.paragraphs.map((paragraph, index) => (
+              <p
+                key={paragraph}
+                className={
+                  index === 0
+                    ? "font-heading text-2xl leading-snug text-forest italic sm:text-3xl"
+                    : "text-lg leading-relaxed text-forest/85 sm:text-xl"
+                }
               >
-                {item}
-              </Reveal>
-            </li>
-          ))}
+                {paragraph}
+              </p>
+            ))}
+          </Reveal>
+        </div>
+
+        <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {beauty.list.map((item, index) => {
+            const Icon = beautyIcons[index] ?? SignpostIcon;
+            return (
+              <li key={item}>
+                <Reveal delay={index * 110} className="h-full">
+                  <article className="group flex h-full flex-col gap-6 rounded-3xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-sage/60 hover:shadow-lg hover:shadow-forest/5">
+                    <div className="flex items-center justify-between">
+                      <span className="flex size-12 items-center justify-center rounded-2xl bg-sage/15 text-forest transition-colors group-hover:bg-sage group-hover:text-cream">
+                        <Icon aria-hidden="true" className="size-6" />
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="font-label text-4xl font-bold text-sage/70"
+                      >
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                    </div>
+                    <p className="mt-auto font-heading text-2xl leading-snug text-forest">
+                      {item}
+                    </p>
+                  </article>
+                </Reveal>
+              </li>
+            );
+          })}
         </ul>
-        <Reveal className="mt-10 flex flex-col items-center gap-10 text-center">
-          <p className="max-w-xl text-lg leading-relaxed text-forest/85 sm:text-xl">
+
+        <Reveal className="mt-14 flex flex-col gap-8 border-t border-forest/15 pt-10 lg:flex-row lg:items-center lg:justify-between lg:gap-16">
+          <p className="max-w-2xl font-heading text-2xl leading-snug text-forest sm:text-3xl">
             {beauty.closing}
           </p>
           <CtaGroup
-            align="center"
-            className="w-full sm:w-auto"
+            className="w-full shrink-0 sm:w-auto"
             ctas={[
               {
                 label: beauty.ctaHelpUs,

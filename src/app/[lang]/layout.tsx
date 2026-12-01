@@ -67,7 +67,8 @@ export default async function LocaleLayout({
             <NavigationTracker />
           </Suspense>
           <Navbar locale={locale} dict={dict} />
-          <main className="relative flex-1">
+          {/* z-10 + fundo próprio: o conteúdo passa por cima do rodapé (ver FooterReveal) */}
+          <main className="relative z-10 flex-1 bg-background md:shadow-[0_28px_40px_-24px_rgb(14_75_52/0.45)]">
             <div className="pointer-events-none absolute inset-x-0 top-0 z-30">
               <div className="mx-auto w-full max-w-7xl px-4 pt-4 sm:px-6 sm:pt-6">
                 <Suspense fallback={null}>

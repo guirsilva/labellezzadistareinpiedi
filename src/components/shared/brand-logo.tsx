@@ -7,26 +7,24 @@ type BrandLogoProps = {
   priority?: boolean;
 };
 
+/** Proporção do PNG recortado (447 × 833). */
+const WIDTH = 447;
+const HEIGHT = 833;
+
 /**
- * Logo em um selo arredondado. O PNG atual tem fundo verde sólido; quando
- * houver uma versão transparente, basta trocar o arquivo em /public/images.
+ * Logo sem fundo (duas figuras). A altura vem de `className` (ex.: `h-12`);
+ * a largura acompanha a proporção do arquivo.
  */
 export function BrandLogo({ alt, className, priority }: BrandLogoProps) {
   return (
-    <span
-      className={cn(
-        "relative block size-11 overflow-hidden rounded-xl ring-1 ring-cream/20 lg:size-12",
-        className,
-      )}
-    >
-      <Image
-        src="/images/logo.png"
-        alt={alt}
-        fill
-        sizes="96px"
-        priority={priority}
-        className="scale-[1.45] object-cover"
-      />
-    </span>
+    <Image
+      src="/images/logo-mark.png"
+      alt={alt}
+      width={WIDTH}
+      height={HEIGHT}
+      priority={priority}
+      sizes="64px"
+      className={cn("block h-11 w-auto lg:h-14", className)}
+    />
   );
 }

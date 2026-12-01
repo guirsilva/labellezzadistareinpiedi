@@ -1,4 +1,5 @@
 import { CtaGroup } from "@/components/shared/cta-group";
+import { Phrases } from "@/components/shared/phrases";
 import { Prose } from "@/components/shared/prose";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
@@ -27,7 +28,7 @@ export function HowWeHelp({ locale, content }: HowWeHelpProps) {
             className="flex flex-col gap-5 lg:sticky lg:top-28"
           >
             <h3 className="font-heading text-2xl leading-snug italic sm:text-3xl">
-              {intro.title}
+              <Phrases text={intro.title} />
             </h3>
             <Prose paragraphs={intro.paragraphs} className="text-forest/85" />
           </Reveal>

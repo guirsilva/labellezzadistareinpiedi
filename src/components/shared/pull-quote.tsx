@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils";
+import { Phrases } from "./phrases";
 
 type PullQuoteProps = {
   text: string;
@@ -26,7 +27,7 @@ export function PullQuote({
           className="absolute top-0 left-6 h-1 w-16 bg-gold sm:left-12"
         />
         <p className="font-heading text-2xl leading-snug italic sm:text-4xl">
-          {text}
+          <Phrases text={text} />
         </p>
       </blockquote>
     );
@@ -35,8 +36,8 @@ export function PullQuote({
     <blockquote
       className={cn("border-l-2 border-gold pl-5 sm:pl-7", className)}
     >
-      <p className="font-heading text-2xl leading-snug text-forest italic sm:text-3xl">
-        {text}
+      <p className="font-heading text-2xl leading-snug text-balance text-forest italic sm:text-3xl">
+        <Phrases text={text} />
       </p>
     </blockquote>
   );

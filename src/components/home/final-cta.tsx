@@ -1,4 +1,5 @@
 import { CtaGroup } from "@/components/shared/cta-group";
+import { Phrases } from "@/components/shared/phrases";
 import { Reveal } from "@/components/shared/reveal";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -23,7 +24,7 @@ export function FinalCta({ locale, content }: FinalCtaProps) {
           id="cta-final"
           className="font-heading text-3xl leading-tight font-medium text-forest sm:text-5xl"
         >
-          {content.title}
+          <Phrases text={content.title} />
         </h2>
         <p className="max-w-2xl text-lg leading-relaxed text-forest/85">
           {content.text}

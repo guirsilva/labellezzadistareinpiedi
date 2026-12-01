@@ -1,3 +1,4 @@
+import { Phrases } from "@/components/shared/phrases";
 import { Prose } from "@/components/shared/prose";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
@@ -42,7 +43,7 @@ export function ItalyBrazil({ content }: ItalyBrazilProps) {
             tone="dark"
           />
           <p className="font-heading text-2xl leading-snug text-gold italic sm:text-3xl">
-            {content.lead}
+            <Phrases text={content.lead} />
           </p>
           <Bridge />
         </Reveal>

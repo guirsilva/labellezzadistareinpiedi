@@ -106,6 +106,14 @@
   h4 {
     @apply font-heading text-balance;
   }
+  /* Evita palavras sozinhas na última linha e quebras de leitura estranhas */
+  p,
+  li,
+  dd,
+  blockquote {
+    text-wrap: pretty;
+    hyphens: manual;
+  }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;

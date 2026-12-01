@@ -37,7 +37,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-2 px-4 sm:px-6 lg:h-20">
         <Link
           href={href(locale, "home")}
-          className="shrink-0 rounded-xl transition-opacity hover:opacity-90"
+          className="shrink-0 rounded-md px-1 py-1 transition-opacity hover:opacity-90"
         >
           <BrandLogo alt={ui.logoAlt} priority />
         </Link>

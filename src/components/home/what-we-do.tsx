@@ -4,6 +4,7 @@ import {
   RouteIcon,
   SettingsIcon,
 } from "lucide-react";
+import { Phrases } from "@/components/shared/phrases";
 import { Reveal } from "@/components/shared/reveal";
 import { Section } from "@/components/shared/section";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -25,7 +26,7 @@ export function WhatWeDo({ content }: WhatWeDoProps) {
         </Reveal>
         <Reveal delay={100} className="flex flex-col gap-5 lg:col-span-7">
           <p className="font-heading text-2xl leading-snug italic sm:text-3xl">
-            {content.lead}
+            <Phrases text={content.lead} />
           </p>
           <p className="text-lg leading-relaxed text-forest/85">
             {content.text}
