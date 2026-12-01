@@ -24,7 +24,11 @@ export function BrandLogo({ alt, className, priority }: BrandLogoProps) {
       height={HEIGHT}
       priority={priority}
       sizes="64px"
-      className={cn("block h-11 w-auto lg:h-14", className)}
+      // self-start + shrink-0: dentro de flex o logo não é esticado nem achatado
+      className={cn(
+        "block h-11 w-auto shrink-0 self-start object-contain lg:h-14",
+        className,
+      )}
     />
   );
 }

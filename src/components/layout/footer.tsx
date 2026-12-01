@@ -22,7 +22,7 @@ export function Footer({ locale, dict }: FooterProps) {
     <FooterReveal className="bg-forest text-cream">
       <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1.3fr_1fr_auto] md:py-20">
         <div className="flex flex-col gap-5">
-          <BrandLogo alt={ui.logoAlt} className="h-20 lg:h-20" />
+          <BrandLogo alt={ui.logoAlt} className="h-16 lg:h-16" />
           <div className="flex flex-col gap-1 text-cream/85">
             <p className="font-heading text-xl text-balance text-cream">
               {footer.name}
