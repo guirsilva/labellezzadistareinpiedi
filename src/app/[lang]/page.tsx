@@ -19,7 +19,7 @@ export default async function HomePage({ params }: LangParams) {
 
   return (
     <>
-      <Hero locale={locale} hero={home.hero} logoAlt={ui.logoAlt} />
+      <Hero locale={locale} hero={home.hero} imageAlt={ui.ambassadorsAlt} />
       <InstitutionalStrip strip={home.institutional} />
       <WhatWeDo content={home.whatWeDo} />
       <ItalyBrazil content={home.italyBrazil} />

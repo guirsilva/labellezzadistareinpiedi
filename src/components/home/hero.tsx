@@ -1,4 +1,4 @@
-import { BrandLogo } from "@/components/shared/brand-logo";
+import Image from "next/image";
 import { CtaGroup } from "@/components/shared/cta-group";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -6,10 +6,10 @@ import type { Dictionary } from "@/i18n/dictionaries";
 type HeroProps = {
   locale: Locale;
   hero: Dictionary["home"]["hero"];
-  logoAlt: string;
+  imageAlt: string;
 };
 
-export function Hero({ locale, hero, logoAlt }: HeroProps) {
+export function Hero({ locale, hero, imageAlt }: HeroProps) {
   return (
     <section className="relative isolate overflow-hidden bg-forest text-cream">
       {/* formas decorativas muito sutis */}
@@ -51,10 +51,16 @@ export function Hero({ locale, hero, logoAlt }: HeroProps) {
               aria-hidden="true"
               className="absolute inset-0 translate-x-4 translate-y-4 rounded-[2.5rem] border border-gold/60"
             />
-            <BrandLogo
-              alt={logoAlt}
-              className="size-full rounded-[2.5rem] ring-0 lg:size-full"
-            />
+            <div className="relative size-full overflow-hidden rounded-[2.5rem]">
+              <Image
+                src="/images/embaixadoras.png"
+                alt={imageAlt}
+                fill
+                priority
+                sizes="(min-width: 1024px) 384px, 0px"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </div>
