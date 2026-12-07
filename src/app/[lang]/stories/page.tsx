@@ -16,7 +16,7 @@ import { slugify } from "@/lib/slug";
 const photos: Record<string, string> = {
   Juliana: "/images/stories/juliana.jpg",
   Isabela: "/images/stories/isabela.jpg",
-  Malu: "/images/stories/malu.jpg",
+  Malu: "/images/stories/malu.webp",
   Ana: "/images/stories/ana.webp",
   Millena: "/images/stories/millena.webp",
   Raiely: "/images/stories/raiely.jpg",

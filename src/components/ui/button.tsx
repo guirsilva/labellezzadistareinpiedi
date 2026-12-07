@@ -20,9 +20,9 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         // Variantes da marca
         gold: "bg-gold text-forest hover:bg-[#e2c06a] hover:-translate-y-0.5 hover:shadow-md hover:shadow-forest/15",
-        /** Dourado com borda: chamadas secundárias que precisam se destacar do texto. */
+        /** Dourado com halo suave em volta (no lugar de um contorno fino). */
         "gold-outline":
-          "border-gold-deep bg-gold text-forest shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] hover:border-forest/60 hover:bg-[#e2c06a] hover:-translate-y-0.5 hover:shadow-md hover:shadow-forest/15",
+          "bg-gold text-forest shadow-[0_0_0_4px_rgb(216_176_76/0.22),0_6px_14px_-8px_rgb(16_62_50/0.35)] hover:bg-[#e2c06a] hover:-translate-y-0.5 hover:shadow-[0_0_0_5px_rgb(216_176_76/0.3),0_10px_18px_-10px_rgb(16_62_50/0.4)]",
         forest:
           "bg-forest-deep text-cream hover:bg-[#28654c] hover:-translate-y-0.5 hover:shadow-md hover:shadow-forest/20",
         "outline-forest":

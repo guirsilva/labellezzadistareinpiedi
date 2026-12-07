@@ -21,7 +21,7 @@ export function Impact({ locale, content }: ImpactProps) {
     >
       <div className="relative h-[260px] w-[84%] overflow-hidden md:h-[385px] md:w-full">
         <Image
-          src="/images/stories/malu.jpg"
+          src="/images/stories/malu.webp"
           alt={content.photoAlt}
           fill
           sizes="(min-width: 768px) 390px, 84vw"

@@ -3,7 +3,6 @@ import Link from "next/link";
 import type { SVGProps } from "react";
 import { BrandLockup } from "@/components/shared/brand-lockup";
 import { InertLink } from "@/components/shared/inert-link";
-import { Button } from "@/components/ui/button";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { FooterReveal } from "./footer-reveal";
@@ -104,10 +103,10 @@ export function Footer({ locale, dict }: FooterProps) {
               {footer.privacy}
             </InertLink>
           </li>
-          <li className="mt-2">
-            <Button asChild variant="gold-outline" size="cta-sm">
-              <Link href={href(locale, "donate")}>{footer.donate}</Link>
-            </Button>
+          <li>
+            <Link href={href(locale, "donate")} className={navClass}>
+              {footer.donate}
+            </Link>
           </li>
         </ul>
       </div>
