@@ -1,67 +1,61 @@
-import {
-  HeartPulseIcon,
-  type LucideIcon,
-  RouteIcon,
-  SettingsIcon,
-} from "lucide-react";
-import { Phrases } from "@/components/shared/phrases";
+import type { ReactNode } from "react";
+import { Kicker, sectionTitleClass } from "@/components/shared/kicker";
+import { Markup } from "@/components/shared/markup";
 import { Reveal } from "@/components/shared/reveal";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type WhatWeDoProps = {
   content: Dictionary["home"]["whatWeDo"];
 };
 
-/** Ícones decorativos, na mesma ordem dos pilares do script. */
-const pillarIcons: LucideIcon[] = [SettingsIcon, HeartPulseIcon, RouteIcon];
+/** Ícones em traço, na ordem dos pilares: prótese, reabilitação, continuidade. */
+const icons: ReactNode[] = [
+  <path key="limb" d="M9 3h6l-1 7-3 5v4l5 1v2H8l1-9 2-4Z" />,
+  <g key="rehab">
+    <circle cx="13" cy="5" r="2" />
+    <path d="m5 12 5-4 4 2 5-2M12 10l-2 5-5 6m6-7 4 2 1 5" />
+  </g>,
+  <path key="loop" d="M20 9a8 8 0 1 0 0 6M20 4v5h-5" />,
+];
 
 export function WhatWeDo({ content }: WhatWeDoProps) {
   return (
-    <Section width="wide" aria-labelledby="o-que-fazemos">
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="lg:col-span-5">
-          <SectionHeading id="o-que-fazemos" title={content.title} />
+    <section
+      aria-labelledby="o-que-fazemos"
+      className="bg-forest-deep bg-[radial-gradient(ellipse_at_100%_100%,#37654d,transparent_62%)] text-[#faf7eb]"
+    >
+      <div className="mx-auto w-[calc(100%-38px)] max-w-[1240px] py-[49px] sm:w-[89%] sm:py-[82px]">
+        <Reveal>
+          <Kicker>{content.kicker}</Kicker>
+          <h2 id="o-que-fazemos" className={sectionTitleClass}>
+            <Markup text={content.title} />
+          </h2>
         </Reveal>
-        <Reveal delay={100} className="flex flex-col gap-5 lg:col-span-7">
-          <p className="font-heading text-2xl leading-snug italic sm:text-3xl">
-            <Phrases text={content.lead} />
-          </p>
-          <p className="text-lg leading-relaxed text-forest/85">
-            {content.text}
-          </p>
-        </Reveal>
-      </div>
-
-      <ul className="mt-14 grid gap-5 md:grid-cols-3 md:gap-6">
-        {content.pillars.map((pillar, index) => {
-          const Icon = pillarIcons[index] ?? SettingsIcon;
-          return (
+        <ul className="mt-6 grid gap-2.5 sm:mt-[34px] md:grid-cols-3 md:gap-4">
+          {content.pillars.map((pillar, index) => (
             <li key={pillar.title}>
-              <Reveal delay={index * 120} className="h-full">
-                <article className="group flex h-full flex-col gap-4 rounded-3xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-sage/60 hover:shadow-lg hover:shadow-forest/5 sm:p-8">
-                  <div className="flex items-center justify-between">
-                    <span className="flex size-12 items-center justify-center rounded-2xl bg-sage/15 text-forest transition-colors group-hover:bg-sage group-hover:text-cream">
-                      <Icon aria-hidden="true" className="size-6" />
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="font-label text-4xl font-bold text-sage/70"
-                    >
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                  </div>
-                  <h3 className="font-heading text-2xl">{pillar.title}</h3>
-                  <p className="leading-relaxed text-forest/85">
-                    {pillar.text}
-                  </p>
-                </article>
+              <Reveal
+                delay={index * 110}
+                className="grid h-full grid-cols-[33px_1fr] gap-x-3 gap-y-1 rounded-[10px] border border-[#f8f3e34a] bg-[linear-gradient(125deg,#f8f3e310,#f8f3e307)] p-[18px] md:block md:p-[25px]"
+              >
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  className="row-span-2 size-[29px] fill-none stroke-[#ddbf79] stroke-[1.4] [stroke-linecap:round] [stroke-linejoin:round] md:mb-[25px]"
+                >
+                  {icons[index]}
+                </svg>
+                <h3 className="text-[21px] leading-[1.18] tracking-[-0.035em] md:text-[25px]">
+                  {pillar.title}
+                </h3>
+                <p className="text-base text-[#d7e0d5] md:mt-2.5">
+                  {pillar.text}
+                </p>
               </Reveal>
             </li>
-          );
-        })}
-      </ul>
-    </Section>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

@@ -9,10 +9,10 @@ export type NavItem = {
 
 const regularKeys = [
   "home",
-  "transparency",
   "stories",
-  "contact",
   "partners",
+  "transparency",
+  "contact",
 ] as const satisfies readonly PageKey[];
 
 /** Links normais da navbar e os dois botões em destaque (Doe, Preciso de ajuda). */

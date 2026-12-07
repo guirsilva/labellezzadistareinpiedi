@@ -1,10 +1,7 @@
-import { CtaGroup } from "@/components/shared/cta-group";
-import { Phrases } from "@/components/shared/phrases";
-import { Prose } from "@/components/shared/prose";
+import Link from "next/link";
+import { Kicker, sectionTitleClass } from "@/components/shared/kicker";
 import { Reveal } from "@/components/shared/reveal";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
-import { StepList } from "@/components/shared/step-list";
+import { Button } from "@/components/ui/button";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
@@ -13,47 +10,49 @@ type HowWeHelpProps = {
   content: Dictionary["home"]["howWeHelp"];
 };
 
+/** Como ajudamos: introdução fixa à esquerda (desktop) e as 6 etapas à direita. */
 export function HowWeHelp({ locale, content }: HowWeHelpProps) {
-  const { intro, howItWorks } = content;
-
   return (
-    <Section width="wide" aria-labelledby="como-ajudamos">
-      <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="flex flex-col gap-8 lg:col-span-5">
-          <Reveal>
-            <SectionHeading id="como-ajudamos" title={content.title} />
-          </Reveal>
-          <Reveal
-            delay={100}
-            className="flex flex-col gap-5 lg:sticky lg:top-28"
+    <section aria-labelledby="como-ajudamos" className="bg-soft">
+      <div className="mx-auto grid w-[calc(100%-38px)] max-w-[1240px] items-start gap-[23px] py-[49px] sm:w-[89%] sm:py-[82px] md:grid-cols-2 md:gap-[9%]">
+        <Reveal className="md:sticky md:top-[70px]">
+          <Kicker>{content.kicker}</Kicker>
+          <h2 id="como-ajudamos" className={sectionTitleClass}>
+            {content.title}
+          </h2>
+          <p className="mt-[13px] text-ink-muted">{content.text}</p>
+          <Button
+            asChild
+            variant="gold-outline"
+            size="cta"
+            className="mt-[26px]"
           >
-            <h3 className="font-heading text-2xl leading-snug italic sm:text-3xl">
-              <Phrases text={intro.title} />
-            </h3>
-            <Prose paragraphs={intro.paragraphs} className="text-forest/85" />
-          </Reveal>
-        </div>
+            <Link href={href(locale, "help")}>{content.cta}</Link>
+          </Button>
+        </Reveal>
 
-        <div className="lg:col-span-7">
-          <Reveal>
-            <h3 className="mb-8 font-label text-sm font-bold tracking-[0.18em] text-navy uppercase">
-              {howItWorks.title}
-            </h3>
-          </Reveal>
-          <StepList steps={howItWorks.steps} />
-          <Reveal className="mt-12">
-            <CtaGroup
-              ctas={[
-                {
-                  label: content.ctaStories,
-                  href: href(locale, "stories"),
-                  variant: "forest",
-                },
-              ]}
-            />
-          </Reveal>
-        </div>
+        <ol className="list-none">
+          {content.steps.map((step, index) => (
+            <li
+              key={step.title}
+              className="grid grid-cols-[2.3rem_minmax(0,1fr)] gap-[0.8rem] border-t border-[#b8c7b8] py-5 sm:py-[clamp(20px,3vw,32px)]"
+            >
+              <span
+                aria-hidden="true"
+                className="font-serif text-[1.55rem] leading-[1.15] text-[#506c51] italic"
+              >
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <Reveal delay={60}>
+                <h3 className="text-[21px] leading-[1.18] tracking-[-0.035em] sm:text-[25px]">
+                  {step.title}
+                </h3>
+                <p className="mt-[13px] text-ink-muted">{step.text}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
       </div>
-    </Section>
+    </section>
   );
 }

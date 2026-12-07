@@ -3,27 +3,33 @@
 @import "shadcn/tailwind.css";
 
 /*
- * Identidade La Bellezza di Stare in Piedi
- * Verde principal #5F8F6B · Verde institucional #0E4B34 · Creme #F8F3E3
+ * Identidade La Bellezza di Stare in Piedi (layout 2026)
+ * Tinta #173F34 · Verde profundo #103E32 · Creme #F7F5ED · Verde suave #E7EBDF
  * Dourado #D8B04C · Azul profundo #1F3F6B
  * Regra: dourado nunca como texto sobre fundo claro — só detalhes ou
- * fundo de botão com texto verde-escuro (4.9:1).
+ * fundo de botão com texto verde-escuro.
  */
 
 @theme inline {
   /* Paleta da marca */
   --color-sage: #5f8f6b;
-  --color-forest: #0e4b34;
-  --color-cream: #f8f3e3;
+  --color-forest: #173f34;
+  --color-forest-deep: #103e32;
+  --color-cream: #f7f5ed;
   --color-gold: #d8b04c;
+  --color-gold-deep: #ad812e;
   --color-navy: #1f3f6b;
-  --color-sand: #efe8d3;
+  --color-sand: #edf0e6;
+  --color-soft: #e7ebdf;
+  --color-ink-muted: #4f6256;
+  --color-line: #cdd2c4;
   --color-placeholder: #d9d6cf;
 
-  /* Tipografia */
-  --font-sans: var(--font-dm-sans);
-  --font-heading: var(--font-lora);
-  --font-label: var(--font-league-spartan);
+  /* Tipografia: sem serifa neutra + Georgia itálica nos destaques */
+  --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-heading: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-label: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
 
   /* Tokens do shadcn */
   --color-background: var(--background);
@@ -49,7 +55,7 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) * 1.4);
   --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-3xl: calc(var(--radius) * 1.3);
   --radius-4xl: calc(var(--radius) * 2.6);
 
   --animate-reveal: reveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -67,23 +73,23 @@
 }
 
 :root {
-  --background: #f8f3e3;
-  --foreground: #0e4b34;
-  --card: #fbf8ef;
-  --card-foreground: #0e4b34;
-  --popover: #fbf8ef;
-  --popover-foreground: #0e4b34;
-  --primary: #0e4b34;
-  --primary-foreground: #f8f3e3;
-  --secondary: #efe8d3;
-  --secondary-foreground: #0e4b34;
-  --muted: #efe8d3;
-  --muted-foreground: #3d5c4b;
-  --accent: #efe8d3;
-  --accent-foreground: #0e4b34;
+  --background: #f7f5ed;
+  --foreground: #173f34;
+  --card: #fcfbf6;
+  --card-foreground: #173f34;
+  --popover: #fcfbf6;
+  --popover-foreground: #173f34;
+  --primary: #173f34;
+  --primary-foreground: #f7f5ed;
+  --secondary: #edf0e6;
+  --secondary-foreground: #173f34;
+  --muted: #edf0e6;
+  --muted-foreground: #4f6256;
+  --accent: #edf0e6;
+  --accent-foreground: #173f34;
   --destructive: #b3261e;
-  --border: #e2d9bf;
-  --input: #cfc5a6;
+  --border: #d6dcd0;
+  --input: #c4cec2;
   --ring: #5f8f6b;
   --radius: 0.875rem;
 }
@@ -95,7 +101,7 @@
   html {
     @apply font-sans;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 1.5rem;
   }
   body {
     @apply bg-background text-foreground;
@@ -104,7 +110,9 @@
   h2,
   h3,
   h4 {
-    @apply font-heading text-balance;
+    @apply font-heading font-medium text-balance;
+    letter-spacing: -0.045em;
+    line-height: 1.09;
   }
   /* Evita palavras sozinhas na última linha e quebras de leitura estranhas */
   p,
@@ -135,6 +143,331 @@
   }
 }
 
+/* Nas páginas internas os rótulos ficam em caixa normal, como no novo layout */
+main .font-label.uppercase {
+  text-transform: none;
+  letter-spacing: 0.025em;
+}
+
+/* Itálico de destaque (Georgia) usado nos títulos */
+.accent-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* ─────────────────────────── Hero da Home ───────────────────────────
+ * Só transform/opacity animam: nada de blur de fundo nem gradientes
+ * repintados a cada quadro, para rodar liso em máquinas modestas.
+ */
+:root {
+  --mast-h: 84px;
+}
+
+.opening {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+  align-items: center;
+  gap: 2%;
+  min-height: calc(100svh - var(--mast-h));
+  padding: clamp(16px, 2.5vh, 32px) max(6%, calc((100vw - 1290px) / 2))
+    clamp(96px, 13vh, 124px);
+  background: var(--color-cream);
+}
+
+.opening-copy {
+  position: relative;
+  z-index: 3;
+}
+
+.opening h1 {
+  margin: 0 0 26px;
+  font-size: clamp(46px, 4.75vw, 74px);
+  line-height: 1.03;
+  letter-spacing: -0.065em;
+}
+.opening h1 em {
+  font-family: var(--font-serif);
+  font-size: 1.03em;
+  font-weight: 400;
+  color: #4f6d50;
+  letter-spacing: -0.065em;
+}
+/* título entra linha por linha (só CSS: nunca fica escondido esperando JS) */
+.opening h1 .ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.opening h1 .ln > span {
+  display: inline-block;
+  animation: opening-line 0.95s cubic-bezier(0.2, 0.75, 0.15, 1) both;
+}
+.opening h1 .ln:nth-child(2) > span {
+  animation-delay: 0.09s;
+}
+.opening h1 .ln:nth-child(3) > span {
+  animation-delay: 0.18s;
+}
+.opening-fade {
+  animation: opening-fade 0.7s 0.45s ease-out both;
+}
+.opening-fade + .opening-fade {
+  animation-delay: 0.55s;
+}
+@keyframes opening-line {
+  from {
+    transform: translateY(105%);
+  }
+}
+@keyframes opening-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* palavra gigante ao fundo, desliza com o scroll (--wx) */
+.opening-bigword {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: clamp(92px, 12.5vh, 118px);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate3d(calc(var(--wx, 0) * 1px), 0, 0);
+  will-change: transform;
+}
+.opening-bigword span {
+  display: inline-block;
+  margin-left: 40%;
+  font: italic 400 clamp(160px, 20vw, 320px) / 0.78 var(--font-serif);
+  letter-spacing: -0.055em;
+  color: #e3e8d6;
+  animation: opening-bigword 1.6s cubic-bezier(0.2, 0.7, 0.15, 1) both;
+}
+html[lang="pt"] .opening-bigword span {
+  font-size: clamp(120px, 14.5vw, 232px);
+  margin-left: 36%;
+}
+@keyframes opening-bigword {
+  from {
+    opacity: 0;
+    transform: translateX(14vw);
+  }
+}
+
+/* prótese girando */
+.turntable {
+  position: relative;
+  z-index: 2;
+  isolation: isolate;
+  align-self: stretch;
+  height: min(76svh, 720px);
+  min-height: 420px;
+  margin: 0;
+}
+.turntable-light {
+  position: absolute;
+  z-index: 0;
+  left: 15%;
+  top: 4%;
+  width: 70%;
+  height: 62%;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    #fffef8 0%,
+    rgb(255 253 244 / 0.75) 45%,
+    rgb(255 253 244 / 0) 100%
+  );
+  transform: translate3d(var(--lx, 0%), 0, 0);
+  will-change: transform;
+  pointer-events: none;
+}
+.turntable-arc {
+  position: absolute;
+  z-index: 1;
+  left: -62%;
+  top: 47%;
+  width: 176%;
+  height: 36%;
+  overflow: visible;
+  pointer-events: none;
+}
+.turntable-arc path {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-opacity: 0.62;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: turntable-draw 1.4s 0.2s cubic-bezier(0.33, 0, 0.2, 1) forwards;
+}
+@keyframes turntable-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.turntable-dot {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: 0;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
+  background: var(--color-gold-deep);
+  box-shadow: 0 0 0 5px rgb(173 129 46 / 0.16);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.turntable[data-ready="true"] .turntable-dot {
+  opacity: 1;
+  transition: opacity 0.5s 1.2s;
+}
+.turntable-floor {
+  position: absolute;
+  z-index: 1;
+  left: 30%;
+  right: 30%;
+  bottom: 4.5%;
+  height: 26px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgb(16 62 50 / 0.26) 0%,
+    rgb(16 62 50 / 0.1) 45%,
+    transparent 72%
+  );
+  filter: blur(5px);
+}
+.turntable-spin {
+  position: absolute;
+  z-index: 2;
+  inset: 0 4% 3% 4%;
+  pointer-events: none;
+}
+.turntable-spin img,
+.turntable-spin canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.turntable-spin canvas {
+  visibility: hidden;
+}
+.turntable[data-ready="true"] .turntable-spin canvas {
+  visibility: visible;
+}
+.turntable[data-ready="true"] .turntable-spin img {
+  visibility: hidden;
+}
+
+/* faixa institucional sobre o hero */
+.opening-registry {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: clamp(18px, 3vh, 30px);
+  width: min(1120px, 90%);
+  translate: -50% 0;
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 16px;
+  background: rgb(248 245 234 / 0.86);
+  box-shadow: 0 10px 30px -18px rgb(16 62 50 / 0.35);
+}
+
+@media (max-width: 1150px) {
+  :root {
+    --mast-h: 72px;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --mast-h: 64px;
+  }
+  .opening {
+    grid-template-columns: 1fr;
+    gap: 0;
+    min-height: 0;
+    padding: 22px 6% 0;
+  }
+  .opening h1 {
+    font-size: clamp(34px, 10.2vw, 44px);
+    margin-bottom: 14px;
+  }
+  .turntable {
+    height: clamp(240px, 70vw, 320px);
+    min-height: 0;
+    margin-top: 6px;
+  }
+  .turntable-spin {
+    inset: 0 4% 4% 40%;
+  }
+  .turntable-light {
+    left: 30%;
+    width: 80%;
+  }
+  .turntable-arc {
+    left: -8%;
+    width: 116%;
+    top: 48%;
+    height: 30%;
+  }
+  .turntable-floor {
+    left: 52%;
+    right: 8%;
+  }
+  .opening-bigword {
+    bottom: 150px;
+  }
+  .opening-bigword span {
+    font-size: 30vw;
+    margin-left: 22%;
+  }
+  html[lang="pt"] .opening-bigword span {
+    font-size: 21vw;
+    margin-left: 16%;
+  }
+  .opening-registry {
+    position: static;
+    translate: none;
+    width: auto;
+    margin: 6px -6.4% 0;
+    border-radius: 0;
+    border-inline: 0;
+  }
+}
+
+/* Faixa de retratos da página Histórias: rola sozinha, pausa no hover/foco */
+.reel-track {
+  display: flex;
+  width: max-content;
+  animation: reel 75s linear infinite;
+}
+.reel:hover .reel-track,
+.reel:focus-within .reel-track {
+  animation-play-state: paused;
+}
+@keyframes reel {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 /* Respeita "reduzir movimento" do sistema */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -145,6 +478,15 @@
   }
   .reveal[data-visible="true"] {
     animation: none;
+  }
+  .reel {
+    overflow-x: auto;
+  }
+  .reel-track {
+    animation: none;
+  }
+  .reel-run[aria-hidden="true"] {
+    display: none;
   }
   *,
   *::before,

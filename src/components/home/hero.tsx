@@ -1,53 +1,65 @@
-import { CtaGroup } from "@/components/shared/cta-group";
-import { Phrases } from "@/components/shared/phrases";
+import Link from "next/link";
+import { Markup } from "@/components/shared/markup";
+import { Button } from "@/components/ui/button";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
-import { ProsthesisTilt } from "./prosthesis-tilt";
+import { InstitutionalStrip } from "./institutional-strip";
+import { ProsthesisTurntable } from "./prosthesis-turntable";
 
 type HeroProps = {
   locale: Locale;
   hero: Dictionary["home"]["hero"];
+  institutional: Dictionary["home"]["institutional"];
 };
 
-export function Hero({ locale, hero }: HeroProps) {
+const inlineLink =
+  "text-sm underline decoration-1 underline-offset-[5px] transition-colors hover:text-[#737339]";
+
+export function Hero({ locale, hero, institutional }: HeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-forest text-cream">
-      {/* formas decorativas muito sutis */}
-      <div aria-hidden="true" className="-z-10">
-        <div className="absolute -top-32 -right-40 size-[34rem] rounded-full border border-sage/25" />
-        <div className="absolute -top-16 -right-24 size-[26rem] rounded-full border border-sage/15" />
-        <div className="absolute -bottom-40 -left-24 size-[22rem] rounded-full bg-sage/10 blur-3xl" />
+    <section className="opening">
+      <div aria-hidden="true" className="opening-bigword">
+        <span>{hero.bigword}</span>
       </div>
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pt-16 pb-20 sm:px-6 sm:pt-24 sm:pb-28 lg:grid-cols-12 lg:pt-28 lg:pb-32">
-        <div className="animate-reveal lg:col-span-8">
-          <h1 className="font-heading text-[2.5rem] leading-[1.08] font-medium sm:text-6xl lg:text-[4.25rem]">
-            <Phrases text={hero.title} />
-          </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-cream/85 sm:text-xl">
-            {hero.subtitle}
-          </p>
-          <CtaGroup
-            className="mt-10"
-            ctas={[
-              {
-                label: hero.ctaHelpUs,
-                href: href(locale, "donate"),
-                variant: "gold",
-              },
-              {
-                label: hero.ctaNeedHelp,
-                href: href(locale, "help"),
-                variant: "outline-cream",
-              },
-            ]}
+      <div className="opening-copy">
+        <h1>
+          {hero.titleLines.map((line) => (
+            <span key={line} className="ln">
+              <span>{line}</span>
+            </span>
+          ))}
+          <span className="ln">
+            <span>
+              <em>{hero.titleAccent}</em>
+            </span>
+          </span>
+        </h1>
+        <p className="opening-fade max-w-[430px] text-base leading-[1.63] text-[#4b5c50] sm:text-lg">
+          <Markup
+            text={hero.lead}
+            strongClassName="font-semibold text-[#244c3b]"
           />
-        </div>
-
-        <div className="hidden animate-reveal [animation-delay:150ms] lg:col-span-4 lg:block">
-          <ProsthesisTilt className="mx-auto h-[24rem] w-full max-w-[16rem] xl:h-[27rem]" />
+        </p>
+        <div className="opening-fade mt-[18px] flex flex-wrap items-center gap-4 sm:mt-[30px] sm:gap-5">
+          <Button asChild variant="forest" size="cta" className="h-[46px]">
+            <Link href={href(locale, "donate")}>{hero.ctaSupport}</Link>
+          </Button>
+          <Link href={href(locale, "stories")} className={inlineLink}>
+            {hero.ctaStories}
+          </Link>
+          <Link
+            href={href(locale, "help")}
+            className={`${inlineLink} basis-full sm:hidden`}
+          >
+            {hero.ctaHelp}
+          </Link>
         </div>
       </div>
+
+      <ProsthesisTurntable label={hero.prosthesisLabel} />
+
+      <InstitutionalStrip strip={institutional} />
     </section>
   );
 }

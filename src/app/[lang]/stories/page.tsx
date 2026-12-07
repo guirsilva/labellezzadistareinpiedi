@@ -1,21 +1,24 @@
 import Image from "next/image";
-import { CtaGroup } from "@/components/shared/cta-group";
-import { ImagePlaceholder } from "@/components/shared/image-placeholder";
-import { Prose } from "@/components/shared/prose";
+import Link from "next/link";
 import { Reveal } from "@/components/shared/reveal";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
+import {
+  type ReelPerson,
+  StoriesReel,
+} from "@/components/stories/stories-reel";
+import { Button } from "@/components/ui/button";
 import { href } from "@/i18n/config";
 import { getDictionary, resolveLocale } from "@/i18n/dictionaries";
 import { buildPageMetadata, type LangParams } from "@/i18n/metadata";
 import { format } from "@/lib/format";
-import { cn } from "@/lib/utils";
+import { slugify } from "@/lib/slug";
 
-/** Fotos por nome (como aparece no texto). Quem não tem foto mantém o placeholder. */
-const photos: Record<string, string | undefined> = {
+/** Fotos por nome (como aparece no texto). */
+const photos: Record<string, string> = {
   Juliana: "/images/stories/juliana.jpg",
   Isabela: "/images/stories/isabela.jpg",
   Malu: "/images/stories/malu.jpg",
+  Ana: "/images/stories/ana.webp",
+  Millena: "/images/stories/millena.webp",
   Raiely: "/images/stories/raiely.jpg",
 };
 
@@ -26,108 +29,74 @@ export function generateMetadata({ params }: LangParams) {
 export default async function StoriesPage({ params }: LangParams) {
   const locale = await resolveLocale(params);
   const { stories, ui } = getDictionary(locale);
-  const { hero, follow } = stories;
+
+  const people = stories.people.map((person) => ({
+    ...person,
+    anchor: slugify(person.name),
+    photo: photos[person.name],
+  }));
+  const reel: ReelPerson[] = people.flatMap(({ name, anchor, photo }) =>
+    photo ? [{ name, anchor, photo }] : [],
+  );
 
   return (
-    <>
-      <Section width="prose" className="pt-24 sm:pt-28">
-        <div className="flex animate-reveal flex-col gap-6">
-          <SectionHeading level="h1" title={hero.title} />
-          <Prose
-            paragraphs={hero.paragraphs}
-            size="lg"
-            className="text-forest/85"
-          />
-          <p className="font-heading text-2xl text-forest italic sm:text-3xl">
-            {hero.closing}
-          </p>
-        </div>
-      </Section>
+    <div className="pt-7 pb-[52px] sm:pt-[52px] sm:pb-[70px]">
+      <div className="mx-auto w-[calc(100%-38px)] max-w-[1240px] sm:w-[89%]">
+        <h1 className="mb-[26px] animate-reveal text-[clamp(50px,6vw,85px)] leading-[1.08] tracking-[-0.06em]">
+          {stories.title}
+        </h1>
+      </div>
 
-      <Section tone="sand" width="wide" aria-labelledby="jornadas">
-        <Reveal>
-          <SectionHeading id="jornadas" title={stories.listTitle} />
+      <StoriesReel people={reel} />
+
+      <div className="mx-auto mt-[clamp(24px,4vw,64px)] w-[calc(100%-38px)] max-w-[1020px] sm:w-[89%]">
+        {people.map((person) => (
+          <article
+            key={person.name}
+            id={person.anchor}
+            className="scroll-mt-5 border-b border-line py-8 md:grid md:grid-cols-[minmax(170px,0.68fr)_1.3fr] md:items-center md:gap-[7%] md:py-[55px]"
+          >
+            <Reveal className="mb-5 w-[min(100%,300px)] md:mb-0 md:w-full">
+              {person.photo ? (
+                <span className="relative block aspect-[4/5] max-h-[420px] overflow-hidden rounded-md bg-placeholder">
+                  <Image
+                    src={person.photo}
+                    alt={format(ui.photoOf, { name: person.name })}
+                    fill
+                    sizes="(min-width: 768px) 340px, 300px"
+                    className="object-cover object-top"
+                  />
+                </span>
+              ) : null}
+            </Reveal>
+            <Reveal delay={100}>
+              <h2 className="text-[clamp(35px,4vw,56px)]">{person.name}</h2>
+              {person.paragraphs.map((paragraph) => (
+                <p
+                  key={paragraph}
+                  className="my-[15px] max-w-[760px] leading-relaxed text-[#405647]"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </Reveal>
+          </article>
+        ))}
+
+        <Reveal className="flex flex-col items-start gap-6 pt-12 sm:pt-16">
+          <h2 className="max-w-[28ch] text-[clamp(22px,2.4vw,30px)] font-normal tracking-[-0.03em] text-ink-muted">
+            {stories.follow.title}
+          </h2>
+          <Button
+            asChild
+            variant="gold-outline"
+            size="cta"
+            className="h-14 px-10 text-base"
+          >
+            <Link href={href(locale, "donate")}>{stories.follow.cta}</Link>
+          </Button>
         </Reveal>
-
-        <ul className="mt-12 flex flex-col gap-16 sm:mt-16 sm:gap-24">
-          {stories.people.map((person, index) => {
-            const reversed = index % 2 === 1;
-            return (
-              <li key={person.name}>
-                <article className="grid items-center gap-8 md:grid-cols-12 md:gap-12 lg:gap-16">
-                  <Reveal
-                    className={cn(
-                      "md:col-span-5",
-                      reversed && "md:order-2 md:col-start-8",
-                    )}
-                  >
-                    {photos[person.name] ? (
-                      <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-3xl bg-placeholder md:max-w-none">
-                        <Image
-                          src={photos[person.name] as string}
-                          alt={format(ui.photoOf, { name: person.name })}
-                          fill
-                          sizes="(min-width: 768px) 40vw, (min-width: 640px) 384px, 100vw"
-                          className="object-cover"
-                        />
-                      </div>
-                    ) : (
-                      <ImagePlaceholder
-                        label={format(ui.photoOf, { name: person.name })}
-                        ratio="4 / 5"
-                        className="mx-auto max-w-sm md:max-w-none"
-                      />
-                    )}
-                  </Reveal>
-                  <Reveal
-                    delay={120}
-                    className={cn(
-                      "flex flex-col gap-5 md:col-span-7",
-                      reversed && "md:order-1 md:col-span-6 md:col-start-1",
-                    )}
-                  >
-                    <span aria-hidden="true" className="h-px w-12 bg-gold" />
-                    <h3 className="font-heading text-3xl text-forest sm:text-4xl">
-                      {person.name}
-                    </h3>
-                    <Prose
-                      paragraphs={person.paragraphs}
-                      className="text-forest/85"
-                    />
-                  </Reveal>
-                </article>
-              </li>
-            );
-          })}
-        </ul>
-      </Section>
-
-      <Section tone="forest" width="prose" aria-labelledby="fazer-parte">
-        <Reveal className="flex flex-col items-center gap-6 text-center">
-          <SectionHeading
-            id="fazer-parte"
-            title={follow.title}
-            tone="dark"
-            align="center"
-          />
-          <Prose
-            paragraphs={follow.paragraphs}
-            size="lg"
-            className="text-cream/85"
-          />
-          <CtaGroup
-            align="center"
-            className="mt-2 w-full sm:w-auto"
-            ctas={[
-              {
-                label: follow.ctaHelpUs,
-                href: href(locale, "donate"),
-                variant: "gold",
-              },
-            ]}
-          />
-        </Reveal>
-      </Section>
-    </>
+      </div>
+    </div>
   );
 }

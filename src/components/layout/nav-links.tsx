@@ -15,7 +15,7 @@ export function NavLinks({ items }: NavLinksProps) {
   const current = pageKeyFromPathname(usePathname());
 
   return (
-    <ul className="flex items-center gap-1 xl:gap-2">
+    <ul className="flex items-center gap-[clamp(10px,1.2vw,22px)]">
       {items.map((item) => {
         const active = item.key === current;
         return (
@@ -24,9 +24,8 @@ export function NavLinks({ items }: NavLinksProps) {
               href={item.href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "relative rounded-full px-3 py-2 text-[0.95rem] text-cream transition-colors hover:bg-cream/10",
-                "after:absolute after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100",
-                active && "after:scale-x-100",
+                "border-b border-transparent py-1.5 text-sm text-forest transition-colors hover:border-[#a48646]/60",
+                active && "border-[#a48646]",
               )}
             >
               {item.label}

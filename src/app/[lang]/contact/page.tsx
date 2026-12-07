@@ -1,8 +1,6 @@
 import { SimpleForm } from "@/components/forms/simple-form";
-import { Prose } from "@/components/shared/prose";
+import { PageIntro, pageWidth } from "@/components/shared/editorial";
 import { Reveal } from "@/components/shared/reveal";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
 import { getDictionary, resolveLocale } from "@/i18n/dictionaries";
 import { buildPageMetadata, type LangParams } from "@/i18n/metadata";
 
@@ -15,20 +13,11 @@ export default async function ContactPage({ params }: LangParams) {
   const { fields } = contact;
 
   return (
-    <Section width="prose" className="pt-24 sm:pt-28">
-      <div className="flex animate-reveal flex-col gap-6">
-        <SectionHeading level="h1" title={contact.title} />
-        <Prose
-          paragraphs={contact.paragraphs}
-          size="lg"
-          className="text-forest/85"
-        />
-      </div>
+    <div className={`${pageWidth} pt-[clamp(46px,6vw,92px)] pb-16`}>
+      <PageIntro {...contact.intro} />
 
-      <Reveal className="mt-14 flex flex-col gap-6">
-        <h2 className="font-label text-sm font-bold tracking-[0.18em] text-navy uppercase">
-          {contact.formTitle}
-        </h2>
+      <Reveal className="mt-[clamp(38px,5vw,64px)] flex max-w-[850px] flex-col gap-5">
+        <h2 className="text-xl tracking-[-0.03em]">{contact.formTitle}</h2>
         <SimpleForm
           idPrefix="contato"
           submitLabel={contact.submit}
@@ -73,6 +62,6 @@ export default async function ContactPage({ params }: LangParams) {
           ]}
         />
       </Reveal>
-    </Section>
+    </div>
   );
 }

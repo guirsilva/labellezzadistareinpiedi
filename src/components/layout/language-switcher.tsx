@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { href, type Locale, pageKeyFromPathname } from "@/i18n/config";
-import { markNextNavigationAsReplace } from "@/lib/navigation-history";
 import { cn } from "@/lib/utils";
 
 /** Ordem de exibição do script: PT/IT. */
@@ -31,7 +30,7 @@ export function LanguageSwitcher({
     <nav
       aria-label={groupLabel}
       className={cn(
-        "flex items-center rounded-full bg-sage/40 p-0.5 ring-1 ring-sage",
+        "flex items-center rounded-full bg-[#e7e8dc] p-[3px]",
         className,
       )}
     >
@@ -47,12 +46,11 @@ export function LanguageSwitcher({
             lang={locale}
             aria-label={fullNames[locale]}
             aria-current={active ? "true" : undefined}
-            onClick={active ? undefined : markNextNavigationAsReplace}
             className={cn(
-              "flex h-8 min-w-9 items-center justify-center rounded-full px-2 font-label text-xs font-bold tracking-wider transition-colors",
+              "flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-xs font-semibold transition-colors sm:h-9 sm:min-w-10 sm:text-[13px]",
               active
-                ? "bg-cream text-forest shadow-sm"
-                : "text-cream hover:bg-cream/15",
+                ? "bg-[#255640] text-white"
+                : "text-[#395246] hover:bg-white/60",
             )}
           >
             {shortLabels[locale]}

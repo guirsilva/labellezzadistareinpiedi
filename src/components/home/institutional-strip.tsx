@@ -1,40 +1,46 @@
 import { InfoPopover } from "@/components/shared/info-popover";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { cn } from "@/lib/utils";
 
 type InstitutionalStripProps = {
   strip: Dictionary["home"]["institutional"];
+  className?: string;
 };
 
-/** Faixa institucional logo abaixo do Hero. */
-export function InstitutionalStrip({ strip }: InstitutionalStripProps) {
+/**
+ * Faixa institucional sobre a base do Hero, em azul profundo.
+ * Só "RUNTS" é sublinhado: abre a explicação ao passar o mouse ou tocar.
+ */
+export function InstitutionalStrip({
+  strip,
+  className,
+}: InstitutionalStripProps) {
   const items = [
     <span key="foundation">{strip.foundation}</span>,
     <span key="runts">
       {strip.registeredPrefix}{" "}
-      <InfoPopover term={strip.runts} content={strip.runtsTooltip} />
+      <InfoPopover
+        term={strip.runts}
+        content={strip.runtsTooltip}
+        className="decoration-navy/60 hover:decoration-navy"
+      />
     </span>,
     <span key="seat">{strip.seat}</span>,
     <span key="operation">{strip.operation}</span>,
   ];
 
   return (
-    <div className="border-b border-border bg-sand">
-      <ul className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-x-4 gap-y-3 px-4 py-5 font-label text-[0.8rem] font-semibold tracking-[0.12em] text-navy uppercase sm:px-6 md:flex md:items-center md:justify-center md:gap-0 md:py-6 md:text-sm">
+    <div className={cn("opening-registry", className)}>
+      <ul className="grid grid-cols-2 gap-x-3 gap-y-1.5 px-[6%] py-3.5 text-[12.5px] font-medium text-navy md:flex md:min-h-[58px] md:items-center md:justify-center md:px-6 md:py-0 md:text-sm">
         {items.map((item, index) => (
-          <li key={item.key} className="flex items-center gap-2 md:gap-0">
-            <span
-              aria-hidden="true"
-              className="size-1.5 shrink-0 rotate-45 bg-gold md:hidden"
-            />
-            {item}
-            {index < items.length - 1 ? (
+          <li key={item.key} className="flex items-center">
+            {index > 0 ? (
               <span
                 aria-hidden="true"
-                className="hidden px-5 text-gold md:inline"
-              >
-                •
-              </span>
+                className="mx-[clamp(16px,2.2vw,32px)] hidden size-[5px] shrink-0 rounded-full bg-gold md:inline-block"
+              />
             ) : null}
+            {item}
           </li>
         ))}
       </ul>

@@ -1,56 +1,46 @@
-import { Phrases } from "@/components/shared/phrases";
+import Image from "next/image";
+import Link from "next/link";
+import { Kicker } from "@/components/shared/kicker";
+import { Markup } from "@/components/shared/markup";
 import { Reveal } from "@/components/shared/reveal";
-import { Section } from "@/components/shared/section";
-import { SectionHeading } from "@/components/shared/section-heading";
+import { Button } from "@/components/ui/button";
+import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 
 type ImpactProps = {
+  locale: Locale;
   content: Dictionary["home"]["impact"];
 };
 
-export function Impact({ content }: ImpactProps) {
+/** Impacto: foto da Malu com um cartão sobreposto. */
+export function Impact({ locale, content }: ImpactProps) {
   return (
-    <Section tone="forest" width="wide" aria-labelledby="impacto">
-      <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <Reveal className="flex flex-col gap-6 lg:col-span-6">
-          <SectionHeading id="impacto" title={content.title} tone="dark" />
-          <p className="font-heading text-2xl leading-snug text-cream italic sm:text-3xl">
-            <Phrases text={content.lead} />
-          </p>
-        </Reveal>
-        <Reveal delay={100} className="flex items-end lg:col-span-6">
-          <p className="text-lg leading-relaxed text-cream/85">
-            {content.intro}
-          </p>
-        </Reveal>
+    <section
+      aria-labelledby="impacto"
+      className="mx-auto grid w-[calc(100%-38px)] max-w-[1240px] items-center py-[49px] sm:w-[89%] sm:py-[82px] md:grid-cols-[minmax(0,390px)_1fr]"
+    >
+      <div className="relative h-[260px] w-[84%] overflow-hidden md:h-[385px] md:w-full">
+        <Image
+          src="/images/stories/malu.jpg"
+          alt={content.photoAlt}
+          fill
+          sizes="(min-width: 768px) 390px, 84vw"
+          className="object-cover object-[center_25%]"
+        />
       </div>
-
-      <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {content.items.map((item, index) => (
-          <li key={item}>
-            <Reveal
-              delay={index * 110}
-              className="group flex h-full flex-col justify-between gap-8 rounded-3xl border border-cream/15 bg-cream/[0.04] p-6 transition-colors duration-300 hover:border-gold/60 hover:bg-cream/[0.07]"
-            >
-              <span
-                aria-hidden="true"
-                className="font-label text-sm font-bold tracking-[0.2em] text-gold"
-              >
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <p className="font-heading text-xl leading-snug text-cream">
-                {item}
-              </p>
-            </Reveal>
-          </li>
-        ))}
-      </ul>
-
-      <Reveal className="mt-12 max-w-3xl">
-        <p className="text-lg leading-relaxed text-cream/85">
-          {content.closing}
-        </p>
+      <Reveal className="relative mt-[-22px] ml-[15%] rounded-lg bg-[#f4f4e9] p-[22px] shadow-[0_0_0_1px_#d1d7c6] md:mt-0 md:-ml-8 md:p-[39px]">
+        <Kicker>{content.kicker}</Kicker>
+        <h2
+          id="impacto"
+          className="mt-[22px] text-[35px] leading-[1.07] tracking-[-0.055em] md:text-[clamp(36px,4.2vw,64px)]"
+        >
+          <Markup text={content.title} />
+        </h2>
+        <p className="mt-[13px] text-ink-muted">{content.text}</p>
+        <Button asChild variant="gold-outline" size="cta" className="mt-5">
+          <Link href={href(locale, "stories", "malu")}>{content.cta}</Link>
+        </Button>
       </Reveal>
-    </Section>
+    </section>
   );
 }

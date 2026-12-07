@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { BrandLogo } from "@/components/shared/brand-logo";
+import { BrandLockup } from "@/components/shared/brand-lockup";
 import { Button } from "@/components/ui/button";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -15,52 +15,55 @@ type NavbarProps = {
 };
 
 /**
- * Navbar fixa no topo, fundo #0E4B34.
- * Desktop: links + Doe + Preciso de ajuda + PT/IT.
- * Mobile: logo + Doe + PT/IT (sempre visíveis) + hambúrguer.
+ * Cabeçalho creme do novo layout.
+ * Desktop: logo + links + PT/IT + Doar + Preciso de ajuda.
+ * Abaixo de 1150px: os links vão para o menu; no celular "Preciso de ajuda" também.
  */
 export function Navbar({ locale, dict }: NavbarProps) {
   const { nav, ui } = dict;
   const { regular, donate, help } = buildNavItems(locale, nav);
 
-  const switcher = (
-    <LanguageSwitcher
-      current={locale}
-      groupLabel={ui.language}
-      shortLabels={nav.languages}
-      fullNames={ui.languageNames}
-    />
-  );
-
   return (
-    <header className="sticky top-0 z-40 bg-forest text-cream shadow-[0_1px_0_rgb(248_243_227/0.08)]">
-      <div className="mx-auto flex h-16 w-full max-w-7xl items-center gap-2 px-4 sm:px-6 lg:h-20">
+    <header className="relative z-20 border-b border-line bg-cream text-forest">
+      <div className="mx-auto flex min-h-(--mast-h) w-full max-w-[1410px] items-center gap-2 px-4 sm:w-[94%] sm:gap-3.5 sm:px-0">
         <Link
           href={href(locale, "home")}
-          className="shrink-0 rounded-md px-1 py-1 transition-opacity hover:opacity-90"
+          className="mr-auto shrink-0 rounded-md transition-opacity hover:opacity-85"
         >
-          <BrandLogo alt={ui.logoAlt} priority />
+          <BrandLockup alt={ui.logoAlt} priority />
         </Link>
 
-        <nav aria-label={ui.mainNav} className="ml-auto hidden lg:block">
+        <nav aria-label={ui.mainNav} className="hidden min-[1150px]:block">
           <Suspense fallback={null}>
             <NavLinks items={regular} />
           </Suspense>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2 lg:ml-3">
-          <Button asChild variant="gold" size="cta-sm">
+        <div className="flex items-center gap-2 min-[1150px]:ml-3">
+          <Suspense fallback={null}>
+            <LanguageSwitcher
+              current={locale}
+              groupLabel={ui.language}
+              shortLabels={nav.languages}
+              fullNames={ui.languageNames}
+            />
+          </Suspense>
+          <Button
+            asChild
+            variant="forest"
+            size="cta-sm"
+            className="h-9 px-3.5 sm:h-11 sm:px-5"
+          >
             <Link href={donate.href}>{donate.label}</Link>
           </Button>
           <Button
             asChild
-            variant="gold"
+            variant="outline-forest"
             size="cta-sm"
-            className="hidden lg:inline-flex"
+            className="hidden h-11 border-[#647e6b] px-4 hover:border-forest sm:inline-flex"
           >
             <Link href={help.href}>{help.label}</Link>
           </Button>
-          <Suspense fallback={null}>{switcher}</Suspense>
           <Suspense fallback={null}>
             <MobileMenu
               items={regular}
@@ -70,7 +73,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
                 close: ui.closeMenu,
                 title: ui.mainNav,
               }}
-              className="lg:hidden"
+              className="min-[1150px]:hidden"
             />
           </Suspense>
         </div>

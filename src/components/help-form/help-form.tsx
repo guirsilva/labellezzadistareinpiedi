@@ -132,7 +132,7 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="font-heading text-4xl leading-[1.1] font-medium text-forest outline-none sm:text-5xl"
+              className="max-w-[16ch] text-[clamp(2.8rem,5.7vw,5.5rem)] leading-[1.01] tracking-[-0.066em] text-forest outline-none"
             >
               {texts.intro.title}
             </h1>

@@ -20,8 +20,11 @@ const buttonVariants = cva(
         link: "text-primary underline-offset-4 hover:underline",
         // Variantes da marca
         gold: "bg-gold text-forest hover:bg-[#e2c06a] hover:-translate-y-0.5 hover:shadow-md hover:shadow-forest/15",
+        /** Dourado com borda: chamadas secundárias que precisam se destacar do texto. */
+        "gold-outline":
+          "border-gold-deep bg-gold text-forest shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] hover:border-forest/60 hover:bg-[#e2c06a] hover:-translate-y-0.5 hover:shadow-md hover:shadow-forest/15",
         forest:
-          "bg-forest text-cream hover:bg-[#145c41] hover:-translate-y-0.5 hover:shadow-md hover:shadow-forest/20",
+          "bg-forest-deep text-cream hover:bg-[#28654c] hover:-translate-y-0.5 hover:shadow-md hover:shadow-forest/20",
         "outline-forest":
           "border-forest/70 bg-transparent text-forest hover:bg-forest hover:text-cream",
         "outline-cream":
@@ -40,9 +43,8 @@ const buttonVariants = cva(
           "size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg",
         "icon-lg": "size-9",
         // Chamadas principais: League Spartan, área de toque confortável
-        cta: "h-12 gap-2 rounded-full px-6 font-label text-[0.95rem] font-semibold tracking-wide uppercase",
-        "cta-sm":
-          "h-10 gap-1.5 rounded-full px-4 font-label text-sm font-semibold tracking-wide uppercase",
+        cta: "h-12 gap-2 rounded-full px-6 text-[0.95rem] font-semibold",
+        "cta-sm": "h-10 gap-1.5 rounded-full px-4 text-sm font-semibold",
       },
     },
     defaultVariants: {

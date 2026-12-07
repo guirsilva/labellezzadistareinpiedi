@@ -1,34 +1,20 @@
-Aqui estão as mudanças que precisamos fazer:
+Vamos mudar o layout. O link do novo layout é: https://la-bellezza-fondazione-previa.leticiacvh-g01.chatgpt.site
 
-1. Remova o tracinho dourado que está no Hero acima do texto "Da Itália ao Brasil, pela beleza de seguir em frente."
+Vou te dar alguns direcionamentos e te dizer algumas coisas que quero manter do jeito que fizemos:
 
-2. Remova essa imagem no Hero e troque pela imagem de uma prótese de perna com o 3D Tilt Effect. ela deve rotacionar e seguir "olhando" para a direção que o cursor está, de maneira fluida e não-agressiva. não tem problema se tiver um pequeno atraso. crie a imagem da prótese de maneira que combine com as cores e layout do site. deve ser sem fundo.
+1. A cor do texto na faixa institucional "Fundação italiana ETS, Inscrita no RUNTS, Sede em Bergamo, Atuação no Brasil" deve ser naquele azul profundo, como está na versão atual. Apenas RUNTS deve estar sublinhado, e mantenha o efeito de hover e o pop-up que fizemos. Na nova versão está um link, mas quero manter como fizemos.
 
-3. Alinhe melhor os textos. Na home, a parte de 
+2. Na parte de "como ajudamos", o botão de "preciso de ajuda" deve ter uma cor diferente e uma borda, semelhante aos botões que fizemos na versão atual.
 
-"A beleza de seguir em frente
+3. Ajuste também o botão "ler a história de Malu", para que fique com borda e cor diferente.
 
-O nome da Fundação fala sobre estar em pé.
+4. Ajuste, no idioma português, o nome da cidade Bergamo para o correto, que é Bérgamo.
 
-Mas, para nós, isso nunca significou apenas caminhar.
+5. No rodapé, coloque um ícone de email ao lado do email, e no Instagram, coloque o ícone do instagram e o texto do link deve ser o instagram da fundação: @labellezzadistareinpiedi. Nem o email nem o instagram devem estar sublinhado, mas devem permanecer clicáveis. "Doar" no rodapé deve ser um botão, com cor diferente e borda.
 
-    Significa ter escolhas.
-    Ter acesso.
-    Ter autonomia.
-    Continuar construindo planos.
+6. A animação no Hero está rodando "travada" no meu pc. diminua o tamanho da imagem para que rode tranquilamente, inclusive em computadores de menor qualidade. O arquivo é o protese_3d. Também corrija a exibição porque ao rotacionar ela buga um pouco, apagando partes do interior da prótese a depender do ângulo. Ajuste para que ela apareça corretamente.
 
-E descobrir que ainda existem muitos próximos passos possíveis."
+7. Na parte final da página Histórias, ajuste esse texto e botão: "Acompanhar também é uma forma de fazer parte | 
+Doar". Coloque esse texto mais sutil e dê um pouco mais de destaque ao botão. Ele deve estar embaixo do texto, e de acordo com o alinhamento da página.
 
-Distribua melhor esses textos. Eu gostei muito de como ficou a parte de "O que fazemos". Você pode usar cards semelhantes
-
-4. Troque a logo que está na Navbar e no Rodapé para a imagem sem fundo. É a logo_lbellezza_nobackground.png
-
-5. Na página de Transparência, nas partes "Como os recursos são utilizados" e "Onde os atendimentos acontecem" eu senti um pouco de bagunça. Organize de maneira mais fluida e mais confortável visualmente. Não precisa dar um foco tão grande no nome das clínicas. Elas podem estar "menores".
-
-6. Trabalhe um pouco melhor na disposição dos textos. Alguns títulos e subtítulos parecem "quebrados no meio" e as frases ficam com a leitura pouco fluida. Pense na responsividade e faça com que ela sempre garanta quebras de linha que não comprometam a fluidez da leitura.
-
-7. Aplique a foto das meninas nos seus respectivos lugares. Veja os nomes que estão nos textos, os nomes dos arquivos das fotos e posicione cada uma em seu devido lugar.
-
-8. Faça uma animação no rodapé para que ele apareça gradualmente conforme o scroll. Gosto do rodapé do site https://www.dorisduke.org/, mas o nosso não precisa ocupar a tela inteira. Ele pode permanecer apenas com o tamanho necessário
-
-9. Remova o telefone da fundação do rodapé. Ele não deve mais aparecer no site.
+8. Uniformize o rodapé. A parte da logo e o texto abaixo dela, quero que mantenha como está na Home. O restante (que está à direita), quero que mantenha como está na página Doe, por exemplo.

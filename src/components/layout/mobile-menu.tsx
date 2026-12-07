@@ -39,7 +39,7 @@ export function MobileMenu({
           size="icon-lg"
           aria-label={labels.open}
           className={cn(
-            "size-11 rounded-full text-cream hover:bg-cream/10 hover:text-cream aria-expanded:bg-cream/10 aria-expanded:text-cream",
+            "size-10 rounded-full text-forest hover:bg-forest/5 hover:text-forest aria-expanded:bg-forest/5 aria-expanded:text-forest",
             className,
           )}
         >
@@ -49,7 +49,7 @@ export function MobileMenu({
       <SheetContent
         side="right"
         closeLabel={labels.close}
-        className="w-[86%] gap-0 border-none bg-forest px-6 pt-20 pb-8 text-cream [&>[data-slot=sheet-close]]:top-5 [&>[data-slot=sheet-close]]:right-5 [&>[data-slot=sheet-close]]:size-11 [&>[data-slot=sheet-close]]:rounded-full [&>[data-slot=sheet-close]]:text-cream [&>[data-slot=sheet-close]]:hover:bg-cream/10 [&>[data-slot=sheet-close]_svg]:size-6"
+        className="w-[86%] gap-0 border-none bg-cream px-6 pt-20 pb-8 text-forest [&>[data-slot=sheet-close]]:top-5 [&>[data-slot=sheet-close]]:right-5 [&>[data-slot=sheet-close]]:size-11 [&>[data-slot=sheet-close]]:rounded-full [&>[data-slot=sheet-close]]:text-forest [&>[data-slot=sheet-close]]:hover:bg-forest/5 [&>[data-slot=sheet-close]_svg]:size-6"
       >
         <SheetTitle className="sr-only">{labels.title}</SheetTitle>
         <nav aria-label={labels.title}>
@@ -57,14 +57,14 @@ export function MobileMenu({
             {items.map((item) => {
               const active = item.key === current;
               return (
-                <li key={item.key} className="border-b border-cream/10">
+                <li key={item.key} className="border-b border-line">
                   <SheetClose asChild>
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center justify-between py-4 font-heading text-2xl text-cream transition-colors hover:text-gold",
-                        active && "text-gold",
+                        "flex items-center justify-between py-4 text-2xl tracking-[-0.03em] text-forest transition-colors hover:text-sage",
+                        active && "text-sage",
                       )}
                     >
                       {item.label}
@@ -75,10 +75,15 @@ export function MobileMenu({
             })}
           </ul>
           <ul className="mt-8 flex flex-col gap-3">
-            {highlighted.map((item) => (
+            {highlighted.map((item, index) => (
               <li key={item.key}>
                 <SheetClose asChild>
-                  <Button asChild variant="gold" size="cta" className="w-full">
+                  <Button
+                    asChild
+                    variant={index === 0 ? "forest" : "outline-forest"}
+                    size="cta"
+                    className="w-full"
+                  >
                     <Link href={item.href}>{item.label}</Link>
                   </Button>
                 </SheetClose>
