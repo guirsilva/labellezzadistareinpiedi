@@ -62,12 +62,7 @@ export default async function DonatePage({ params }: LangParams) {
                   strongClassName="font-semibold text-forest"
                 />
               </p>
-              <Button
-                asChild
-                variant="gold-outline"
-                size="cta"
-                className="mt-5"
-              >
+              <Button asChild variant="forest" size="cta" className="mt-5">
                 <Link href={href(locale, "stories")}>{afterDonation.cta}</Link>
               </Button>
             </div>
@@ -76,7 +71,7 @@ export default async function DonatePage({ params }: LangParams) {
         <Reveal>
           <section
             aria-labelledby="obrigado"
-            className={`${endingGrid} items-center border-t border-line`}
+            className="flex flex-col items-center gap-4 border-t border-line py-[clamp(36px,5vw,72px)] text-center"
           >
             <h2 id="obrigado" className={endingTitle}>
               {thanks.title}{" "}
@@ -84,7 +79,7 @@ export default async function DonatePage({ params }: LangParams) {
                 {thanks.accent}
               </em>
             </h2>
-            <p className={endingText}>{thanks.text}</p>
+            <p className={`${endingText} mx-auto`}>{thanks.text}</p>
           </section>
         </Reveal>
       </div>

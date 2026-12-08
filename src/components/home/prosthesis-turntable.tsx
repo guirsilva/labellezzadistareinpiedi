@@ -3,30 +3,29 @@
 import { useEffect, useRef } from "react";
 
 /*
- * Prótese ilustrada (encaixe, adaptador, joelho, tubo, adaptador do tornozelo
- * e pé), renderizada em 72 vistas — uma a cada 5°, uma volta completa —
- * de 260×560 px, em 6 folhas WebP de 6 colunas × 2 linhas (~510 KB no total).
- * Entre duas vistas vizinhas o canvas faz uma transição suave, então o giro
- * fica contínuo mesmo com o scroll bem lento.
+ * Quadros gerados a partir de assets/protese_3d.mov: 58 vistas (uma volta
+ * completa), 222×560 px cada, com o fundo preto recortado só a partir das
+ * bordas — o interior escuro do encaixe é preservado em todos os ângulos.
+ * Ficam em 5 folhas WebP de 6 colunas × 2 linhas (~560 KB no total).
  */
 const SRC = "/images/prosthesis";
-const FRAME_W = 260;
+const FRAME_W = 222;
 const FRAME_H = 560;
 const COLS = 6;
 const PER_SHEET = 12;
-const FRAMES = 72;
+const FRAMES = 58;
 const SHEETS = Math.ceil(FRAMES / PER_SHEET);
-/** Vista de três quartos (a mesma do pôster). */
-const START = 65;
-/** Giro de entrada: quantas vistas e em quanto tempo. */
-const INTRO = 9;
+/** Quadro de frente (o mesmo do pôster). */
+const START = 22;
+/** Giro de entrada: quantos quadros e em quanto tempo. */
+const INTRO = 7;
 const INTRO_MS = 1400;
 /** Curva do arco dourado (viewBox 1000 × 200). */
 const ARC = "M0 150 C 260 40, 560 30, 760 92 S 960 170, 1000 140";
 
 const easeOut = (t: number) => 1 - (1 - t) ** 3;
-const wrap = (n: number) => ((n % FRAMES) + FRAMES) % FRAMES;
-const frameAt = (p: number) => wrap(START + Math.round(p));
+const frameAt = (p: number) =>
+  (((START + Math.round(p)) % FRAMES) + FRAMES) % FRAMES;
 
 type ProsthesisTurntableProps = {
   label: string;
@@ -55,8 +54,6 @@ export function ProsthesisTurntable({ label }: ProsthesisTurntableProps) {
     if (!figure || !canvas || !arc || !path || !dot || !opening || !ctx) {
       return;
     }
-    // referência já verificada, para uso dentro de paint()
-    const g: CanvasRenderingContext2D = ctx;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const sheets: HTMLImageElement[] = [];
@@ -111,47 +108,26 @@ export function ProsthesisTurntable({ label }: ProsthesisTurntableProps) {
       const step = Math.min(64, Math.max(16, now - last));
       last = now;
       pos += (target - pos) * (1 - Math.exp(-step / 70));
-      if (Math.abs(target - pos) < 0.01) pos = target;
+      if (Math.abs(target - pos) < 0.05) pos = target;
 
       const p = pos + introOffset(now);
-      // duas vistas vizinhas e quanto já se avançou de uma para a outra
-      const base = Math.floor(p);
-      const mix = Math.round((p - base) * 24) / 24;
-      const a = wrap(START + base);
-      const b = wrap(a + 1);
-      const key = a + mix;
-      const sheetA = loadSheet(Math.floor(a / PER_SHEET));
-      const sheetB = loadSheet(Math.floor(b / PER_SHEET));
-      const ready = (img: HTMLImageElement) => img.complete && img.naturalWidth;
-      if (drawn !== key && ready(sheetA)) {
-        const blit = (img: HTMLImageElement, frame: number) => {
-          const k = frame % PER_SHEET;
-          g.drawImage(
-            img,
-            (k % COLS) * FRAME_W,
-            Math.floor(k / COLS) * FRAME_H,
-            FRAME_W,
-            FRAME_H,
-            0,
-            0,
-            FRAME_W,
-            FRAME_H,
-          );
-        };
-        g.clearRect(0, 0, FRAME_W, FRAME_H);
-        if (mix > 0 && ready(sheetB)) {
-          // mistura exata das duas vistas: A·(1−t) + B·t
-          g.globalAlpha = 1 - mix;
-          blit(sheetA, a);
-          g.globalCompositeOperation = "lighter";
-          g.globalAlpha = mix;
-          blit(sheetB, b);
-          g.globalCompositeOperation = "source-over";
-          g.globalAlpha = 1;
-        } else {
-          blit(sheetA, a);
-        }
-        drawn = key;
+      const frame = frameAt(p);
+      const sheet = loadSheet(Math.floor(frame / PER_SHEET));
+      if (drawn !== frame && sheet.complete && sheet.naturalWidth) {
+        const k = frame % PER_SHEET;
+        ctx?.clearRect(0, 0, FRAME_W, FRAME_H);
+        ctx?.drawImage(
+          sheet,
+          (k % COLS) * FRAME_W,
+          Math.floor(k / COLS) * FRAME_H,
+          FRAME_W,
+          FRAME_H,
+          0,
+          0,
+          FRAME_W,
+          FRAME_H,
+        );
+        drawn = frame;
         if (figure) figure.dataset.ready = "true";
       }
 

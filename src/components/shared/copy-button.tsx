@@ -11,7 +11,7 @@ type CopyButtonProps = {
   label: string;
   /** Mensagem do toast de confirmação (ex.: "IBAN COPIATO ✓"). */
   toastMessage: string;
-  variant?: "gold" | "outline-forest";
+  variant?: "forest" | "outline-forest";
   className?: string;
 };
 
@@ -39,7 +39,7 @@ export function CopyButton({
   value,
   label,
   toastMessage,
-  variant = "gold",
+  variant = "forest",
   className,
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);

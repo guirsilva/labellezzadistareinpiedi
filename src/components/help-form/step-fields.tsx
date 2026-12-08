@@ -3,6 +3,7 @@
 import type { ChangeEvent } from "react";
 
 import { CheckboxGroupField } from "@/components/forms/checkbox-group-field";
+import { DateField } from "@/components/forms/date-field";
 import type { OtherOption } from "@/components/forms/other-input";
 import { type ChoiceOption, RadioField } from "@/components/forms/radio-field";
 import { TextAreaField } from "@/components/forms/text-area-field";
@@ -91,9 +92,8 @@ export function StepFields({
             label={t.fullName}
             autoComplete="name"
           />
-          <TextField
+          <DateField
             {...text("birthDate")}
-            type="date"
             label={t.birthDate}
             autoComplete="bday"
           />
@@ -165,7 +165,7 @@ export function StepFields({
             error={errors.levels}
             other={other("levelsOther", t.levelOptions)}
           />
-          <TextField {...text("when")} type="date" label={t.when} />
+          <DateField {...text("when")} label={t.when} />
           <TextAreaField
             idPrefix={ID}
             name="story"

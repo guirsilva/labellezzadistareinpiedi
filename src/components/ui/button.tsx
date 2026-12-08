@@ -19,12 +19,9 @@ const buttonVariants = cva(
           "bg-destructive/10 text-destructive hover:bg-destructive/20 focus-visible:border-destructive/40 focus-visible:ring-destructive/20 dark:bg-destructive/20 dark:hover:bg-destructive/30 dark:focus-visible:ring-destructive/40",
         link: "text-primary underline-offset-4 hover:underline",
         // Variantes da marca
-        gold: "bg-gold text-forest hover:bg-[#e2c06a] hover:-translate-y-0.5 hover:shadow-md hover:shadow-forest/15",
-        /** Dourado com halo suave em volta (no lugar de um contorno fino). */
-        "gold-outline":
-          "bg-gold text-forest shadow-[0_0_0_4px_rgb(216_176_76/0.22),0_6px_14px_-8px_rgb(16_62_50/0.35)] hover:bg-[#e2c06a] hover:-translate-y-0.5 hover:shadow-[0_0_0_5px_rgb(216_176_76/0.3),0_10px_18px_-10px_rgb(16_62_50/0.4)]",
+        /** Botão padrão: verde sólido e minimalista (sem sombra nem deslocamento). */
         forest:
-          "bg-forest-deep text-cream hover:bg-[#28654c] hover:-translate-y-0.5 hover:shadow-md hover:shadow-forest/20",
+          "bg-forest-deep text-cream transition-colors duration-200 hover:bg-[#28654c]",
         "outline-forest":
           "border-forest/70 bg-transparent text-forest hover:bg-forest hover:text-cream",
         "outline-cream":

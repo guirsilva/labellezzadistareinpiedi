@@ -84,7 +84,7 @@ export default async function TransparencyPage({ params }: LangParams) {
         <p className={editorialText}>
           <Markup text={after.text} strongClassName={strong} />
         </p>
-        <Button asChild variant="gold-outline" size="cta" className="mt-4">
+        <Button asChild variant="forest" size="cta" className="mt-4">
           <Link href={href(locale, "stories")}>{after.cta}</Link>
         </Button>
       </EditorialSection>
@@ -96,7 +96,7 @@ export default async function TransparencyPage({ params }: LangParams) {
           </p>
         ))}
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <Button asChild variant="gold-outline" size="cta">
+          <Button asChild variant="forest" size="cta">
             <Link href={href(locale, "donate")}>{tax.ctaDonate}</Link>
           </Button>
           <Button asChild variant="outline-forest" size="cta">

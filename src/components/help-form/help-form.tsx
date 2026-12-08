@@ -157,7 +157,7 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
           </div>
           <Button
             type="button"
-            variant="gold"
+            variant="forest"
             size="cta"
             onClick={() => goTo("form", 1)}
             className="w-full sm:w-auto sm:self-start"
@@ -251,7 +251,7 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
             ) : (
               <Button
                 type="submit"
-                variant="gold"
+                variant="forest"
                 size="cta"
                 disabled={!consent}
                 className="w-full sm:w-auto"

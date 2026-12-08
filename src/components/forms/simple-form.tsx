@@ -162,7 +162,7 @@ export function SimpleForm({
       <div className="sm:col-span-2">
         <Button
           type="submit"
-          variant="gold"
+          variant="forest"
           size="cta"
           className="w-full sm:w-auto"
         >

@@ -21,12 +21,7 @@ export function HowWeHelp({ locale, content }: HowWeHelpProps) {
             {content.title}
           </h2>
           <p className="mt-[13px] text-ink-muted">{content.text}</p>
-          <Button
-            asChild
-            variant="gold-outline"
-            size="cta"
-            className="mt-[26px]"
-          >
+          <Button asChild variant="forest" size="cta" className="mt-[26px]">
             <Link href={href(locale, "help")}>{content.cta}</Link>
           </Button>
         </Reveal>

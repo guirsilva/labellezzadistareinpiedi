@@ -45,12 +45,15 @@ export function Hero({ locale, hero, institutional }: HeroProps) {
           <Button asChild variant="forest" size="cta" className="h-[46px]">
             <Link href={href(locale, "donate")}>{hero.ctaSupport}</Link>
           </Button>
-          <Link href={href(locale, "stories")} className={inlineLink}>
+          <Link
+            href={href(locale, "stories")}
+            className={`${inlineLink} hidden sm:inline`}
+          >
             {hero.ctaStories}
           </Link>
           <Link
             href={href(locale, "help")}
-            className={`${inlineLink} basis-full sm:hidden`}
+            className={`${inlineLink} sm:hidden`}
           >
             {hero.ctaHelp}
           </Link>

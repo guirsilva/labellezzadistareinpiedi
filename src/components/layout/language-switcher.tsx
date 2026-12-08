@@ -5,8 +5,8 @@ import { usePathname } from "next/navigation";
 import { href, type Locale, pageKeyFromPathname } from "@/i18n/config";
 import { cn } from "@/lib/utils";
 
-/** Ordem de exibição do script: PT/IT. */
-const displayOrder: Locale[] = ["pt", "it"];
+/** Italiano (idioma principal) à esquerda: IT/PT. */
+const displayOrder: Locale[] = ["it", "pt"];
 
 type LanguageSwitcherProps = {
   current: Locale;
@@ -16,7 +16,7 @@ type LanguageSwitcherProps = {
   className?: string;
 };
 
-/** Seletor PT/IT: troca o idioma mantendo a mesma página. */
+/** Seletor IT/PT: troca o idioma mantendo a mesma página. */
 export function LanguageSwitcher({
   current,
   groupLabel,

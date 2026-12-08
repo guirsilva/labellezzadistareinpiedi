@@ -37,7 +37,7 @@ export function Impact({ locale, content }: ImpactProps) {
           <Markup text={content.title} />
         </h2>
         <p className="mt-[13px] text-ink-muted">{content.text}</p>
-        <Button asChild variant="gold-outline" size="cta" className="mt-5">
+        <Button asChild variant="forest" size="cta" className="mt-5">
           <Link href={href(locale, "stories", "malu")}>{content.cta}</Link>
         </Button>
       </Reveal>

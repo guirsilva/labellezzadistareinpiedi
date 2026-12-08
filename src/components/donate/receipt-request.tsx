@@ -159,7 +159,7 @@ export function ReceiptRequest({ ctaLabel, form }: ReceiptRequestProps) {
       />
       <Button
         type="submit"
-        variant="gold"
+        variant="forest"
         size="cta"
         disabled={!consent}
         className="w-full sm:w-auto sm:self-start"
