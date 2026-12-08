@@ -60,14 +60,15 @@ export default async function TransparencyPage({ params }: LangParams) {
           {journey.steps.map((step, index) => (
             <li key={step.title} className="min-w-0">
               <Reveal delay={index * 70}>
-                <div className="mb-[7px] flex items-center gap-[9px]">
+                {/* celular: número acima do título, que usa a coluna inteira */}
+                <div className="mb-[7px] flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-[9px]">
                   <span
                     aria-hidden="true"
                     className="inline-grid size-7 flex-none place-items-center rounded-full bg-[#e3e9de] text-sm font-semibold tabular-nums"
                   >
                     {index + 1}
                   </span>
-                  <h3 className="text-[clamp(1.18rem,1.65vw,1.5rem)] leading-[1.16] tracking-[-0.035em]">
+                  <h3 className="min-w-0 text-[1.1rem] leading-[1.16] tracking-[-0.035em] [overflow-wrap:break-word] sm:text-[clamp(1.18rem,1.65vw,1.5rem)]">
                     {step.title}
                   </h3>
                 </div>

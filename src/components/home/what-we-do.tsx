@@ -45,7 +45,7 @@ export function WhatWeDo({ content }: WhatWeDoProps) {
                 >
                   {icons[index]}
                 </svg>
-                <h3 className="text-[21px] leading-[1.18] tracking-[-0.035em] md:text-[25px]">
+                <h3 className="min-w-0 text-[21px] leading-[1.18] tracking-[-0.035em] [overflow-wrap:break-word] md:text-[clamp(20px,2.1vw,25px)]">
                   {pillar.title}
                 </h3>
                 <p className="text-base text-[#d7e0d5] md:mt-2.5">

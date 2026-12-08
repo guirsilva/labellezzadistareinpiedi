@@ -47,7 +47,11 @@ export default async function StoriesPage({ params }: LangParams) {
         </h1>
       </div>
 
-      <StoriesReel people={reel} />
+      <StoriesReel
+        people={reel}
+        previousLabel={ui.previousPhoto}
+        nextLabel={ui.nextPhoto}
+      />
 
       <div className="mx-auto mt-[clamp(24px,4vw,64px)] w-[calc(100%-38px)] max-w-[1020px] sm:w-[89%]">
         {people.map((person) => (

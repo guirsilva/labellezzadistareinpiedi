@@ -8,7 +8,7 @@ export const pageWidth =
 
 /** Título grande de abertura das páginas internas (h1). */
 export const pageTitleClass =
-  "text-[clamp(2.8rem,5.7vw,5.5rem)] leading-[1.01] tracking-[-0.066em]";
+  "text-[clamp(2.5rem,5.7vw,5.5rem)] leading-[1.01] tracking-[-0.066em] [overflow-wrap:break-word]";
 
 type PageIntroProps = {
   eyebrow: string;
@@ -32,7 +32,7 @@ export function PageIntro({
       <p className="text-[0.81rem] font-semibold tracking-[0.13em] uppercase">
         {eyebrow}
       </p>
-      <h1 className="my-[22px] text-[clamp(46px,6.2vw,88px)] leading-[0.98] tracking-[-0.068em]">
+      <h1 className="my-[22px] text-[clamp(40px,6.2vw,88px)] leading-[0.98] tracking-[-0.068em] [overflow-wrap:break-word]">
         {title}{" "}
         <em className="block font-serif font-normal text-[#526d51]">
           {accent}

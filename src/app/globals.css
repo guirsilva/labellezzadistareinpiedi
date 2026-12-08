@@ -342,6 +342,41 @@ giro-protese {
     transform: translate3d(-50%, 0, 0);
   }
 }
+/* setas: só no mobile */
+.reel-arrows {
+  display: none;
+}
+/* mobile: sem rolagem automática; rola com o dedo e encaixa em cada retrato */
+@media (max-width: 720px) {
+  .reel {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 19px;
+    /* fim da faixa vem do padding da lista (o Safari ignora o padding final do contêiner) */
+    padding-left: 19px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .reel::-webkit-scrollbar {
+    display: none;
+  }
+  .reel-track {
+    animation: none;
+  }
+  .reel-run[aria-hidden="true"] {
+    display: none;
+  }
+  .reel-run {
+    padding-right: 19px;
+  }
+  .reel-run > li {
+    scroll-snap-align: start;
+  }
+  .reel-arrows {
+    display: flex;
+  }
+}
 
 /* Respeita "reduzir movimento" do sistema */
 @media (prefers-reduced-motion: reduce) {

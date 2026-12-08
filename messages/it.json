@@ -34,6 +34,8 @@
     "otherPlaceholder": "Quale?",
     "optional": "Facoltativo",
     "photoOf": "Foto di {name}",
+    "previousPhoto": "Foto precedente",
+    "nextPhoto": "Foto successiva",
     "notFoundTitle": "Pagina non trovata",
     "backHome": "Torna alla Home"
   },
