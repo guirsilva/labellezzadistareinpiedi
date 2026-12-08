@@ -3,73 +3,45 @@
 import { useEffect, useRef } from "react";
 
 /*
- * Prótese ilustrada (encaixe, adaptador, joelho, tubo, adaptador do tornozelo
- * e pé), renderizada em 72 vistas — uma a cada 5°, uma volta completa —
- * de 260×560 px, em 6 folhas WebP de 6 colunas × 2 linhas (~510 KB no total).
- * Entre duas vistas vizinhas o canvas faz uma transição suave, então o giro
- * fica contínuo mesmo com o scroll bem lento.
+ * Prótese 3D girando: vídeo de 4 s (1280×720, fundo preto de estúdio, uma
+ * volta completa) em loop, mudo, mostrado num cartão escuro recortado em
+ * retrato. O scroll continua movendo o ponto no arco dourado e a palavra
+ * gigante do hero (`--wx` no `.opening`).
  */
-const SRC = "/images/prosthesis";
-const FRAME_W = 260;
-const FRAME_H = 560;
-const COLS = 6;
-const PER_SHEET = 12;
-const FRAMES = 72;
-const SHEETS = Math.ceil(FRAMES / PER_SHEET);
-/** Vista de três quartos (a mesma do pôster). */
-const START = 65;
-/** Giro de entrada: quantas vistas e em quanto tempo. */
-const INTRO = 9;
-const INTRO_MS = 1400;
+const VIDEO = "/videos/protese_3d_motion.mp4";
+const POSTER = "/videos/protese_3d_motion-poster.webp";
 /** Curva do arco dourado (viewBox 1000 × 200). */
 const ARC = "M0 150 C 260 40, 560 30, 760 92 S 960 170, 1000 140";
-
-const easeOut = (t: number) => 1 - (1 - t) ** 3;
-const wrap = (n: number) => ((n % FRAMES) + FRAMES) % FRAMES;
-const frameAt = (p: number) => wrap(START + Math.round(p));
 
 type ProsthesisTurntableProps = {
   label: string;
 };
 
 /**
- * Prótese que gira conforme o scroll (uma volta enquanto o hero sai da tela),
- * com um giro curto de entrada. Também move a palavra gigante do hero
- * (`--wx` no `.opening`). Com "reduzir movimento", fica parada de frente.
+ * Com "reduzir movimento", o vídeo fica parado no primeiro quadro (de frente).
+ * Fora da tela, o vídeo pausa.
  */
 export function ProsthesisTurntable({ label }: ProsthesisTurntableProps) {
   const figureRef = useRef<HTMLElement>(null);
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const arcRef = useRef<SVGSVGElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   const dotRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const figure = figureRef.current;
-    const canvas = canvasRef.current;
+    const video = videoRef.current;
     const arc = arcRef.current;
     const path = pathRef.current;
     const dot = dotRef.current;
     const opening = figure?.closest<HTMLElement>(".opening");
-    const ctx = canvas?.getContext("2d");
-    if (!figure || !canvas || !arc || !path || !dot || !opening || !ctx) {
-      return;
-    }
-    // referência já verificada, para uso dentro de paint()
-    const g: CanvasRenderingContext2D = ctx;
+    if (!figure || !video || !arc || !path || !dot || !opening) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const sheets: HTMLImageElement[] = [];
     let disposed = false;
-
-    let target = 0;
-    let pos = 0;
-    let progress = 0;
-    let drawn = -1;
+    let visible = true;
     let pending = 0;
-    let last = 0;
-    let introStart: number | null = null;
-    let introDone = reduced.matches;
+    let progress = 0;
 
     // geometria medida só no resize (nada de getBoundingClientRect por quadro)
     const geo = { len: 0, left: 0, top: 0, width: 0, height: 0, hero: 1 };
@@ -84,103 +56,38 @@ export function ProsthesisTurntable({ label }: ProsthesisTurntableProps) {
       geo.hero = opening.offsetHeight || 1;
     };
 
-    const loadSheet = (index: number) => {
-      if (sheets[index]) return sheets[index];
-      const image = new Image();
-      image.decoding = "async";
-      image.onload = queue;
-      image.src = `${SRC}/${index}.webp`;
-      sheets[index] = image;
-      return image;
-    };
-
-    const introOffset = (now: number) => {
-      if (introDone) return 0;
-      if (introStart === null) return -INTRO;
-      const t = Math.min(1, (now - introStart) / INTRO_MS);
-      if (t >= 1) {
-        introDone = true;
-        return 0;
+    const playback = () => {
+      if (reduced.matches || !visible) {
+        video.pause();
+        if (reduced.matches) video.currentTime = 0;
+        return;
       }
-      return -INTRO * (1 - easeOut(t));
+      // autoplay bloqueado: fica o pôster/primeiro quadro
+      video.play().catch(() => {});
     };
 
-    function paint(now: number) {
+    const markReady = () => {
+      figure.dataset.ready = "true";
+    };
+    if (video.readyState >= 2) markReady();
+    else video.addEventListener("loadeddata", markReady, { once: true });
+
+    // ponto percorre o arco conforme o scroll
+    function paint() {
       pending = 0;
-      if (disposed) return;
-      const step = Math.min(64, Math.max(16, now - last));
-      last = now;
-      pos += (target - pos) * (1 - Math.exp(-step / 70));
-      if (Math.abs(target - pos) < 0.01) pos = target;
-
-      const p = pos + introOffset(now);
-      // duas vistas vizinhas e quanto já se avançou de uma para a outra
-      const base = Math.floor(p);
-      const mix = Math.round((p - base) * 24) / 24;
-      const a = wrap(START + base);
-      const b = wrap(a + 1);
-      const key = a + mix;
-      const sheetA = loadSheet(Math.floor(a / PER_SHEET));
-      const sheetB = loadSheet(Math.floor(b / PER_SHEET));
-      const ready = (img: HTMLImageElement) => img.complete && img.naturalWidth;
-      if (drawn !== key && ready(sheetA)) {
-        const blit = (img: HTMLImageElement, frame: number) => {
-          const k = frame % PER_SHEET;
-          g.drawImage(
-            img,
-            (k % COLS) * FRAME_W,
-            Math.floor(k / COLS) * FRAME_H,
-            FRAME_W,
-            FRAME_H,
-            0,
-            0,
-            FRAME_W,
-            FRAME_H,
-          );
-        };
-        g.clearRect(0, 0, FRAME_W, FRAME_H);
-        if (mix > 0 && ready(sheetB)) {
-          // mistura exata das duas vistas: A·(1−t) + B·t
-          g.globalAlpha = 1 - mix;
-          blit(sheetA, a);
-          g.globalCompositeOperation = "lighter";
-          g.globalAlpha = mix;
-          blit(sheetB, b);
-          g.globalCompositeOperation = "source-over";
-          g.globalAlpha = 1;
-        } else {
-          blit(sheetA, a);
-        }
-        drawn = key;
-        if (figure) figure.dataset.ready = "true";
-      }
-
-      // luz acompanha o giro; ponto percorre o arco conforme o scroll
-      const angle = (p / FRAMES) * Math.PI * 2;
-      figure?.style.setProperty(
-        "--lx",
-        `${(-16 * Math.sin(angle)).toFixed(2)}%`,
-      );
-      if (geo.len && path && dot) {
-        const point = path.getPointAtLength(geo.len * (0.06 + 0.88 * progress));
-        const x = geo.left + (point.x / 1000) * geo.width;
-        const y = geo.top + (point.y / 200) * geo.height;
-        dot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
-      }
-
-      if (pos !== target || (!introDone && introStart !== null)) queue();
+      if (disposed || !geo.len || !path || !dot) return;
+      const point = path.getPointAtLength(geo.len * (0.06 + 0.88 * progress));
+      const x = geo.left + (point.x / 1000) * geo.width;
+      const y = geo.top + (point.y / 200) * geo.height;
+      dot.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)`;
     }
-
-    function queue() {
+    const queue = () => {
       if (!pending && !disposed) pending = requestAnimationFrame(paint);
-    }
+    };
 
     const sync = () => {
       if (reduced.matches) {
-        introDone = true;
         progress = 0;
-        target = 0;
-        pos = 0;
         opening.style.setProperty("--wx", "0");
         queue();
         return;
@@ -189,7 +96,6 @@ export function ProsthesisTurntable({ label }: ProsthesisTurntableProps) {
       // fora do hero não há o que atualizar
       if (y > geo.hero * 1.2 && progress === 1) return;
       progress = Math.min(1, Math.max(0, y / (geo.hero * 0.9)));
-      target = progress * FRAMES;
       const drift = window.innerWidth < 721 ? 0.07 : 0.22;
       opening.style.setProperty(
         "--wx",
@@ -202,36 +108,37 @@ export function ProsthesisTurntable({ label }: ProsthesisTurntableProps) {
       measure();
       sync();
     };
+    const onMotionChange = () => {
+      sync();
+      playback();
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      playback();
+    });
+    observer.observe(figure);
 
     measure();
     sync();
-
-    // primeira folha (a do quadro inicial) antes; o resto em seguida
-    const first = loadSheet(Math.floor(frameAt(-INTRO) / PER_SHEET));
-    const startIntro = () => {
-      if (disposed) return;
-      introStart = performance.now();
-      queue();
-      for (let i = 0; i < SHEETS; i++) loadSheet(i);
-    };
-    if (first.complete && first.naturalWidth) startIntro();
-    else first.addEventListener("load", startIntro, { once: true });
+    playback();
 
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", onResize);
-    reduced.addEventListener("change", sync);
+    reduced.addEventListener("change", onMotionChange);
     return () => {
       disposed = true;
       if (pending) cancelAnimationFrame(pending);
+      observer.disconnect();
+      video.removeEventListener("loadeddata", markReady);
       window.removeEventListener("scroll", sync);
       window.removeEventListener("resize", onResize);
-      reduced.removeEventListener("change", sync);
+      reduced.removeEventListener("change", onMotionChange);
     };
   }, []);
 
   return (
     <figure ref={figureRef} className="turntable" role="img" aria-label={label}>
-      <div aria-hidden="true" className="turntable-light" />
       <svg
         ref={arcRef}
         aria-hidden="true"
@@ -241,18 +148,18 @@ export function ProsthesisTurntable({ label }: ProsthesisTurntableProps) {
       >
         <path ref={pathRef} d={ARC} pathLength={1} />
       </svg>
-      <div aria-hidden="true" className="turntable-floor" />
       <div aria-hidden="true" className="turntable-spin">
-        {/* pôster leve até a primeira folha carregar (e sem JavaScript) */}
-        {/* biome-ignore lint/performance/noImgElement: imagem decorativa trocada pelo canvas */}
-        <img
-          src={`${SRC}/poster.webp`}
-          alt=""
-          width={FRAME_W}
-          height={FRAME_H}
-          fetchPriority="high"
+        <video
+          ref={videoRef}
+          src={VIDEO}
+          poster={POSTER}
+          muted
+          loop
+          playsInline
+          preload="auto"
+          disablePictureInPicture
+          tabIndex={-1}
         />
-        <canvas ref={canvasRef} width={FRAME_W} height={FRAME_H} />
       </div>
       <i ref={dotRef} aria-hidden="true" className="turntable-dot" />
     </figure>

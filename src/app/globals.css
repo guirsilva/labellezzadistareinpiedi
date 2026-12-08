@@ -272,24 +272,6 @@ html[lang="pt"] .opening-bigword span {
   min-height: 420px;
   margin: 0;
 }
-.turntable-light {
-  position: absolute;
-  z-index: 0;
-  left: 15%;
-  top: 4%;
-  width: 70%;
-  height: 62%;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    #fffef8 0%,
-    rgb(255 253 244 / 0.75) 45%,
-    rgb(255 253 244 / 0) 100%
-  );
-  transform: translate3d(var(--lx, 0%), 0, 0);
-  will-change: transform;
-  pointer-events: none;
-}
 .turntable-arc {
   position: absolute;
   z-index: 1;
@@ -334,45 +316,27 @@ html[lang="pt"] .opening-bigword span {
   opacity: 1;
   transition: opacity 0.5s 1.2s;
 }
-.turntable-floor {
-  position: absolute;
-  z-index: 1;
-  left: 30%;
-  right: 30%;
-  bottom: 4.5%;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgb(16 62 50 / 0.26) 0%,
-    rgb(16 62 50 / 0.1) 45%,
-    transparent 72%
-  );
-  filter: blur(5px);
-}
+/* cartão escuro em retrato: o vídeo (16:9, fundo preto) é cortado no centro */
 .turntable-spin {
   position: absolute;
   z-index: 2;
-  inset: 0 4% 3% 4%;
+  top: 2%;
+  bottom: 3%;
+  left: 50%;
+  aspect-ratio: 3 / 4;
+  max-width: 92%;
+  translate: -50% 0;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #050505;
+  box-shadow: 0 24px 50px -28px rgb(16 62 50 / 0.55);
   pointer-events: none;
 }
-.turntable-spin img,
-.turntable-spin canvas {
-  position: absolute;
-  inset: 0;
+.turntable-spin video {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-}
-.turntable-spin canvas {
-  visibility: hidden;
-}
-.turntable[data-ready="true"] .turntable-spin canvas {
-  visibility: visible;
-}
-.turntable[data-ready="true"] .turntable-spin img {
-  visibility: hidden;
+  object-fit: cover;
 }
 
 /* faixa institucional sobre o hero */
@@ -415,21 +379,19 @@ html[lang="pt"] .opening-bigword span {
     margin-top: 6px;
   }
   .turntable-spin {
-    inset: 0 4% 4% 40%;
-  }
-  .turntable-light {
-    left: 30%;
-    width: 80%;
+    top: 0;
+    bottom: 4%;
+    left: auto;
+    right: 4%;
+    max-width: 56%;
+    translate: none;
+    border-radius: 18px;
   }
   .turntable-arc {
     left: -8%;
     width: 116%;
     top: 48%;
     height: 30%;
-  }
-  .turntable-floor {
-    left: 52%;
-    right: 8%;
   }
   .opening-bigword {
     bottom: 150px;
