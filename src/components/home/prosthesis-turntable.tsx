@@ -3,9 +3,9 @@
 import { useEffect, useRef } from "react";
 
 /*
- * Prótese 3D (de assets/protese_3d_motion.mp4, com o fundo preto removido),
- * em 72 vistas — uma a cada 5°, uma volta completa — de 260×560 px, em
- * 6 folhas WebP com transparência, de 6 colunas × 2 linhas (~800 KB no total).
+ * Prótese ilustrada (encaixe, adaptador, joelho, tubo, adaptador do tornozelo
+ * e pé), renderizada em 72 vistas — uma a cada 5°, uma volta completa —
+ * de 260×560 px, em 6 folhas WebP de 6 colunas × 2 linhas (~510 KB no total).
  * Entre duas vistas vizinhas o canvas faz uma transição suave, então o giro
  * fica contínuo mesmo com o scroll bem lento.
  */
