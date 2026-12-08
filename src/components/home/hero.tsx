@@ -3,8 +3,8 @@ import { Markup } from "@/components/shared/markup";
 import { Button } from "@/components/ui/button";
 import { href, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { GiroProtese } from "./giro-protese";
 import { InstitutionalStrip } from "./institutional-strip";
-import { ProsthesisTurntable } from "./prosthesis-turntable";
 
 type HeroProps = {
   locale: Locale;
@@ -17,7 +17,7 @@ const inlineLink =
 
 export function Hero({ locale, hero, institutional }: HeroProps) {
   return (
-    <section className="opening">
+    <section className="opening" data-capa>
       <div aria-hidden="true" className="opening-bigword">
         <span>{hero.bigword}</span>
       </div>
@@ -60,7 +60,7 @@ export function Hero({ locale, hero, institutional }: HeroProps) {
         </div>
       </div>
 
-      <ProsthesisTurntable label={hero.prosthesisLabel} />
+      <GiroProtese label={hero.prosthesisLabel} />
 
       <InstitutionalStrip strip={institutional} />
     </section>

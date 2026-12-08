@@ -262,117 +262,11 @@ html[lang="pt"] .opening-bigword span {
   }
 }
 
-/* prótese girando */
-.turntable {
+/* prótese girando: <giro-protese> (public/protese/giro.js, estilos no Shadow DOM) */
+giro-protese {
   position: relative;
   z-index: 2;
-  isolation: isolate;
   align-self: stretch;
-  height: min(76svh, 720px);
-  min-height: 420px;
-  margin: 0;
-}
-.turntable-light {
-  position: absolute;
-  z-index: 0;
-  left: 15%;
-  top: 4%;
-  width: 70%;
-  height: 62%;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    #fffef8 0%,
-    rgb(255 253 244 / 0.75) 45%,
-    rgb(255 253 244 / 0) 100%
-  );
-  transform: translate3d(var(--lx, 0%), 0, 0);
-  will-change: transform;
-  pointer-events: none;
-}
-.turntable-arc {
-  position: absolute;
-  z-index: 1;
-  left: -62%;
-  top: 47%;
-  width: 176%;
-  height: 36%;
-  overflow: visible;
-  pointer-events: none;
-}
-.turntable-arc path {
-  fill: none;
-  stroke: var(--color-gold);
-  stroke-opacity: 0.62;
-  stroke-width: 1.2;
-  vector-effect: non-scaling-stroke;
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: turntable-draw 1.4s 0.2s cubic-bezier(0.33, 0, 0.2, 1) forwards;
-}
-@keyframes turntable-draw {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-.turntable-dot {
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  top: 0;
-  width: 8px;
-  height: 8px;
-  margin: -4px 0 0 -4px;
-  border-radius: 50%;
-  background: var(--color-gold-deep);
-  box-shadow: 0 0 0 5px rgb(173 129 46 / 0.16);
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform;
-}
-.turntable[data-ready="true"] .turntable-dot {
-  opacity: 1;
-  transition: opacity 0.5s 1.2s;
-}
-.turntable-floor {
-  position: absolute;
-  z-index: 1;
-  left: 30%;
-  right: 30%;
-  bottom: 4.5%;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(
-    ellipse at center,
-    rgb(16 62 50 / 0.26) 0%,
-    rgb(16 62 50 / 0.1) 45%,
-    transparent 72%
-  );
-  filter: blur(5px);
-}
-.turntable-spin {
-  position: absolute;
-  z-index: 2;
-  inset: 0 4% 3% 4%;
-  pointer-events: none;
-}
-.turntable-spin img,
-.turntable-spin canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.turntable-spin canvas {
-  visibility: hidden;
-}
-.turntable[data-ready="true"] .turntable-spin canvas {
-  visibility: visible;
-}
-.turntable[data-ready="true"] .turntable-spin img {
-  visibility: hidden;
 }
 
 /* faixa institucional sobre o hero */
@@ -409,27 +303,8 @@ html[lang="pt"] .opening-bigword span {
     font-size: clamp(34px, 10.2vw, 44px);
     margin-bottom: 14px;
   }
-  .turntable {
-    height: clamp(240px, 70vw, 320px);
-    min-height: 0;
+  giro-protese {
     margin-top: 6px;
-  }
-  .turntable-spin {
-    inset: 0 4% 4% 40%;
-  }
-  .turntable-light {
-    left: 30%;
-    width: 80%;
-  }
-  .turntable-arc {
-    left: -8%;
-    width: 116%;
-    top: 48%;
-    height: 30%;
-  }
-  .turntable-floor {
-    left: 52%;
-    right: 8%;
   }
   .opening-bigword {
     bottom: 150px;
