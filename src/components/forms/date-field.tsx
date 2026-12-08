@@ -25,6 +25,12 @@ const mobileDate = cn(
   "max-sm:block max-sm:max-w-full max-sm:appearance-none",
   "max-sm:h-14 max-sm:rounded-2xl max-sm:border-[#d9ddcf] max-sm:bg-[#f7f5ed] max-sm:pr-14 max-sm:pl-4 max-sm:text-left max-sm:font-medium max-sm:text-forest max-sm:shadow-none",
   "max-sm:[&::-webkit-date-and-time-value]:text-left",
+  // data escolhida no meio da altura: sem as margens/paddings internos do
+  // navegador e com a altura da linha igual à do campo (56 px − bordas)
+  "max-sm:py-0 max-sm:leading-[54px]",
+  "max-sm:[&::-webkit-date-and-time-value]:m-0 max-sm:[&::-webkit-date-and-time-value]:leading-[54px]",
+  "max-sm:[&::-webkit-datetime-edit]:p-0 max-sm:[&::-webkit-datetime-edit]:leading-[54px]",
+  "max-sm:[&::-webkit-datetime-edit-fields-wrapper]:p-0",
   // o ícone nativo cobre o campo todo, invisível: tocar em qualquer lugar abre o seletor
   "max-sm:[&::-webkit-calendar-picker-indicator]:absolute max-sm:[&::-webkit-calendar-picker-indicator]:inset-0 max-sm:[&::-webkit-calendar-picker-indicator]:h-full max-sm:[&::-webkit-calendar-picker-indicator]:w-full max-sm:[&::-webkit-calendar-picker-indicator]:cursor-pointer max-sm:[&::-webkit-calendar-picker-indicator]:opacity-0",
 );
