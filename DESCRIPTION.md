@@ -1,5 +1,3 @@
-1. A foto da Malu deve ser a que está na versão que atualizamos, a que tem o rosto mais próximo.
+1. Na parte de histórias, no final onde há o botão "doar", coloque esse botão ao lado do texto, e não embaixo dele.
 
-2. Eu não gostei muito dessa borda fininha no botão padrão dourado que você colocou. o formato está bom, mas tente uma borda um pouco mais suave, que seja mais confortável de ver e não pareça que tem um contorno fino. O botão que está no rodapé deve ser um link, na verdade. Portanto, deixe a palavra "doar" na mesma formatação das outras (transparência, preciso de ajuda, etc.)
-
-3. Essa imagem 3d no Hero não está legal. crie uma imagem semelhante, mas que gire em 360° conforme o scroll passa. Não precisa ser tão realista, mas baseie-se nessa imagem que está atualmente. Deve rodar confortavelmente em computadores mais fracos, com uma rotação fluida e suave. Respeite os elementos da prótese, mas pode fazer em um estilo de imagem menos realista.
+2. Pode dexar o rodapé com as bordas superior e inferior um pouco mais compactas. Ele pode ficar ligeiramente menor, mas mantenha o tamanho das imagens e textos.

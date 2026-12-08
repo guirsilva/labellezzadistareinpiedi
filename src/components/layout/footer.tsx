@@ -43,7 +43,7 @@ export function Footer({ locale, dict }: FooterProps) {
 
   return (
     <FooterReveal className="bg-forest-deep text-cream">
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-14 sm:px-6 md:grid-cols-[1.3fr_1fr_auto] md:py-20">
+      <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-10 sm:px-6 md:grid-cols-[1.3fr_1fr_auto] md:py-12">
         <div className="flex flex-col gap-5">
           <BrandLockup alt={ui.logoAlt} tone="dark" />
           <p className="text-[13px] leading-relaxed text-[#d1dbce]">

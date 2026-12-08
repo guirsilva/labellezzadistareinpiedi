@@ -83,7 +83,7 @@ export default async function StoriesPage({ params }: LangParams) {
           </article>
         ))}
 
-        <Reveal className="flex flex-col items-start gap-6 pt-12 sm:pt-16">
+        <Reveal className="flex flex-col items-start gap-6 pt-12 sm:flex-row sm:items-center sm:gap-10 sm:pt-16">
           <h2 className="max-w-[28ch] text-[clamp(22px,2.4vw,30px)] font-normal tracking-[-0.03em] text-ink-muted">
             {stories.follow.title}
           </h2>
@@ -91,7 +91,7 @@ export default async function StoriesPage({ params }: LangParams) {
             asChild
             variant="gold-outline"
             size="cta"
-            className="h-14 px-10 text-base"
+            className="h-14 shrink-0 px-10 text-base"
           >
             <Link href={href(locale, "donate")}>{stories.follow.cta}</Link>
           </Button>
