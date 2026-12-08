@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/shared/reveal";
@@ -5,7 +6,6 @@ import {
   type ReelPerson,
   StoriesReel,
 } from "@/components/stories/stories-reel";
-import { Button } from "@/components/ui/button";
 import { href } from "@/i18n/config";
 import { getDictionary, resolveLocale } from "@/i18n/dictionaries";
 import { buildPageMetadata, type LangParams } from "@/i18n/metadata";
@@ -87,14 +87,16 @@ export default async function StoriesPage({ params }: LangParams) {
           <h2 className="max-w-[28ch] text-[clamp(22px,2.4vw,30px)] font-normal tracking-[-0.03em] text-ink-muted">
             {stories.follow.title}
           </h2>
-          <Button
-            asChild
-            variant="gold-outline"
-            size="cta"
-            className="h-14 shrink-0 px-10 text-base"
+          <Link
+            href={href(locale, "donate")}
+            className="group inline-flex shrink-0 items-center gap-2 text-lg font-semibold text-forest underline decoration-gold decoration-2 underline-offset-[6px] transition-colors hover:text-sage"
           >
-            <Link href={href(locale, "donate")}>{stories.follow.cta}</Link>
-          </Button>
+            {stories.follow.cta}
+            <ArrowRightIcon
+              aria-hidden="true"
+              className="size-5 transition-transform group-hover:translate-x-1"
+            />
+          </Link>
         </Reveal>
       </div>
     </div>

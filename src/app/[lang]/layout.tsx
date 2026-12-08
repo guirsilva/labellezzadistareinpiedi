@@ -21,7 +21,8 @@ export async function generateMetadata({
   return {
     title: { default: meta.siteName, template: `%s · ${meta.siteName}` },
     description: meta.description,
-    icons: { icon: "/images/logo.png", apple: "/images/logo.png" },
+    // favicon: src/app/favicon.ico (convenção do Next)
+    icons: { apple: "/images/logo.png" },
   };
 }
 

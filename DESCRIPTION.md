@@ -1,3 +1,3 @@
-1. Na parte de histórias, no final onde há o botão "doar", coloque esse botão ao lado do texto, e não embaixo dele.
+1. No final da página Histórias, faça esse botão em um formato diferente. Ele deve ser um link, e o texto deve ser "Faça uma doação"
 
-2. Pode dexar o rodapé com as bordas superior e inferior um pouco mais compactas. Ele pode ficar ligeiramente menor, mas mantenha o tamanho das imagens e textos.
+2. Aplique o favicon no site que está na pasta assets, com nome "favicon.ico"
