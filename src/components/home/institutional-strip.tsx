@@ -32,10 +32,10 @@ export function InstitutionalStrip({
   return (
     <div className={cn("opening-registry", className)}>
       {/*
-       * mobile: só "Fundação Italiana ETS" (na margem esquerda da página) e
-       * "Inscrita no RUNTS" (na margem direita), numa linha simétrica e centralizada.
+       * mobile: só "Fundação Italiana ETS" e "Inscrita no RUNTS", próximos
+       * (distância fixa) e o par centralizado.
        */}
-      <ul className="flex items-center justify-between gap-x-4 px-[6%] py-3.5 text-[12.5px] font-medium text-navy md:min-h-[58px] md:justify-center md:gap-x-0 md:px-6 md:py-0 md:text-sm">
+      <ul className="flex items-center justify-center gap-x-7 px-[6%] py-3.5 text-[12.5px] font-medium text-navy md:min-h-[58px] md:justify-center md:gap-x-0 md:px-6 md:py-0 md:text-sm">
         {items.map((item, index) => (
           <li
             key={item.key}

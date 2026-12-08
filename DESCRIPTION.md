@@ -1,3 +1,5 @@
+1. Aplique o novo favicon que coloquei nos arquivos! É o favicon_labellezza.ico
+
 - No mobile
 
-1. Quero mudar a disposição dos textos na faixa institucional que está no Hero. Quando for mobile, eu quero que você oculte os textos "Sede em Bérgamo" e "Atuação no Brasil". O texto "Fundação Italiana ETS" deve estar alinhado à esquerda, seguindo o alinhamento padrão da página, e o texto "Inscrita no RUNTS deve estar ao lado, em uma distância equilibrada com o "Fundação Italiana ETS" para que, juntos, esses textos componham uma caixa centralizada.
+1. Na faixa institucional no Hero, você pode aproximar as duas frases. Deixe uma distância fixa. Não quero mais que o "Fundação Italiana ETS" respeite o alinhamento padrão da página. Quero que as duas frases fiquem próximas (mas distantes o suficiente para o leitor saber que são dois textos diferentes), alinhados horizontalmente, e o par deve ficar centralizado.
