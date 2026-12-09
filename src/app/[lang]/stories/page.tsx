@@ -1,6 +1,7 @@
 import { ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { Markup } from "@/components/shared/markup";
 import { Reveal } from "@/components/shared/reveal";
 import {
   type ReelPerson,
@@ -41,26 +42,22 @@ export default async function StoriesPage({ params }: LangParams) {
 
   return (
     <div className="pt-7 pb-[52px] sm:pt-[52px] sm:pb-[70px]">
-      <div className="mx-auto w-[calc(100%-38px)] max-w-[1240px] sm:w-[89%]">
-        <h1 className="mb-[26px] animate-reveal text-[clamp(50px,6vw,85px)] leading-[1.08] tracking-[-0.06em]">
+      <div className="mx-auto w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] sm:w-[89%]">
+        <h1 className="mb-[22px] animate-reveal text-[clamp(34px,8.6vw,44px)] leading-[1.07] tracking-[-0.06em] min-[721px]:mb-[26px] min-[721px]:text-[clamp(50px,6vw,85px)] min-[721px]:leading-[1.08]">
           {stories.title}
         </h1>
       </div>
 
-      <StoriesReel
-        people={reel}
-        previousLabel={ui.previousPhoto}
-        nextLabel={ui.nextPhoto}
-      />
+      <StoriesReel people={reel} />
 
-      <div className="mx-auto mt-[clamp(24px,4vw,64px)] w-[calc(100%-38px)] max-w-[1020px] sm:w-[89%]">
+      <div className="mx-auto mt-[clamp(24px,4vw,64px)] w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1020px] sm:w-[89%]">
         {people.map((person) => (
           <article
             key={person.name}
             id={person.anchor}
-            className="scroll-mt-5 border-b border-line py-8 md:grid md:grid-cols-[minmax(170px,0.68fr)_1.3fr] md:items-center md:gap-[7%] md:py-[55px]"
+            className="scroll-mt-5 border-b border-line py-[26px] min-[721px]:py-8 md:grid md:grid-cols-[minmax(170px,0.68fr)_1.3fr] md:items-center md:gap-[7%] md:py-[55px]"
           >
-            <Reveal className="mb-5 w-[min(100%,300px)] md:mb-0 md:w-full">
+            <Reveal className="mb-4 w-[min(58%,205px)] min-[721px]:mb-5 min-[721px]:w-[min(100%,300px)] md:mb-0 md:w-full">
               {person.photo ? (
                 <span className="relative block aspect-[4/5] max-h-[420px] overflow-hidden rounded-md bg-placeholder">
                   <Image
@@ -74,20 +71,25 @@ export default async function StoriesPage({ params }: LangParams) {
               ) : null}
             </Reveal>
             <Reveal delay={100}>
-              <h2 className="text-[clamp(35px,4vw,56px)]">{person.name}</h2>
+              <h2 className="mb-[0.45em] text-[clamp(26px,6.9vw,34px)] leading-[1.12] min-[721px]:mb-0 min-[721px]:text-[clamp(35px,4vw,56px)] min-[721px]:leading-[1.09]">
+                {person.name}
+              </h2>
               {person.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph}
-                  className="my-[15px] max-w-[760px] leading-relaxed text-[#405647]"
+                  className="mb-[0.85em] max-w-[760px] text-[0.953125rem] leading-[1.62] text-[#405647] min-[721px]:my-[15px] min-[721px]:text-base min-[721px]:leading-relaxed"
                 >
-                  {paragraph}
+                  <Markup
+                    text={paragraph}
+                    strongClassName="font-[650] text-[#214a3d]"
+                  />
                 </p>
               ))}
             </Reveal>
           </article>
         ))}
 
-        <Reveal className="flex flex-col items-start gap-6 pt-12 sm:flex-row sm:items-center sm:gap-10 sm:pt-16">
+        <Reveal className="flex flex-col items-start gap-6 pt-10 sm:flex-row sm:items-center sm:gap-10 sm:pt-16">
           <h2 className="max-w-[28ch] text-[clamp(22px,2.4vw,30px)] font-normal tracking-[-0.03em] text-ink-muted">
             {stories.follow.title}
           </h2>

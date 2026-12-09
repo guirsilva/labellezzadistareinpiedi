@@ -14,35 +14,43 @@ type HowWeHelpProps = {
 export function HowWeHelp({ locale, content }: HowWeHelpProps) {
   return (
     <section aria-labelledby="como-ajudamos" className="bg-soft">
-      <div className="mx-auto grid w-[calc(100%-38px)] max-w-[1240px] items-start gap-[23px] py-[49px] sm:w-[89%] sm:py-[82px] md:grid-cols-2 md:gap-[9%]">
+      <div className="mx-auto grid w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] items-start gap-[23px] py-[42px] sm:w-[89%] sm:py-[82px] md:grid-cols-2 md:gap-[9%] [&>*]:min-w-0">
         <Reveal className="md:sticky md:top-[70px]">
           <Kicker>{content.kicker}</Kicker>
           <h2 id="como-ajudamos" className={sectionTitleClass}>
             {content.title}
           </h2>
           <p className="mt-[13px] text-ink-muted">{content.text}</p>
-          <Button asChild variant="forest" size="cta" className="mt-[26px]">
+          <Button
+            asChild
+            variant="forest"
+            size="cta"
+            className="mt-[26px] max-[720px]:h-[46px] max-[720px]:px-[23px] max-[720px]:text-sm max-[720px]:font-[650]"
+          >
             <Link href={href(locale, "help")}>{content.cta}</Link>
           </Button>
         </Reveal>
 
-        <ol className="list-none">
+        {/* mobile: as etapas viram cartões em carrossel horizontal */}
+        <ol className="grid min-w-0 list-none auto-cols-[min(86%,24rem)] grid-flow-col gap-3 overflow-x-auto overscroll-x-contain pb-2.5 [scrollbar-color:#9dac9c_transparent] [scrollbar-width:thin] snap-x snap-mandatory min-[721px]:block min-[721px]:overflow-visible min-[721px]:pb-0">
           {content.steps.map((step, index) => (
             <li
               key={step.title}
-              className="grid grid-cols-[2.3rem_minmax(0,1fr)] gap-[0.8rem] border-t border-[#b8c7b8] py-5 sm:py-[clamp(20px,3vw,32px)]"
+              className="snap-start rounded-xl border border-[#cbd5c6] bg-[#f8f8f0] p-[18px] min-[721px]:grid min-[721px]:grid-cols-[2.3rem_minmax(0,1fr)] min-[721px]:gap-[0.8rem] min-[721px]:rounded-none min-[721px]:border-0 min-[721px]:border-t min-[721px]:border-[#b8c7b8] min-[721px]:bg-transparent min-[721px]:px-0 min-[721px]:py-[clamp(20px,3vw,32px)]"
             >
               <span
                 aria-hidden="true"
-                className="font-serif text-[1.55rem] leading-[1.15] text-[#506c51] italic"
+                className="mb-3 block font-serif text-[1.2rem] leading-[1.15] text-[#506c51] italic min-[721px]:mb-0 min-[721px]:text-[1.55rem]"
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
               <Reveal delay={60}>
-                <h3 className="text-[21px] leading-[1.18] tracking-[-0.035em] sm:text-[25px]">
+                <h3 className="text-lg leading-[1.25] tracking-[-0.035em] min-[721px]:text-[25px] min-[721px]:leading-[1.18]">
                   {step.title}
                 </h3>
-                <p className="mt-[13px] text-ink-muted">{step.text}</p>
+                <p className="mt-2 text-ink-muted min-[721px]:mt-[13px]">
+                  {step.text}
+                </p>
               </Reveal>
             </li>
           ))}

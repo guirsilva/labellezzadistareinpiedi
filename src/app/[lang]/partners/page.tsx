@@ -2,9 +2,12 @@ import { SimpleForm } from "@/components/forms/simple-form";
 import {
   EditorialAside,
   EditorialSection,
+  mobileCard,
+  mobileCarousel,
   PageIntro,
   pageWidth,
 } from "@/components/shared/editorial";
+import { Markup } from "@/components/shared/markup";
 import { Reveal } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
 import { getDictionary, resolveLocale } from "@/i18n/dictionaries";
@@ -23,24 +26,28 @@ export default async function PartnersPage({ params }: LangParams) {
 
   return (
     <>
-      <div className={`${pageWidth} pt-[clamp(46px,6vw,92px)]`}>
+      <div
+        className={`${pageWidth} pt-[34px] min-[721px]:pt-[clamp(46px,6vw,92px)]`}
+      >
         <PageIntro {...intro} />
         <Button asChild variant="forest" size="cta" className="mt-4">
           <a href={`#${FORM_ID}`}>{cta}</a>
         </Button>
 
         <EditorialSection id="formas-de-apoiar" title={ways.title}>
-          <div className="grid md:grid-cols-3 md:gap-6">
+          <div
+            className={`${mobileCarousel} mt-1 min-[721px]:mt-0 md:grid-cols-3 md:gap-6`}
+          >
             {ways.options.map((option) => (
               <article
                 key={option.title}
-                className="border-t border-[#cad3c5] py-[15px] md:py-5"
+                className={`${mobileCard} min-[721px]:border-t min-[721px]:border-[#cad3c5] min-[721px]:py-[15px] md:py-5`}
               >
-                <h3 className="text-[clamp(20px,1.8vw,27px)]">
+                <h3 className="text-lg leading-[1.25] min-[721px]:text-[clamp(20px,1.8vw,27px)] min-[721px]:leading-[1.09]">
                   {option.title}
                 </h3>
-                <p className="my-2.5 leading-relaxed text-[#495d50]">
-                  {option.text}
+                <p className="mt-2 leading-[1.55] text-[#495d50] min-[721px]:my-2.5 min-[721px]:leading-relaxed">
+                  <Markup text={option.text} strongClassName="font-bold" />
                 </p>
               </article>
             ))}
@@ -48,8 +55,8 @@ export default async function PartnersPage({ params }: LangParams) {
         </EditorialSection>
 
         <EditorialAside id="depois-da-contribuicao" title={after.title}>
-          <p className="max-w-[660px] text-[clamp(16px,1.4vw,20px)] leading-relaxed text-[#e2eadd]">
-            {after.text}
+          <p className="max-w-[660px] text-[clamp(16px,1.4vw,20px)] leading-[1.55] text-[#e2eadd] min-[721px]:leading-relaxed">
+            <Markup text={after.text} strongClassName="font-bold" />
           </p>
         </EditorialAside>
       </div>

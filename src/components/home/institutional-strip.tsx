@@ -31,18 +31,12 @@ export function InstitutionalStrip({
 
   return (
     <div className={cn("opening-registry", className)}>
-      {/*
-       * mobile: só "Fundação Italiana ETS" e "Inscrita no RUNTS", próximos
-       * (distância fixa) e o par centralizado.
-       */}
-      <ul className="flex items-center justify-center gap-x-7 px-[6%] py-3.5 text-[12.5px] font-medium text-navy md:min-h-[58px] md:justify-center md:gap-x-0 md:px-6 md:py-0 md:text-sm">
+      {/* mobile: os quatro itens em grade 2 × 2, centralizados */}
+      <ul className="grid grid-cols-[minmax(max-content,1fr)_minmax(0,1fr)] items-center gap-x-2 gap-y-1.5 px-2 py-3 text-center text-xs leading-[1.4] text-[#435b4d] max-[320px]:gap-x-1 max-[320px]:px-[5px] md:flex md:min-h-[58px] md:justify-center md:gap-0 md:px-6 md:py-0 md:text-sm md:font-medium md:text-navy">
         {items.map((item, index) => (
           <li
             key={item.key}
-            className={cn(
-              "items-center",
-              index < 2 ? "flex" : "hidden md:flex",
-            )}
+            className="flex items-center justify-center first:whitespace-nowrap"
           >
             {index > 0 ? (
               <span

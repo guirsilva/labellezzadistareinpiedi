@@ -11,15 +11,10 @@ const WIDE: Curve = [
   [143 / 300, 1.2],
   [293 / 300, 0.32],
 ];
-/** Coluna estreita (mobile): um arco só, que não parece espremido. */
-const NARROW: Curve = [
-  [0.04, 0.62],
-  [0.28, -0.12],
-  [0.72, -0.12],
-  [0.96, 0.4],
-];
-/** Abaixo desta largura (px) a coluna da rota usa o arco do mobile. */
-const NARROW_BELOW = 200;
+/** Mobile (até 720 px): o arco da prévia oficial, em viewBox fixo 112 × 60. */
+const MOBILE_QUERY = "(max-width: 720px)";
+const MOBILE_VIEWBOX = "0 0 112 60";
+const MOBILE_PATH = "M4 42 C30 10 67 8 108 32";
 
 const toPath = (curve: Curve, w: number, h: number) => {
   const [p0, c1, c2, p1] = curve.map(([x, y]) => `${x * w} ${y * h}`);
@@ -30,8 +25,8 @@ const INITIAL = toPath(WIDE, 300, 100);
 /**
  * Linha pontilhada da Itália ao Brasil que se desenha conforme o mapa
  * atravessa a tela (rolar para cima desfaz). Com "reduzir movimento", completa.
- * O SVG é redesenhado no tamanho real (1 unidade = 1 px), então a bolinha
- * fica sempre redonda, em qualquer largura.
+ * No desktop o SVG é redesenhado no tamanho real (1 unidade = 1 px), então a
+ * bolinha fica sempre redonda; no mobile usa o arco fixo da prévia oficial.
  */
 export function MapRoute() {
   const svgRef = useRef<SVGSVGElement>(null);
@@ -57,11 +52,22 @@ export function MapRoute() {
       point.setAttribute("cy", p.y.toFixed(2));
     };
 
+    const mobile = window.matchMedia(MOBILE_QUERY);
+
     const layout = () => {
-      const { width, height } = svg.getBoundingClientRect();
-      if (!width || !height) return;
-      const d = toPath(width < NARROW_BELOW ? NARROW : WIDE, width, height);
-      svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      let d = MOBILE_PATH;
+      if (mobile.matches) {
+        svg.setAttribute("viewBox", MOBILE_VIEWBOX);
+        svg.setAttribute("preserveAspectRatio", "xMidYMid meet");
+        point.setAttribute("r", "2.6");
+      } else {
+        const { width, height } = svg.getBoundingClientRect();
+        if (!width || !height) return;
+        d = toPath(WIDE, width, height);
+        svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+        svg.setAttribute("preserveAspectRatio", "none");
+        point.setAttribute("r", "4");
+      }
       base.setAttribute("d", d);
       route.setAttribute("d", d);
       length = route.getTotalLength();
@@ -105,7 +111,7 @@ export function MapRoute() {
       aria-hidden="true"
       viewBox="0 0 300 100"
       preserveAspectRatio="none"
-      className="h-[100px] w-full overflow-visible"
+      className="mt-[clamp(18px,6vw,32px)] aspect-[112/60] h-auto w-full overflow-visible min-[721px]:mt-0 min-[721px]:aspect-auto min-[721px]:h-[100px]"
     >
       <path
         ref={baseRef}
@@ -120,7 +126,7 @@ export function MapRoute() {
         pathLength={1}
         fill="none"
         strokeWidth="2"
-        className="stroke-[#aa802e] [stroke-dasharray:1] [stroke-dashoffset:1]"
+        className="stroke-[#aa802e] max-[720px]:[stroke-width:1.5px] max-[720px]:[vector-effect:non-scaling-stroke] [stroke-dasharray:1] [stroke-dashoffset:1]"
       />
       <circle ref={pointRef} r="4" cx="4" cy="62" className="fill-gold-deep" />
     </svg>

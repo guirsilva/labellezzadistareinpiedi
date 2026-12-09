@@ -1,8 +1,7 @@
 "use client";
 
-import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import Image from "next/image";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 export type ReelPerson = {
@@ -13,87 +12,104 @@ export type ReelPerson = {
 
 type StoriesReelProps = {
   people: ReelPerson[];
-  /** Rótulos acessíveis das setas (mobile). */
-  previousLabel: string;
-  nextLabel: string;
 };
 
-const arrowClass =
-  "inline-flex size-11 items-center justify-center rounded-full border border-forest/70 text-forest transition-colors hover:bg-forest hover:text-cream disabled:pointer-events-none disabled:opacity-35";
+/** Mobile: a faixa rola sozinha (px/ms) e para um pouco depois de um toque. */
+const MOBILE_QUERY = "(max-width: 720px)";
+const MOBILE_SPEED = 0.019;
+const MOBILE_HOLD = 2200;
+const TOUCH_EVENTS = ["touchmove", "touchend", "wheel"] as const;
 
 /**
- * Retratos lado a lado.
- * - Desktop: rolam devagar sozinhos (CSS puro). A sequência aparece duas vezes
- *   para o laço não ter emenda; a cópia é escondida de leitores de tela e do
- *   teclado. Com "reduzir movimento", vira uma faixa com rolagem manual.
- * - Mobile (até 720 px, ver `.reel` no globals.css): sem rolagem automática;
- *   rola com o dedo, encaixando em cada retrato, e as setas avançam ou voltam
- *   um retrato.
+ * Retratos lado a lado. A sequência aparece duas vezes para o laço não ter
+ * emenda; a cópia é escondida de leitores de tela e do teclado.
+ * - Desktop: rolam devagar sozinhos (CSS puro, pausa no hover/foco).
+ * - Mobile (até 720 px, ver `.reel` no globals.css): a faixa rola sozinha e
+ *   também com o dedo; depois de um toque, espera um pouco e continua.
+ * Com "reduzir movimento", vira uma faixa com rolagem manual.
  */
-export function StoriesReel({
-  people,
-  previousLabel,
-  nextLabel,
-}: StoriesReelProps) {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ start: true, end: false });
-
-  /** Posição de cada retrato (da primeira sequência) dentro da faixa. */
-  const offsets = useCallback(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return [];
-    const left = scroller.getBoundingClientRect().left - scroller.scrollLeft;
-    const padding = Number.parseFloat(
-      getComputedStyle(scroller).scrollPaddingLeft || "0",
-    );
-    return Array.from(
-      scroller.querySelectorAll<HTMLElement>(".reel-run:first-child > li"),
-      (item) => item.getBoundingClientRect().left - left - (padding || 0),
-    );
-  }, []);
+export function StoriesReel({ people }: StoriesReelProps) {
+  const railRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    let frame = 0;
-    const update = () => {
-      frame = 0;
-      const max = scroller.scrollWidth - scroller.clientWidth;
-      setEdges({
-        start: scroller.scrollLeft <= 4,
-        end: scroller.scrollLeft >= max - 4,
-      });
+    const rail = railRef.current;
+    const run = rail?.querySelector<HTMLElement>(".reel-run");
+    if (!rail || !run) return;
+    const mobile = window.matchMedia(MOBILE_QUERY);
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let tick = 0;
+    let last = 0;
+    let fraction = 0;
+    let holdUntil = 0;
+    let dragging = false;
+
+    const hold = () => {
+      holdUntil = performance.now() + MOBILE_HOLD;
     };
-    const queue = () => {
-      if (!frame) frame = requestAnimationFrame(update);
+    const onDown = () => {
+      dragging = true;
+      hold();
     };
-    update();
-    scroller.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
+    const onUp = () => {
+      if (dragging) {
+        dragging = false;
+        hold();
+      }
+    };
+
+    const advance = (time: number) => {
+      const elapsed = Math.min(time - last, 50);
+      last = time;
+      if (
+        time > holdUntil &&
+        !document.hidden &&
+        !dragging &&
+        !rail.querySelector(":focus-visible")
+      ) {
+        fraction += elapsed * MOBILE_SPEED;
+        const delta = Math.floor(fraction);
+        if (delta) {
+          fraction -= delta;
+          rail.scrollLeft = (rail.scrollLeft + delta) % run.offsetWidth;
+        }
+      }
+      tick = requestAnimationFrame(advance);
+    };
+
+    const mode = () => {
+      cancelAnimationFrame(tick);
+      tick = 0;
+      if (mobile.matches && !reduced.matches) {
+        last = performance.now();
+        tick = requestAnimationFrame(advance);
+      } else if (rail.scrollLeft >= run.offsetWidth) {
+        rail.scrollLeft %= run.offsetWidth;
+      }
+    };
+
+    rail.addEventListener("pointerdown", onDown, { passive: true });
+    window.addEventListener("pointerup", onUp, { passive: true });
+    window.addEventListener("pointercancel", onUp, { passive: true });
+    for (const type of TOUCH_EVENTS) {
+      rail.addEventListener(type, hold, { passive: true });
+    }
+    mobile.addEventListener("change", mode);
+    reduced.addEventListener("change", mode);
+    mode();
+
     return () => {
-      if (frame) cancelAnimationFrame(frame);
-      scroller.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", queue);
+      cancelAnimationFrame(tick);
+      rail.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+      for (const type of TOUCH_EVENTS) {
+        rail.removeEventListener(type, hold);
+      }
+      mobile.removeEventListener("change", mode);
+      reduced.removeEventListener("change", mode);
     };
   }, []);
-
-  const go = (direction: 1 | -1) => {
-    const scroller = scrollerRef.current;
-    if (!scroller) return;
-    const current = scroller.scrollLeft;
-    const positions = offsets();
-    const target =
-      direction === 1
-        ? positions.find((x) => x > current + 4)
-        : positions.findLast((x) => x < current - 4);
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
-    scroller.scrollTo({
-      left: target ?? (direction === 1 ? scroller.scrollWidth : 0),
-      behavior: reduced ? "auto" : "smooth",
-    });
-  };
 
   const run = (copy: boolean) => (
     <ul
@@ -106,10 +122,10 @@ export function StoriesReel({
             href={`#${person.anchor}`}
             tabIndex={copy ? -1 : undefined}
             className={cn(
-              "block focus-visible:outline-offset-[-3px]",
+              "block w-[clamp(162px,50vw,225px)] focus-visible:outline-offset-[-3px]",
               index % 2 === 0
-                ? "w-[clamp(190px,21vw,340px)]"
-                : "w-[clamp(216px,24vw,380px)]",
+                ? "min-[721px]:w-[clamp(190px,21vw,340px)]"
+                : "min-[721px]:w-[clamp(216px,24vw,380px)]",
             )}
           >
             <span className="relative block aspect-[4/5] overflow-hidden rounded-[3px] bg-placeholder">
@@ -117,11 +133,11 @@ export function StoriesReel({
                 src={person.photo}
                 alt=""
                 fill
-                sizes="(min-width: 1024px) 24vw, 260px"
+                sizes="(min-width: 1024px) 24vw, 225px"
                 className="object-cover object-[center_22%]"
               />
             </span>
-            <span className="block pt-[9px] pb-1.5 text-[clamp(18px,2vw,26px)] tracking-[-0.04em] text-[#24483b]">
+            <span className="block pt-[9px] pb-1.5 text-base tracking-[-0.04em] text-[#24483b] min-[721px]:text-[clamp(18px,2vw,26px)]">
               {person.name}
             </span>
           </a>
@@ -131,32 +147,10 @@ export function StoriesReel({
   );
 
   return (
-    <div>
-      <div ref={scrollerRef} className="reel w-full overflow-hidden">
-        <div className="reel-track">
-          {run(false)}
-          {run(true)}
-        </div>
-      </div>
-      <div className="reel-arrows mx-auto mt-3 w-[calc(100%-38px)] justify-end gap-2.5">
-        <button
-          type="button"
-          aria-label={previousLabel}
-          disabled={edges.start}
-          onClick={() => go(-1)}
-          className={arrowClass}
-        >
-          <ArrowLeftIcon aria-hidden="true" className="size-[18px]" />
-        </button>
-        <button
-          type="button"
-          aria-label={nextLabel}
-          disabled={edges.end}
-          onClick={() => go(1)}
-          className={arrowClass}
-        >
-          <ArrowRightIcon aria-hidden="true" className="size-[18px]" />
-        </button>
+    <div ref={railRef} className="reel w-full overflow-hidden">
+      <div className="reel-track">
+        {run(false)}
+        {run(true)}
       </div>
     </div>
   );

@@ -289,41 +289,133 @@ giro-protese {
   }
 }
 
+/* versões do hero só para o mobile (escondidas no desktop) */
+.opening-mtitle,
+.opening-mission {
+  display: none;
+}
+
+/*
+ * Mobile: layout da prévia oficial. Título em linhas fixas ao lado da
+ * prótese; abaixo, a missão, o botão de largura total, o link das histórias
+ * e a faixa institucional em grade 2 × 2.
+ */
 @media (max-width: 720px) {
   :root {
     --mast-h: 64px;
+    --mobile-margin: clamp(24px, 8vw, 44px);
+    /* formulários: tom bege da prévia oficial (fundo dos campos e opções) */
+    --input: #cfc5a6;
   }
   .opening {
-    grid-template-columns: 1fr;
-    gap: 0;
+    grid-template-columns: minmax(0, 1.32fr) minmax(0, 0.86fr);
+    grid-template-areas: "title object" "mission mission" "actions actions" "registry registry";
+    align-items: center;
+    gap: 0 4px;
     min-height: 0;
-    padding: 22px 6% 0;
+    padding: clamp(26px, 6vw, 42px) var(--mobile-margin) 0;
+    background:
+      radial-gradient(
+        ellipse at 100% 12%,
+        #dce4cf 0%,
+        #e9eddf 33%,
+        transparent 65%
+      ),
+      var(--color-cream);
+  }
+  .opening-copy {
+    display: contents;
   }
   .opening h1 {
-    font-size: clamp(34px, 10.2vw, 44px);
-    margin-bottom: 14px;
+    grid-area: title;
+    position: relative;
+    z-index: 2;
+    margin: 0;
+    font-size: clamp(27px, 8.75vw, 50px);
+    line-height: 1.09;
+    letter-spacing: -0.06em;
+  }
+  html[lang="it"] .opening h1 {
+    font-size: clamp(24px, 8vw, 48px);
+    line-height: 1.1;
+  }
+  .opening h1 em {
+    color: #526d51;
+  }
+  .opening h1 .ln {
+    display: none;
+  }
+  .opening-mtitle,
+  .opening-mtitle > span {
+    display: block;
+  }
+  .opening-mtitle > span {
+    white-space: nowrap;
+  }
+  .opening-lead {
+    display: none;
+  }
+  .opening-mission {
+    grid-area: mission;
+    display: block;
+    position: relative;
+    max-width: 39ch;
+    margin: clamp(18px, 4.8vw, 29px) 0 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    color: #445b50;
+  }
+  .opening-actions {
+    grid-area: actions;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 5px;
+    width: 100%;
+    max-width: 30rem;
+    margin: 20px 0 24px;
+  }
+  .opening-actions > * {
+    justify-content: center;
+  }
+  .opening-actions > [data-slot="button"] {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 16px;
+    font-size: 0.94rem;
+  }
+  .opening-actions > :not([data-slot="button"]) {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+    min-height: 44px;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    text-align: center;
   }
   giro-protese {
-    margin-top: 6px;
+    grid-area: object;
+    align-self: center;
+    width: calc(100% + var(--mobile-margin));
+    margin: 0 0 0 -3px;
+    pointer-events: none;
   }
   .opening-bigword {
-    bottom: 150px;
+    display: none;
   }
-  .opening-bigword span {
-    font-size: 30vw;
-    margin-left: 22%;
-  }
-  html[lang="pt"] .opening-bigword span {
-    font-size: 21vw;
-    margin-left: 16%;
+  /* na Home o botão Doar do cabeçalho some: o hero já traz o botão */
+  body:has(.opening) .mast-donate {
+    display: none;
   }
   .opening-registry {
+    grid-area: registry;
     position: static;
     translate: none;
-    width: auto;
-    margin: 6px -6.4% 0;
-    border-radius: 0;
-    border-inline: 0;
+    width: 100%;
+    margin: 0 0 24px;
+    border: 0;
+    border-radius: 12px;
+    background: #ecefe4;
+    box-shadow: none;
   }
 }
 
@@ -342,39 +434,18 @@ giro-protese {
     transform: translate3d(-50%, 0, 0);
   }
 }
-/* setas: só no mobile */
-.reel-arrows {
-  display: none;
-}
-/* mobile: sem rolagem automática; rola com o dedo e encaixa em cada retrato */
+/* mobile: a faixa rola por JS (ver stories-reel.tsx) e também com o dedo */
 @media (max-width: 720px) {
   .reel {
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: 19px;
-    /* fim da faixa vem do padding da lista (o Safari ignora o padding final do contêiner) */
-    padding-left: 19px;
     scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
   }
   .reel::-webkit-scrollbar {
     display: none;
   }
   .reel-track {
     animation: none;
-  }
-  .reel-run[aria-hidden="true"] {
-    display: none;
-  }
-  .reel-run {
-    padding-right: 19px;
-  }
-  .reel-run > li {
-    scroll-snap-align: start;
-  }
-  .reel-arrows {
-    display: flex;
   }
 }
 

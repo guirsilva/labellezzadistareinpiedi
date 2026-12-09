@@ -74,7 +74,11 @@ export function ItalyPanel({ content }: ItalyPanelProps) {
         <p className="mt-3 text-lg leading-relaxed font-medium text-forest">
           {tax.lead}
         </p>
-        <Prose paragraphs={tax.paragraphs} className="mt-4 text-forest/85" />
+        <Prose
+          paragraphs={tax.paragraphs}
+          strongClassName="font-bold text-[#123e30]"
+          className="mt-4 text-forest/85"
+        />
         <InertLink className="mt-5 font-label text-sm font-bold tracking-wider text-forest uppercase">
           {tax.link}
         </InertLink>

@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 export const inputClass =
-  "h-12 rounded-xl border-input bg-card px-4 text-base md:text-base shadow-xs placeholder:text-forest/45 focus-visible:border-sage";
+  "h-12 rounded-xl border-input bg-card px-4 text-base md:text-base shadow-xs placeholder:text-forest/45 focus-visible:border-sage max-[720px]:border-[#cbd4c9]";
 
 type FieldShellProps = {
   id: string;

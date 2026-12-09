@@ -1,14 +1,22 @@
 import { cn } from "@/lib/utils";
+import { Markup } from "./markup";
 
 type ProseProps = {
   paragraphs: readonly string[];
   className?: string;
   /** `lg` para textos de abertura. */
   size?: "base" | "lg";
+  /** Classes do `<strong>` (trechos entre `**`). */
+  strongClassName?: string;
 };
 
-/** Parágrafos vindos do JSON, com ritmo de leitura confortável. */
-export function Prose({ paragraphs, className, size = "base" }: ProseProps) {
+/** Parágrafos vindos do JSON, com ritmo de leitura confortável (`**negrito**`). */
+export function Prose({
+  paragraphs,
+  className,
+  size = "base",
+  strongClassName = "font-semibold text-forest",
+}: ProseProps) {
   if (paragraphs.length === 0) return null;
   return (
     <div
@@ -21,7 +29,9 @@ export function Prose({ paragraphs, className, size = "base" }: ProseProps) {
       )}
     >
       {paragraphs.map((paragraph) => (
-        <p key={paragraph}>{paragraph}</p>
+        <p key={paragraph}>
+          <Markup text={paragraph} strongClassName={strongClassName} />
+        </p>
       ))}
     </div>
   );

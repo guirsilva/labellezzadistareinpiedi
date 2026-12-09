@@ -13,11 +13,15 @@ export default async function ContactPage({ params }: LangParams) {
   const { fields } = contact;
 
   return (
-    <div className={`${pageWidth} pt-[clamp(46px,6vw,92px)] pb-16`}>
+    <div
+      className={`${pageWidth} pt-[34px] pb-16 min-[721px]:pt-[clamp(46px,6vw,92px)]`}
+    >
       <PageIntro {...contact.intro} />
 
       <Reveal className="mt-[clamp(38px,5vw,64px)] flex max-w-[850px] flex-col gap-5">
-        <h2 className="text-xl tracking-[-0.03em]">{contact.formTitle}</h2>
+        <h2 className="text-xl font-bold tracking-[-0.03em] min-[721px]:font-medium">
+          {contact.formTitle}
+        </h2>
         <SimpleForm
           idPrefix="contato"
           submitLabel={contact.submit}

@@ -40,6 +40,9 @@ type HelpFormProps = {
 
 type Mode = "intro" | "form" | "sent";
 
+/** Negrito dos textos de abertura (como na prévia). */
+const helpStrong = "font-[650] text-[#173f34]";
+
 function scrollIntoViewRespectingMotion(element: HTMLElement | null) {
   if (!element) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -132,17 +135,19 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
             <h1
               ref={headingRef}
               tabIndex={-1}
-              className="max-w-[16ch] text-[clamp(2.8rem,5.7vw,5.5rem)] leading-[1.01] tracking-[-0.066em] text-forest outline-none"
+              className="max-w-[16ch] text-[clamp(34px,8.6vw,44px)] leading-[1.07] tracking-[-0.066em] min-[721px]:text-[clamp(2.8rem,5.7vw,5.5rem)] min-[721px]:leading-[1.01] text-forest outline-none"
             >
               {texts.intro.title}
             </h1>
+            {/* texto da prévia: blocos mais estreitos, negritos em 650 */}
             <Prose
               paragraphs={texts.intro.paragraphs}
               size="lg"
-              className="text-forest/85"
+              strongClassName={helpStrong}
+              className="max-w-[64ch] gap-[0.8rem] text-forest/85 max-sm:text-base max-sm:leading-[1.55]"
             />
           </div>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-card p-6 sm:p-8">
+          <div className="relative overflow-hidden rounded-[14px] border border-border bg-card p-[18px] min-[721px]:rounded-3xl min-[721px]:p-6 sm:p-8">
             <span
               aria-hidden="true"
               className="absolute top-0 left-6 h-1 w-14 bg-gold sm:left-8"
@@ -152,7 +157,8 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
             </h2>
             <Prose
               paragraphs={texts.before.paragraphs}
-              className="mt-4 text-forest/85"
+              strongClassName={helpStrong}
+              className="mt-4 max-w-[76ch] gap-3 text-left text-forest/85 [&_p]:leading-[1.65] [&_p]:[text-wrap:wrap] max-sm:[&_p]:leading-[1.55]"
             />
           </div>
           <Button
@@ -173,7 +179,7 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
           ref={formRef}
           noValidate
           onSubmit={handleSubmit}
-          className="rounded-3xl border border-border bg-card p-5 shadow-sm shadow-forest/5 sm:p-8"
+          className="rounded-[14px] border border-border bg-card p-[18px] shadow-sm shadow-forest/5 min-[721px]:rounded-3xl sm:p-8"
         >
           <div className="flex items-center gap-4">
             <button

@@ -98,7 +98,7 @@ export function SimpleForm({
         if (name) setErrors((current) => withoutError(current, name));
       }}
       className={cn(
-        "grid gap-6 rounded-3xl border border-border bg-card p-5 shadow-sm shadow-forest/5 sm:grid-cols-2 sm:p-8",
+        "grid gap-6 rounded-[14px] border border-border bg-card p-5 min-[721px]:rounded-3xl shadow-sm shadow-forest/5 sm:grid-cols-2 sm:p-8",
         className,
       )}
     >

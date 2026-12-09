@@ -21,8 +21,26 @@ export async function generateMetadata({
   return {
     title: { default: meta.siteName, template: `%s · ${meta.siteName}` },
     description: meta.description,
-    // favicon: src/app/favicon.ico (convenção do Next)
-    icons: { apple: "/images/logo.png" },
+    // favicon: src/app/favicon.ico (convenção do Next); no mobile (até
+    // 720 px) valem os ícones da prévia oficial
+    icons: {
+      apple: [
+        { url: "/images/logo.png", media: "(min-width: 721px)" },
+        {
+          url: "/icons/icone-180.png",
+          sizes: "180x180",
+          type: "image/png",
+          media: "(max-width: 720px)",
+        },
+      ],
+      other: [
+        {
+          rel: "icon",
+          url: "/icons/mobile-icon.ico",
+          media: "(max-width: 720px)",
+        },
+      ],
+    },
   };
 }
 
@@ -43,7 +61,7 @@ export default async function LocaleLayout({
           {/* z-10 + fundo próprio: o conteúdo passa por cima do rodapé (ver FooterReveal) */}
           <main
             id="conteudo"
-            className="relative z-10 flex-1 bg-background md:shadow-[0_28px_40px_-24px_rgb(16_62_50/0.45)]"
+            className="relative z-10 flex-1 bg-background min-[1025px]:shadow-[0_28px_40px_-24px_rgb(16_62_50/0.45)]"
           >
             {children}
           </main>

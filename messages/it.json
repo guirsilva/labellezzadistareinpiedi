@@ -34,8 +34,6 @@
     "otherPlaceholder": "Quale?",
     "optional": "Facoltativo",
     "photoOf": "Foto di {name}",
-    "previousPhoto": "Foto precedente",
-    "nextPhoto": "Foto successiva",
     "notFoundTitle": "Pagina non trovata",
     "backHome": "Torna alla Home"
   },
@@ -46,7 +44,13 @@
       "lead": "La Bellezza **dona protesi alle persone amputate in Brasile** e ne sostiene la riabilitazione.",
       "ctaSupport": "Sostieni la Fondazione",
       "ctaStories": "Scopri le storie",
-      "ctaHelp": "Ho bisogno di aiuto →",
+      "mobileTitleLines": [
+        "Dall’Italia",
+        "al Brasile,",
+        "per la bellezza",
+        "di *andare avanti.*"
+      ],
+      "mobileLead": "Doniamo **protesi alle persone amputate in Brasile** e ne sosteniamo la riabilitazione.",
       "bigword": "avanti",
       "prosthesisLabel": "Protesi con invaso in fibra di carbonio"
     },
@@ -80,8 +84,8 @@
       "kicker": "Italia + Brasile",
       "title": "Due Paesi,\nuna fondazione.",
       "paragraphs": [
-        "Bia è nata in Brasile e ha costruito la sua vita in Italia. Nell’aprile del 2025 ha perso la gamba destra in un incidente a Bergamo. Durante la riabilitazione l’ha accompagnata una domanda: *«E chi non ha accesso alle stesse possibilità?»*",
-        "È nata La Bellezza di Stare in Piedi. Oggi la fondazione presieduta da Bia unisce i due Paesi per donare protesi alle persone amputate in Brasile e sostenerle nella riabilitazione."
+        "Bia è nata in Brasile e **ha costruito la sua vita in Italia**. Nell’aprile del 2025 ha perso la gamba destra in un incidente a Bergamo. Durante la riabilitazione l’ha accompagnata una domanda: «**E chi non ha accesso alle stesse possibilità?**»",
+        "**È nata La Bellezza di Stare in Piedi**. Oggi la fondazione presieduta da Bia unisce i due Paesi per **donare protesi alle persone amputate in Brasile** e sostenerle nella riabilitazione."
       ],
       "photoAlt": "Ritratto di Bia",
       "founderName": "Bia",
@@ -240,9 +244,9 @@
         "title": "Benefici fiscali",
         "lead": "La tua donazione può dare diritto a benefici fiscali in Italia.",
         "paragraphs": [
-          "Le donazioni effettuate a favore della Fondazione La Bellezza di Stare in Piedi ETS possono rientrare nelle agevolazioni fiscali previste dalla normativa italiana per le erogazioni liberali agli Enti del Terzo Settore.",
-          "Le modalità e la percentuale applicabili possono variare in base al profilo del donatore e alla tipologia della donazione.",
-          "Per verificare quale agevolazione si applica al tuo caso, rivolgiti a un CAF o a un professionista fiscale."
+          "Le donazioni effettuate a favore della Fondazione La Bellezza di Stare in Piedi ETS **possono rientrare nelle agevolazioni fiscali** previste dalla normativa italiana per le erogazioni liberali agli Enti del Terzo Settore.",
+          "Le modalità e la percentuale applicabili **possono variare in base al profilo del donatore e alla tipologia della donazione**.",
+          "Per verificare quale agevolazione si applica al tuo caso, rivolgiti a **un CAF o a un professionista fiscale**."
         ],
         "link": "Scopri di più sui benefici fiscali"
       }
@@ -403,18 +407,26 @@
     "title": "Storie",
     "people": [
       {
+        "name": "Raiely",
+        "paragraphs": [
+          "Raiely utilizzava già una protesi prima di ricevere il nuovo ginocchio elettronico.",
+          "**Appassionata di palestra e di movimento**, vive un percorso strettamente legato a ciò che il corpo può imparare, sperimentare e conquistare con una nuova tecnologia.",
+          "Dopo la riabilitazione, la fase successiva si svolge proprio nella vita reale: **negli allenamenti, nella quotidianità** e in tutto ciò che desidera ancora sperimentare."
+        ]
+      },
+      {
         "name": "Juliana",
         "paragraphs": [
-          "Dopo un’amputazione causata da un incidente in moto, Juliana ha trovato la strada per ricostruire la sua mobilità e, più tardi, è arrivata alla Fondazione in una nuova fase del suo percorso.",
+          "Dopo un’amputazione causata da un incidente in moto, Juliana ha trovato la strada per **ricostruire la sua mobilità** e, più tardi, è arrivata alla Fondazione in una nuova fase del suo percorso.",
           "Oggi utilizza un ginocchio elettronico ed è in fase di adattamento, mentre si prepara a ricevere la sua protesi definitiva.",
-          "Oltre alla sua storia personale, Juliana ha assunto un ruolo importante tra le ambasciatrici della Fondazione, aiutando ad avvicinare altre donne a questa rete."
+          "Oltre alla sua storia personale, Juliana ha assunto un ruolo importante tra le ambasciatrici della Fondazione, aiutando ad **avvicinare altre donne a questa rete**."
         ]
       },
       {
         "name": "Isabela",
         "paragraphs": [
-          "Madre di tre figli, Isabela ha dovuto affrontare un’amputazione dopo un percorso di salute complesso.",
-          "La fede ha avuto un ruolo importante nella sua ripresa e oggi una nuova fase della sua storia si svolge tra la riabilitazione, la maternità, la palestra e la scoperta di nuove possibilità con la protesi.",
+          "**Madre di tre figli**, Isabela ha dovuto affrontare un’amputazione dopo un percorso di salute complesso.",
+          "La fede ha avuto un ruolo importante nella sua ripresa e oggi una nuova fase della sua storia si svolge tra la riabilitazione, la maternità, la palestra e la scoperta di **nuove possibilità con la protesi**.",
           "Più che imparare a camminare con un nuovo dispositivo, Isabela sta scoprendo come questo si inserisce nella vita che continua ad accadere intorno a lei."
         ]
       },
@@ -422,8 +434,8 @@
         "name": "Malu",
         "paragraphs": [
           "Dopo un incidente in moto, Malu ha attraversato un percorso intenso che ha portato all’amputazione di una gamba.",
-          "Una delle sue sfide più grandi è stata imparare a riconoscere il proprio corpo e affrontare un nuovo rapporto con l’indipendenza.",
-          "Oggi utilizza un ginocchio elettronico e ha già superato la fase principale della riabilitazione.",
+          "Una delle sue sfide più grandi è stata imparare a **riconoscere il proprio corpo** e affrontare un nuovo rapporto con l’indipendenza.",
+          "Oggi utilizza un ginocchio elettronico e ha già superato la **fase principale della riabilitazione**.",
           "Ora, tornata a casa, inizia un altro capitolo: trasformare tutto ciò che ha allenato in autonomia nella propria vita quotidiana."
         ]
       },
@@ -432,7 +444,7 @@
         "paragraphs": [
           "Dopo un incidente in moto, Ana ha subito diversi interventi chirurgici e ha dovuto amputare una gamba.",
           "Utilizzava già una protesi prima di arrivare alla nuova fase seguita dalla Fondazione.",
-          "Ora inizia un processo di adattamento al ginocchio elettronico, con valutazioni, regolazioni e protesizzazione insieme all’équipe responsabile del trattamento.",
+          "Ora inizia un processo di **adattamento al ginocchio elettronico**, con valutazioni, regolazioni e protesizzazione insieme all’équipe responsabile del trattamento.",
           "Ogni fase viene vissuta con i propri tempi."
         ]
       },
@@ -440,18 +452,10 @@
         "name": "Millena",
         "paragraphs": [
           "Millena è stata amputata quando era ancora molto giovane.",
-          "Per anni ha convissuto con una protesi che non offriva il comfort necessario per la sua vita quotidiana.",
-          "Con il sostegno della Fondazione, ha ricevuto un ginocchio elettronico e ha affrontato una nuova fase di protesizzazione e riabilitazione.",
+          "Per anni ha convissuto con una protesi che non offriva **il comfort necessario per la sua vita quotidiana**.",
+          "Con il sostegno della Fondazione, ha ricevuto un ginocchio elettronico e ha affrontato una nuova fase di **protesizzazione e riabilitazione**.",
           "La sua storia mostra qualcosa di importante: avere una protesi non significa necessariamente avere la soluzione adatta a quella persona.",
           "Tecnologia, invasatura, adattamento e accompagnamento fanno anch’essi parte di questo percorso."
-        ]
-      },
-      {
-        "name": "Raiely",
-        "paragraphs": [
-          "Raiely utilizzava già una protesi prima di ricevere il nuovo ginocchio elettronico.",
-          "Appassionata di palestra e di movimento, vive un percorso strettamente legato a ciò che il corpo può imparare, sperimentare e conquistare con una nuova tecnologia.",
-          "Dopo la riabilitazione, la fase successiva si svolge proprio nella vita reale: negli allenamenti, nella quotidianità e in tutto ciò che desidera ancora sperimentare."
         ]
       }
     ],
@@ -513,17 +517,15 @@
     "intro": {
       "title": "Raccontaci la tua storia",
       "paragraphs": [
-        "Se hai bisogno di sostegno per accedere a una protesi o a un componente protesico, puoi inviare una richiesta a La Bellezza di Stare in Piedi.",
-        "Ogni caso viene analizzato individualmente in base alla necessità presentata, alla complessità del trattamento, al costo e alle risorse disponibili in quel momento."
+        "Se hai bisogno di **una protesi o di un componente protesico**, puoi chiedere sostegno a La Bellezza di Stare in Piedi.",
+        "Il nostro team **valuta ogni richiesta singolarmente**, tenendo conto delle tue esigenze, della complessità e del costo del trattamento e delle risorse disponibili in quel momento."
       ]
     },
     "before": {
       "title": "Prima di inviare",
       "paragraphs": [
-        "Vogliamo che questo processo sia semplice e chiaro.",
-        "In questa prima fase non è necessario inviare tutta la documentazione medica.",
-        "Iniziamo conoscendo te, la tua realtà e la tua necessità principale.",
-        "Se il caso passerà a una nuova fase di analisi, l’équipe potrà richiedere informazioni e documenti aggiuntivi."
+        "Per iniziare, raccontaci un po’ della tua storia e **di quale sostegno hai bisogno oggi**.",
+        "In questa prima fase **non serve inviare tutta la documentazione medica**. Se la richiesta passa alla fase successiva, il nostro team potrà contattarti per chiederti altre informazioni o documenti."
       ]
     },
     "start": "Inizia il modulo",
@@ -725,7 +727,7 @@
       "eyebrow": "Partner",
       "title": "La tua azienda può",
       "accent": "fare la sua parte.",
-      "text": "Sostieni la donazione di protesi e la riabilitazione delle persone amputate in Brasile. La collaborazione può iniziare con un contributo, una protesi o una campagna."
+      "text": "Sostieni la **donazione di protesi e la riabilitazione** delle persone amputate in Brasile. La collaborazione può iniziare con un contributo, una protesi o una campagna."
     },
     "cta": "Proponi una collaborazione",
     "ways": {
@@ -733,21 +735,21 @@
       "options": [
         {
           "title": "Sostieni la Fondazione",
-          "text": "Il tuo contributo rende possibili nuovi percorsi di cura, in base alle necessità valutate e alle risorse disponibili."
+          "text": "Il tuo contributo rende possibili **nuovi percorsi di cura**, in base alle necessità valutate e alle risorse disponibili."
         },
         {
           "title": "Finanzia una protesi",
-          "text": "Destina il sostegno a una protesi o a un componente approvato. La Fondazione finanzia il percorso presso la clinica responsabile."
+          "text": "Destina il sostegno a una **protesi o a un componente approvato**. La Fondazione finanzia il percorso presso la clinica responsabile."
         },
         {
           "title": "Organizza una campagna",
-          "text": "Possiamo organizzare insieme una raccolta fondi, un evento benefico o un’iniziativa con il tuo team. Ogni proposta viene valutata singolarmente."
+          "text": "Possiamo organizzare insieme **una raccolta fondi, un evento benefico o un’iniziativa con il tuo team**. Ogni proposta viene valutata singolarmente."
         }
       ]
     },
     "after": {
       "title": "Dopo il contributo",
-      "text": "In base al tipo di collaborazione, la tua azienda può seguire le tappe della protesizzazione, della riabilitazione e i progressi della persona. Storie e immagini vengono condivise nel rispetto della privacy e delle autorizzazioni personali."
+      "text": "In base al tipo di collaborazione, la tua azienda può **seguire le tappe della protesizzazione, della riabilitazione e i progressi** della persona. Storie e immagini vengono condivise nel rispetto della privacy e delle autorizzazioni personali."
     },
     "form": {
       "fields": {

@@ -11,7 +11,7 @@ export default async function HelpPage({ params }: LangParams) {
   const { help, ui } = getDictionary(await resolveLocale(params));
 
   return (
-    <section className="min-h-[70vh] bg-[linear-gradient(120deg,#f7f5ed_48%,#edf0e5)] py-[clamp(45px,5vw,75px)]">
+    <section className="min-h-[70vh] bg-[linear-gradient(120deg,#f7f5ed_48%,#edf0e5)] py-9 min-[721px]:py-[clamp(45px,5vw,75px)]">
       <div className={`${pageWidth} [&>*]:max-w-[850px]`}>
         <HelpForm
           texts={help}

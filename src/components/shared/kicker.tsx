@@ -23,4 +23,4 @@ export function Kicker({
 
 /** Título de seção do novo layout (h2 grande, entrelinha curta). */
 export const sectionTitleClass =
-  "mt-[22px] text-[clamp(36px,4.2vw,64px)] leading-[1.07] tracking-[-0.055em]";
+  "mt-[22px] text-[clamp(26px,6.9vw,34px)] leading-[1.12] tracking-[-0.045em] min-[721px]:text-[clamp(36px,4.2vw,64px)] min-[721px]:leading-[1.07] min-[721px]:tracking-[-0.055em]";

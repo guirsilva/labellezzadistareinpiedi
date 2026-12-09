@@ -11,10 +11,10 @@ type FooterRevealProps = {
 /**
  * Rodapé que vai sendo revelado conforme o scroll.
  *
- * - md+: o rodapé fica "preso" no fim da tela, atrás do conteúdo (`<main>`
+ * - acima de 1024px: o rodapé fica "preso" no fim da tela, atrás do conteúdo (`<main>`
  *   tem z-index maior e fundo próprio); ao chegar no fim da página o
  *   conteúdo sobe como uma cortina e o descobre.
- * - Em todos os tamanhos: o conteúdo interno sobe e ganha opacidade de
+ * - Acima de 1024px também: o conteúdo interno sobe e ganha opacidade de
  *   acordo com o quanto do rodapé já apareceu (`--reveal`, de 0 a 1).
  *
  * Sem JavaScript ou com "reduzir movimento", `--reveal` fica em 1.
@@ -29,9 +29,15 @@ export function FooterReveal({ children, className }: FooterRevealProps) {
     if (!sentinel || !footer) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+    const wide = window.matchMedia("(min-width: 1025px)");
     let frame = 0;
     const update = () => {
       frame = 0;
+      // até 1024px (layout do mobile) o rodapé aparece pronto, sem efeito
+      if (!wide.matches) {
+        footer.style.setProperty("--reveal", "1");
+        return;
+      }
       // O sentinela marca onde o topo do rodapé estaria no fluxo normal.
       const top = sentinel.getBoundingClientRect().top;
       const height = footer.offsetHeight || 1;
@@ -60,7 +66,10 @@ export function FooterReveal({ children, className }: FooterRevealProps) {
       <div ref={sentinelRef} aria-hidden="true" />
       <footer
         ref={footerRef}
-        className={cn("md:sticky md:bottom-0 md:z-0", className)}
+        className={cn(
+          "min-[1025px]:sticky min-[1025px]:bottom-0 min-[1025px]:z-0",
+          className,
+        )}
       >
         <div
           className="will-change-transform"

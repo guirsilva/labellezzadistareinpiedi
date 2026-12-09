@@ -25,7 +25,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
 
   return (
     <header className="relative z-20 border-b border-line bg-cream text-forest">
-      <div className="mx-auto flex min-h-(--mast-h) w-full max-w-[1410px] items-center gap-2 px-4 sm:w-[94%] sm:gap-3.5 sm:px-0">
+      <div className="mx-auto flex min-h-(--mast-h) w-full max-w-[1410px] items-center gap-2 px-4 max-[359px]:gap-1 max-[359px]:px-3 sm:w-[94%] sm:gap-3.5 sm:px-0">
         <Link
           href={href(locale, "home")}
           className="mr-auto shrink-0 rounded-md transition-opacity hover:opacity-85"
@@ -39,7 +39,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
           </Suspense>
         </nav>
 
-        <div className="flex items-center gap-2 min-[1150px]:ml-3">
+        <div className="flex items-center gap-2 max-[359px]:gap-1 min-[1150px]:ml-3">
           <Suspense fallback={null}>
             <LanguageSwitcher
               current={locale}
@@ -52,7 +52,7 @@ export function Navbar({ locale, dict }: NavbarProps) {
             asChild
             variant="forest"
             size="cta-sm"
-            className="h-9 px-3.5 sm:h-11 sm:px-5"
+            className="mast-donate h-9 px-3.5 sm:h-11 sm:px-5"
           >
             <Link href={donate.href}>{donate.label}</Link>
           </Button>

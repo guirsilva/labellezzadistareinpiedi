@@ -34,8 +34,6 @@
     "otherPlaceholder": "Qual?",
     "optional": "Opcional",
     "photoOf": "Foto de {name}",
-    "previousPhoto": "Foto anterior",
-    "nextPhoto": "Próxima foto",
     "notFoundTitle": "Página não encontrada",
     "backHome": "Voltar para a Home"
   },
@@ -46,7 +44,14 @@
       "lead": "A La Bellezza doa **próteses a pessoas amputadas no Brasil** e apoia sua reabilitação.",
       "ctaSupport": "Apoiar a Fundação",
       "ctaStories": "Conheça as histórias",
-      "ctaHelp": "Preciso de ajuda →",
+      "mobileTitleLines": [
+        "Da Itália",
+        "ao Brasil,",
+        "pela beleza",
+        "de *seguir*",
+        "*em frente.*"
+      ],
+      "mobileLead": "Doamos **próteses a pessoas amputadas no Brasil** e apoiamos sua reabilitação.",
       "bigword": "em frente",
       "prosthesisLabel": "Prótese com encaixe em fibra de carbono"
     },
@@ -80,8 +85,8 @@
       "kicker": "Itália + Brasil",
       "title": "Dois países,\numa fundação.",
       "paragraphs": [
-        "Bia nasceu no Brasil e construiu sua vida na Itália. Em abril de 2025, perdeu a perna direita em um acidente em Bérgamo. Durante a reabilitação, uma pergunta a acompanhou: *“E quem não tem acesso às mesmas possibilidades?”*",
-        "Nasceu a La Bellezza di Stare in Piedi. Hoje, a fundação que Bia preside une os dois países para doar próteses a pessoas amputadas no Brasil e apoiar sua reabilitação."
+        "Bia nasceu no Brasil e **construiu sua vida na Itália**. Em abril de 2025, perdeu a perna direita em um acidente em Bérgamo. Durante a reabilitação, uma pergunta a acompanhou: “**E quem não tem acesso às mesmas possibilidades?**”",
+        "**Nasceu a La Bellezza di Stare in Piedi**. Hoje, a fundação que Bia preside une os dois países para **doar próteses a pessoas amputadas no Brasil** e apoiar sua reabilitação."
       ],
       "photoAlt": "Retrato de Bia",
       "founderName": "Bia",
@@ -403,18 +408,26 @@
     "title": "Histórias",
     "people": [
       {
+        "name": "Raiely",
+        "paragraphs": [
+          "Raiely já utilizava prótese antes de receber o novo joelho eletrônico.",
+          "**Apaixonada por academia e movimento**, vive uma jornada muito ligada ao que o corpo pode aprender, experimentar e conquistar com uma nova tecnologia.",
+          "Depois da reabilitação, a próxima etapa acontece justamente na vida real: **nos treinos, na rotina** e em tudo aquilo que ela ainda quer experimentar."
+        ]
+      },
+      {
         "name": "Juliana",
         "paragraphs": [
-          "Depois de uma amputação decorrente de um acidente de moto, Juliana encontrou caminhos para reconstruir sua mobilidade e, mais tarde, chegou à Fundação em uma nova etapa da sua jornada.",
+          "Depois de uma amputação decorrente de um acidente de moto, Juliana encontrou caminhos para **reconstruir sua mobilidade** e, mais tarde, chegou à Fundação em uma nova etapa da sua jornada.",
           "Hoje, utiliza um joelho eletrônico e segue em processo de adaptação, enquanto se prepara para receber sua prótese definitiva.",
-          "Além da própria história, Juliana também passou a ter um papel importante entre as embaixadoras da Fundação, ajudando a aproximar outras mulheres dessa rede."
+          "Além da própria história, Juliana também passou a ter um papel importante entre as embaixadoras da Fundação, ajudando a **aproximar outras mulheres dessa rede**."
         ]
       },
       {
         "name": "Isabela",
         "paragraphs": [
-          "Mãe de três filhos, Isabela precisou passar por uma amputação depois de um processo de saúde complexo.",
-          "A fé teve um papel importante em sua recuperação e, hoje, uma nova fase da sua história acontece entre a reabilitação, a maternidade, a academia e a descoberta de novas possibilidades com a prótese.",
+          "**Mãe de três filhos**, Isabela precisou passar por uma amputação depois de um processo de saúde complexo.",
+          "A fé teve um papel importante em sua recuperação e, hoje, uma nova fase da sua história acontece entre a reabilitação, a maternidade, a academia e a descoberta de **novas possibilidades com a prótese**.",
           "Mais do que aprender a caminhar com um novo equipamento, Isabela está descobrindo como ele se encaixa na vida que continua acontecendo ao seu redor."
         ]
       },
@@ -422,8 +435,8 @@
         "name": "Malu",
         "paragraphs": [
           "Depois de um acidente de moto, Malu passou por um processo intenso que resultou na amputação de uma das pernas.",
-          "Um dos seus maiores desafios foi aprender a reconhecer o próprio corpo e lidar com uma nova relação com a independência.",
-          "Hoje, utiliza um joelho eletrônico e já passou pela etapa principal de reabilitação.",
+          "Um dos seus maiores desafios foi aprender a **reconhecer o próprio corpo** e lidar com uma nova relação com a independência.",
+          "Hoje, utiliza um joelho eletrônico e já passou pela **etapa principal de reabilitação**.",
           "Agora, de volta para casa, começa outro capítulo: transformar tudo o que treinou em autonomia dentro da própria rotina."
         ]
       },
@@ -432,7 +445,7 @@
         "paragraphs": [
           "Depois de um acidente de moto, Ana passou por diversas cirurgias e precisou amputar uma das pernas.",
           "Ela já utilizava prótese antes de chegar à nova etapa acompanhada pela Fundação.",
-          "Agora, começa um processo de adaptação ao joelho eletrônico, com avaliações, ajustes e protetização junto à equipe responsável pelo atendimento.",
+          "Agora, começa um processo de **adaptação ao joelho eletrônico**, com avaliações, ajustes e protetização junto à equipe responsável pelo atendimento.",
           "Cada etapa é vivida no próprio ritmo."
         ]
       },
@@ -440,18 +453,10 @@
         "name": "Millena",
         "paragraphs": [
           "Millena foi amputada ainda muito jovem.",
-          "Durante anos, conviveu com uma prótese que não oferecia o conforto necessário para a sua rotina.",
-          "Com o apoio da Fundação, recebeu um joelho eletrônico e passou por uma nova etapa de protetização e reabilitação.",
+          "Durante anos, conviveu com uma prótese que não oferecia o **conforto necessário para a sua rotina**.",
+          "Com o apoio da Fundação, recebeu um joelho eletrônico e passou por uma nova etapa de **protetização e reabilitação**.",
           "A história dela mostra algo importante: ter uma prótese não significa necessariamente ter a solução adequada para aquela pessoa.",
           "Tecnologia, encaixe, adaptação e acompanhamento também fazem parte dessa jornada."
-        ]
-      },
-      {
-        "name": "Raiely",
-        "paragraphs": [
-          "Raiely já utilizava prótese antes de receber o novo joelho eletrônico.",
-          "Apaixonada por academia e movimento, vive uma jornada muito ligada ao que o corpo pode aprender, experimentar e conquistar com uma nova tecnologia.",
-          "Depois da reabilitação, a próxima etapa acontece justamente na vida real: nos treinos, na rotina e em tudo aquilo que ela ainda quer experimentar."
         ]
       }
     ],
@@ -513,17 +518,15 @@
     "intro": {
       "title": "Conte a sua história para a gente",
       "paragraphs": [
-        "Se você precisa de apoio para ter acesso a uma prótese ou componente protético, pode enviar uma solicitação para a La Bellezza di Stare in Piedi.",
-        "Cada caso é analisado individualmente de acordo com a necessidade apresentada, a complexidade do atendimento, o custo e os recursos disponíveis naquele momento."
+        "Se você precisa de uma **prótese ou de um componente protético**, pode pedir apoio à La Bellezza di Stare in Piedi.",
+        "A equipe **avalia cada pedido individualmente**, considerando a sua necessidade, a complexidade e o custo do atendimento e os recursos disponíveis naquele momento."
       ]
     },
     "before": {
       "title": "Antes de enviar",
       "paragraphs": [
-        "Queremos que esse processo seja simples e claro.",
-        "Nesta primeira etapa, não é necessário enviar toda a documentação médica.",
-        "Vamos começar conhecendo você, sua realidade e sua principal necessidade.",
-        "Se o caso avançar para uma nova etapa de análise, a equipe poderá solicitar informações e documentos complementares."
+        "Para começar, conte um pouco da sua história e **de que apoio você precisa hoje**.",
+        "Nesta primeira etapa, **não é preciso enviar toda a documentação médica**. Se o pedido passar para a próxima fase, nossa equipe poderá entrar em contato para pedir mais informações ou documentos."
       ]
     },
     "start": "Iniciar formulário",
@@ -725,7 +728,7 @@
       "eyebrow": "Parceiros",
       "title": "Sua empresa pode",
       "accent": "fazer parte.",
-      "text": "Apoie a doação de próteses e a reabilitação de pessoas amputadas no Brasil. A parceria pode começar com uma contribuição, uma prótese ou uma campanha."
+      "text": "Apoie a **doação de próteses e a reabilitação** de pessoas amputadas no Brasil. A parceria pode começar com uma contribuição, uma prótese ou uma campanha."
     },
     "cta": "Propor uma parceria",
     "ways": {
@@ -733,21 +736,21 @@
       "options": [
         {
           "title": "Apoie a Fundação",
-          "text": "Sua contribuição ajuda a viabilizar novos atendimentos, conforme as necessidades avaliadas e os recursos disponíveis."
+          "text": "Sua contribuição ajuda a viabilizar **novos atendimentos**, conforme as necessidades avaliadas e os recursos disponíveis."
         },
         {
           "title": "Financie uma prótese",
-          "text": "Direcione o apoio a uma prótese ou componente aprovado. A Fundação custeia o atendimento junto à clínica responsável."
+          "text": "Direcione o apoio a uma **prótese ou componente aprovado**. A Fundação custeia o atendimento junto à clínica responsável."
         },
         {
           "title": "Crie uma campanha",
-          "text": "Podemos construir juntos uma arrecadação, um evento beneficente ou uma ação com a sua equipe. Cada proposta é avaliada individualmente."
+          "text": "Podemos construir juntos **uma arrecadação, um evento beneficente ou uma ação com a sua equipe**. Cada proposta é avaliada individualmente."
         }
       ]
     },
     "after": {
       "title": "Depois da contribuição",
-      "text": "Conforme o formato da parceria, sua empresa pode acompanhar a protetização, a reabilitação e os avanços da pessoa atendida. O compartilhamento de histórias e imagens respeita a privacidade e as autorizações de cada pessoa."
+      "text": "Conforme o formato da parceria, sua empresa pode **acompanhar a protetização, a reabilitação e os avanços** da pessoa atendida. O compartilhamento de histórias e imagens respeita a privacidade e as autorizações de cada pessoa."
     },
     "form": {
       "fields": {

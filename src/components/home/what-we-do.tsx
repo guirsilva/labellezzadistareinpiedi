@@ -24,31 +24,31 @@ export function WhatWeDo({ content }: WhatWeDoProps) {
       aria-labelledby="o-que-fazemos"
       className="bg-forest-deep bg-[radial-gradient(ellipse_at_100%_100%,#37654d,transparent_62%)] text-[#faf7eb]"
     >
-      <div className="mx-auto w-[calc(100%-38px)] max-w-[1240px] py-[49px] sm:w-[89%] sm:py-[82px]">
+      <div className="mx-auto w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] py-[42px] sm:w-[89%] sm:py-[82px]">
         <Reveal>
           <Kicker>{content.kicker}</Kicker>
           <h2 id="o-que-fazemos" className={sectionTitleClass}>
             <Markup text={content.title} />
           </h2>
         </Reveal>
-        <ul className="mt-6 grid gap-2.5 sm:mt-[34px] md:grid-cols-3 md:gap-4">
+        <ul className="mt-[18px] grid gap-2 sm:mt-[34px] md:grid-cols-3 md:gap-4">
           {content.pillars.map((pillar, index) => (
             <li key={pillar.title}>
               <Reveal
                 delay={index * 110}
-                className="grid h-full grid-cols-[33px_1fr] gap-x-3 gap-y-1 rounded-[10px] border border-[#f8f3e34a] bg-[linear-gradient(125deg,#f8f3e310,#f8f3e307)] p-[18px] md:block md:p-[25px]"
+                className="grid h-full grid-cols-[25px_1fr] gap-x-[18px] gap-y-0.5 rounded-[10px] border border-[#f8f3e34a] bg-[linear-gradient(125deg,#f8f3e310,#f8f3e307)] px-[15px] py-3.5 md:block md:p-[25px]"
               >
                 <svg
                   aria-hidden="true"
                   viewBox="0 0 24 24"
-                  className="row-span-2 size-[29px] fill-none stroke-[#ddbf79] stroke-[1.4] [stroke-linecap:round] [stroke-linejoin:round] md:mb-[25px]"
+                  className="row-span-2 size-[25px] md:size-[29px] fill-none stroke-[#ddbf79] stroke-[1.4] [stroke-linecap:round] [stroke-linejoin:round] md:mb-[25px]"
                 >
                   {icons[index]}
                 </svg>
-                <h3 className="min-w-0 text-[21px] leading-[1.18] tracking-[-0.035em] [overflow-wrap:break-word] md:text-[clamp(20px,2.1vw,25px)]">
+                <h3 className="min-w-0 text-lg leading-[1.25] tracking-[-0.035em] [overflow-wrap:break-word] md:text-[clamp(20px,2.1vw,25px)] md:leading-[1.18]">
                   {pillar.title}
                 </h3>
-                <p className="text-base text-[#d7e0d5] md:mt-2.5">
+                <p className="text-base leading-[1.55] text-[#d7e0d5] md:mt-2.5">
                   {pillar.text}
                 </p>
               </Reveal>

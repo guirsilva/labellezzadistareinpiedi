@@ -34,28 +34,33 @@ export function Hero({ locale, hero, institutional }: HeroProps) {
               <em>{hero.titleAccent}</em>
             </span>
           </span>
+          {/* mobile: título em linhas fixas, ao lado da prótese */}
+          <span className="opening-mtitle">
+            {hero.mobileTitleLines.map((line) => (
+              <span key={line}>
+                <Markup text={line} />
+              </span>
+            ))}
+          </span>
         </h1>
-        <p className="opening-fade max-w-[430px] text-base leading-[1.63] text-[#4b5c50] sm:text-lg">
+        <p className="opening-lead opening-fade max-w-[430px] text-base leading-[1.63] text-[#4b5c50] sm:text-lg">
           <Markup
             text={hero.lead}
             strongClassName="font-semibold text-[#244c3b]"
           />
         </p>
-        <div className="opening-fade mt-[18px] flex flex-wrap items-center gap-4 sm:mt-[30px] sm:gap-5">
+        <p className="opening-mission">
+          <Markup
+            text={hero.mobileLead}
+            strongClassName="font-semibold text-[#244c3b]"
+          />
+        </p>
+        <div className="opening-actions opening-fade mt-[18px] flex flex-wrap items-center gap-4 sm:mt-[30px] sm:gap-5">
           <Button asChild variant="forest" size="cta" className="h-[46px]">
             <Link href={href(locale, "donate")}>{hero.ctaSupport}</Link>
           </Button>
-          <Link
-            href={href(locale, "stories")}
-            className={`${inlineLink} hidden sm:inline`}
-          >
+          <Link href={href(locale, "stories")} className={inlineLink}>
             {hero.ctaStories}
-          </Link>
-          <Link
-            href={href(locale, "help")}
-            className={`${inlineLink} sm:hidden`}
-          >
-            {hero.ctaHelp}
           </Link>
         </div>
       </div>

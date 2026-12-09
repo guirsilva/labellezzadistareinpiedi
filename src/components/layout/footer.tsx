@@ -39,14 +39,14 @@ export function Footer({ locale, dict }: FooterProps) {
   const contactClass =
     "group flex items-start gap-2.5 text-cream/85 no-underline transition-colors hover:text-gold";
   const navClass =
-    "text-sm font-semibold tracking-wide uppercase transition-colors hover:text-gold";
+    "text-sm font-bold tracking-wide uppercase transition-colors hover:text-gold lg:font-semibold";
 
   return (
-    <FooterReveal className="bg-forest-deep text-cream">
-      <div className="mx-auto grid w-full max-w-6xl gap-12 px-4 py-10 sm:px-6 md:grid-cols-[1.3fr_1fr_auto] md:py-12">
+    <FooterReveal className="bg-[#1c3a30] text-cream lg:bg-forest-deep">
+      <div className="mx-auto grid w-full max-w-[42rem] gap-6 px-5 pt-10 pb-[42px] lg:max-w-6xl lg:grid-cols-[1.3fr_1fr_auto] lg:gap-12 lg:px-6 lg:py-12">
         <div className="flex flex-col gap-5">
           <BrandLockup alt={ui.logoAlt} tone="dark" />
-          <p className="text-[13px] leading-relaxed text-[#d1dbce]">
+          <p className="text-sm leading-[1.65] text-[#d5ded3] lg:text-[13px] lg:leading-relaxed lg:text-[#d1dbce]">
             {footer.name}
             <br />
             {footer.addressLine}
@@ -55,7 +55,7 @@ export function Footer({ locale, dict }: FooterProps) {
           </p>
         </div>
 
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-2 text-[0.95rem] lg:gap-3 lg:text-base">
           <li>
             <a
               href={`mailto:${footer.email}`}
@@ -87,7 +87,7 @@ export function Footer({ locale, dict }: FooterProps) {
           </li>
         </ul>
 
-        <ul className="flex flex-col items-start gap-3">
+        <ul className="flex flex-col items-start gap-3 [&_li>*]:inline-block [&_li>*]:py-[5px] lg:[&_li>*]:py-0">
           <li>
             <Link href={href(locale, "transparency")} className={navClass}>
               {footer.transparency}
@@ -110,7 +110,7 @@ export function Footer({ locale, dict }: FooterProps) {
           </li>
         </ul>
       </div>
-      <div aria-hidden="true" className="h-1 bg-gold/80" />
+      <div aria-hidden="true" className="h-1 bg-[#b19b58] lg:bg-gold/80" />
     </FooterReveal>
   );
 }

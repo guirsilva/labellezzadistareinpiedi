@@ -28,9 +28,9 @@ class GiroProtese extends HTMLElement {
   .arc{width:176%}
   /* .ref: curva completa, invisível, que guia a bolinha (6% → 94%); a linha visível é a mesma curva começando nos 6% */
   .arc path.ref{stroke:none}
-  /* desktop: o arco sai da figura e começa junto ao texto do hero (o recorte fica por conta do .opening) */
-  @media(min-width:721px){.turntable{overflow:visible}}
-  @media(max-width:720px){.turntable{height:min(300px,74vw);min-height:0}.arc{width:116%;left:-8%;top:48%;height:30%}}
+  /* o arco sai da figura (no desktop, começa junto ao texto do hero; no mobile, o início e a bolinha ficam logo à esquerda da figura); o recorte fica por conta do .opening */
+  .turntable{overflow:visible}
+  @media(max-width:720px){.turntable{height:clamp(245px,68vw,370px);min-height:0}.spin{inset:0 -10% 4% -13%}.floor{left:22%;right:21%;bottom:7%;height:14px}.arc{left:-8%;width:106%;height:19%;top:65%}.light{inset:0}}
   @media(prefers-reduced-motion:reduce){.arc path{stroke-dashoffset:0;transition:none}.arcDot{display:none}}
   </style><figure class="turntable" role="img" aria-label="Prótese com encaixe em fibra de carbono"><div class="light" aria-hidden="true"></div><svg class="arc" viewbox="0 0 1000 200" preserveaspectratio="none" aria-hidden="true"><path class="ref" d="M0 150 C 260 40, 560 30, 760 92 S 960 170, 1000 140"></path><path pathlength="1" d="M57.53 127.5 C 303.27 38.92, 574.6 34.53, 760 92 C 960 154, 960 170, 1000 140"></path></svg><div class="floor" aria-hidden="true"></div><div class="spin"><img src="${poster}" alt=""><canvas width="480" height="864" aria-hidden="true"></canvas></div><i class="arcDot" aria-hidden="true"></i></figure>`;
  const opening=this.closest('[data-capa]') || this;

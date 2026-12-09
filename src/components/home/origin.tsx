@@ -9,7 +9,8 @@ type OriginProps = {
   content: Dictionary["home"]["origin"];
 };
 
-const countryCaption = "font-serif text-lg italic sm:text-[23px]";
+const countryCaption =
+  "mt-1.5 font-serif text-lg italic min-[721px]:mt-0 min-[721px]:text-[23px]";
 
 /** Itália + Brasil: a história da Bia, o mapa com a rota e o manifesto. */
 export function Origin({ content }: OriginProps) {
@@ -17,7 +18,7 @@ export function Origin({ content }: OriginProps) {
     <section
       id="bia"
       aria-labelledby="italia-brasil"
-      className="mx-auto w-[calc(100%-38px)] max-w-[1240px] py-[49px] sm:w-[89%] sm:py-[82px]"
+      className="mx-auto w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] py-[42px] sm:w-[89%] sm:py-[82px]"
     >
       <div className="mx-auto grid max-w-[970px] items-center gap-5 min-[621px]:grid-cols-[minmax(0,1fr)_minmax(180px,278px)] min-[621px]:gap-[clamp(28px,6vw,90px)]">
         <Reveal>
@@ -25,10 +26,13 @@ export function Origin({ content }: OriginProps) {
           <h2 id="italia-brasil" className={`${sectionTitleClass} mb-5`}>
             <Markup text={content.title} />
           </h2>
-          <div className="flex max-w-[55ch] flex-col gap-[0.85em] leading-[1.55] text-ink-muted">
+          <div className="flex max-w-[55ch] flex-col gap-[0.85em] leading-[1.55] text-forest min-[721px]:text-ink-muted">
             {content.paragraphs.map((paragraph) => (
               <p key={paragraph}>
-                <Markup text={paragraph} />
+                <Markup
+                  text={paragraph}
+                  strongClassName="font-bold text-forest"
+                />
               </p>
             ))}
           </div>
@@ -56,7 +60,7 @@ export function Origin({ content }: OriginProps) {
         </Reveal>
       </div>
 
-      <div className="mx-auto mt-7 grid max-w-[820px] grid-cols-[1fr_0.8fr_1fr] items-center sm:mt-[46px] sm:grid-cols-[1fr_1.3fr_1fr]">
+      <div className="mx-auto mt-7 grid max-w-[820px] grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)_minmax(0,1fr)] items-start gap-x-[5px] min-[721px]:mt-[46px] min-[721px]:grid-cols-[1fr_1.3fr_1fr] min-[721px]:items-center min-[721px]:gap-x-0">
         <figure className="text-center">
           <Image
             src="/images/home/italia.png"
@@ -64,19 +68,19 @@ export function Origin({ content }: OriginProps) {
             width={512}
             height={600}
             sizes="200px"
-            className="h-[88px] w-full object-contain sm:h-[170px]"
+            className="block h-[clamp(85px,25vw,130px)] w-full object-contain min-[721px]:h-[170px]"
           />
           <figcaption className={countryCaption}>{content.italy}</figcaption>
         </figure>
         <MapRoute />
-        <figure className="pt-[34px] text-center sm:pt-0">
+        <figure className="text-center">
           <Image
             src="/images/home/brasil.png"
             alt=""
             width={600}
             height={597}
             sizes="200px"
-            className="h-[88px] w-full object-contain sm:h-[170px]"
+            className="block h-[clamp(85px,25vw,130px)] w-full object-contain min-[721px]:h-[170px]"
           />
           <figcaption className={countryCaption}>{content.brazil}</figcaption>
         </figure>

@@ -71,7 +71,7 @@ export function DonationChooser({
               aria-controls={`${baseId}-${option.key}-panel`}
               onClick={() => select(option.key)}
               className={cn(
-                "group flex flex-col items-center justify-center gap-3 rounded-3xl border px-3 py-6 text-center transition-all duration-300 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:gap-4 sm:py-9",
+                "group flex flex-col items-center justify-center gap-3 rounded-[14px] border min-[721px]:rounded-3xl px-3 py-6 text-center transition-all duration-300 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none sm:gap-4 sm:py-9",
                 active
                   ? "border-forest bg-forest text-cream shadow-lg shadow-forest/15"
                   : "border-border bg-card text-forest hover:-translate-y-1 hover:border-sage hover:shadow-md hover:shadow-forest/5",
