@@ -131,6 +131,7 @@ export function StoriesReel({ people }: StoriesReelProps) {
             <span className="relative block aspect-[4/5] overflow-hidden rounded-[3px] bg-placeholder">
               <Image
                 src={person.photo}
+                unoptimized
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 24vw, 225px"

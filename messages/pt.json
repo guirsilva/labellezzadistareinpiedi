@@ -89,6 +89,13 @@
         "**Nasceu a La Bellezza di Stare in Piedi**. Hoje, a fundação que Bia preside une os dois países para **doar próteses a pessoas amputadas no Brasil** e apoiar sua reabilitação."
       ],
       "photoAlt": "Retrato de Bia",
+      "galleryLabel": "Fotos da Bia",
+      "galleryAlts": [
+        "Bia em uma celebração da Fundação",
+        "Bia acompanhada no corredor"
+      ],
+      "previousPhoto": "Foto anterior",
+      "nextPhoto": "Próxima foto",
       "founderName": "Bia",
       "founderRole": "Fundadora da La Bellezza",
       "italy": "Itália",
@@ -409,6 +416,7 @@
     "people": [
       {
         "name": "Raiely",
+        "invoice": "Acesse a **Nota Fiscal** da Raiely aqui",
         "paragraphs": [
           "Raiely já utilizava prótese antes de receber o novo joelho eletrônico.",
           "**Apaixonada por academia e movimento**, vive uma jornada muito ligada ao que o corpo pode aprender, experimentar e conquistar com uma nova tecnologia.",
@@ -417,6 +425,7 @@
       },
       {
         "name": "Juliana",
+        "invoice": "Acesse a **Nota Fiscal** da Juliana aqui",
         "paragraphs": [
           "Depois de uma amputação decorrente de um acidente de moto, Juliana encontrou caminhos para **reconstruir sua mobilidade** e, mais tarde, chegou à Fundação em uma nova etapa da sua jornada.",
           "Hoje, utiliza um joelho eletrônico e segue em processo de adaptação, enquanto se prepara para receber sua prótese definitiva.",
@@ -425,6 +434,7 @@
       },
       {
         "name": "Isabela",
+        "invoice": "Acesse a **Nota Fiscal** da Isabela aqui",
         "paragraphs": [
           "**Mãe de três filhos**, Isabela precisou passar por uma amputação depois de um processo de saúde complexo.",
           "A fé teve um papel importante em sua recuperação e, hoje, uma nova fase da sua história acontece entre a reabilitação, a maternidade, a academia e a descoberta de **novas possibilidades com a prótese**.",
@@ -433,6 +443,7 @@
       },
       {
         "name": "Malu",
+        "invoice": "Acesse a **Nota Fiscal** da Malu aqui",
         "paragraphs": [
           "Depois de um acidente de moto, Malu passou por um processo intenso que resultou na amputação de uma das pernas.",
           "Um dos seus maiores desafios foi aprender a **reconhecer o próprio corpo** e lidar com uma nova relação com a independência.",
@@ -442,6 +453,7 @@
       },
       {
         "name": "Ana",
+        "invoice": "Acesse a **Nota Fiscal** da Ana aqui",
         "paragraphs": [
           "Depois de um acidente de moto, Ana passou por diversas cirurgias e precisou amputar uma das pernas.",
           "Ela já utilizava prótese antes de chegar à nova etapa acompanhada pela Fundação.",
@@ -450,13 +462,41 @@
         ]
       },
       {
+        "name": "Daniella",
+        "invoice": "Acesse a **Nota Fiscal** da Daniella aqui",
+        "paragraphs": [
+          "Daniella sofreu um acidente que causou múltiplas lesões e a amputação da perna direita. Durante um ano, usou um fixador externo na perna esquerda. Só depois da retirada do aparelho pôde começar a adaptação à prótese.",
+          "Mãe solo de um menino de oito anos, ela também cuida do pai idoso e é a principal responsável pelo sustento da casa. Com a prótese, um dos seus maiores objetivos é **voltar ao trabalho que fazia antes do acidente**.",
+          "Ela também quer poder sair sozinha com o filho, com mais segurança e confiança para aproveitar esses momentos juntos."
+        ]
+      },
+      {
         "name": "Millena",
+        "invoice": "Acesse a **Nota Fiscal** da Millena aqui",
         "paragraphs": [
           "Millena foi amputada ainda muito jovem.",
           "Durante anos, conviveu com uma prótese que não oferecia o **conforto necessário para a sua rotina**.",
           "Com o apoio da Fundação, recebeu um joelho eletrônico e passou por uma nova etapa de **protetização e reabilitação**.",
           "A história dela mostra algo importante: ter uma prótese não significa necessariamente ter a solução adequada para aquela pessoa.",
           "Tecnologia, encaixe, adaptação e acompanhamento também fazem parte dessa jornada."
+        ]
+      },
+      {
+        "name": "Maria Vitória",
+        "invoice": "Acesse a **Nota Fiscal** da Maria Vitória aqui",
+        "paragraphs": [
+          "Maria Vitória, conhecida como Mavi, tinha 19 anos quando sofreu um grave acidente em novembro de 2025 e precisou amputar uma das pernas.",
+          "A Fundação passou a acompanhá-la no processo de protetização. Na avaliação, a equipe da Clínica Da Vinci identificou uma ponta óssea que dificultava o encaixe da prótese.",
+          "Mavi já passou pela cirurgia para corrigir o problema e agora **aguarda a prótese**."
+        ]
+      },
+      {
+        "name": "Júlio",
+        "invoice": "Acesse a **Nota Fiscal** do Júlio aqui",
+        "paragraphs": [
+          "Em 2015, Júlio perdeu uma perna e fraturou a outra em um acidente de moto. A primeira prótese não se adaptou ao seu corpo. Depois de outra cirurgia, ele passou anos sem conseguir usar uma prótese.",
+          "Para conseguir uma nova, fez campanhas nos semáforos e vaquinhas pela internet. Juliana compartilhou seus vídeos e fez sua história chegar à Bia e à Fundação.",
+          "Aos 31 anos, Júlio voltou a andar. Hoje trabalha com a prótese, sonha com a casa própria e voltou a **brincar com os três filhos**."
         ]
       }
     ],

@@ -88,6 +88,13 @@
         "**È nata La Bellezza di Stare in Piedi**. Oggi la fondazione presieduta da Bia unisce i due Paesi per **donare protesi alle persone amputate in Brasile** e sostenerle nella riabilitazione."
       ],
       "photoAlt": "Ritratto di Bia",
+      "galleryLabel": "Foto di Bia",
+      "galleryAlts": [
+        "Bia durante una festa della Fondazione",
+        "Bia in compagnia nel corridoio"
+      ],
+      "previousPhoto": "Foto precedente",
+      "nextPhoto": "Foto successiva",
       "founderName": "Bia",
       "founderRole": "Fondatrice di La Bellezza",
       "italy": "Italia",
@@ -408,6 +415,7 @@
     "people": [
       {
         "name": "Raiely",
+        "invoice": "Visualizza qui la **fattura** di Raiely",
         "paragraphs": [
           "Raiely utilizzava già una protesi prima di ricevere il nuovo ginocchio elettronico.",
           "**Appassionata di palestra e di movimento**, vive un percorso strettamente legato a ciò che il corpo può imparare, sperimentare e conquistare con una nuova tecnologia.",
@@ -416,6 +424,7 @@
       },
       {
         "name": "Juliana",
+        "invoice": "Visualizza qui la **fattura** di Juliana",
         "paragraphs": [
           "Dopo un’amputazione causata da un incidente in moto, Juliana ha trovato la strada per **ricostruire la sua mobilità** e, più tardi, è arrivata alla Fondazione in una nuova fase del suo percorso.",
           "Oggi utilizza un ginocchio elettronico ed è in fase di adattamento, mentre si prepara a ricevere la sua protesi definitiva.",
@@ -424,6 +433,7 @@
       },
       {
         "name": "Isabela",
+        "invoice": "Visualizza qui la **fattura** di Isabela",
         "paragraphs": [
           "**Madre di tre figli**, Isabela ha dovuto affrontare un’amputazione dopo un percorso di salute complesso.",
           "La fede ha avuto un ruolo importante nella sua ripresa e oggi una nuova fase della sua storia si svolge tra la riabilitazione, la maternità, la palestra e la scoperta di **nuove possibilità con la protesi**.",
@@ -432,6 +442,7 @@
       },
       {
         "name": "Malu",
+        "invoice": "Visualizza qui la **fattura** di Malu",
         "paragraphs": [
           "Dopo un incidente in moto, Malu ha attraversato un percorso intenso che ha portato all’amputazione di una gamba.",
           "Una delle sue sfide più grandi è stata imparare a **riconoscere il proprio corpo** e affrontare un nuovo rapporto con l’indipendenza.",
@@ -441,6 +452,7 @@
       },
       {
         "name": "Ana",
+        "invoice": "Visualizza qui la **fattura** di Ana",
         "paragraphs": [
           "Dopo un incidente in moto, Ana ha subito diversi interventi chirurgici e ha dovuto amputare una gamba.",
           "Utilizzava già una protesi prima di arrivare alla nuova fase seguita dalla Fondazione.",
@@ -449,13 +461,41 @@
         ]
       },
       {
+        "name": "Daniella",
+        "invoice": "Visualizza qui la **fattura** di Daniella",
+        "paragraphs": [
+          "Daniella ha subito un incidente che le ha causato lesioni multiple e l’amputazione della gamba destra. Per un anno ha portato un fissatore esterno alla gamba sinistra. Ha potuto iniziare ad adattarsi alla protesi dopo la rimozione del dispositivo.",
+          "Madre single di un bambino di otto anni, si prende cura anche del padre anziano e provvede al sostentamento della famiglia. Con la protesi, uno dei suoi obiettivi principali è **tornare al lavoro che faceva prima dell’incidente**.",
+          "Desidera anche poter uscire da sola con suo figlio, con più sicurezza e fiducia, per godersi quei momenti insieme."
+        ]
+      },
+      {
         "name": "Millena",
+        "invoice": "Visualizza qui la **fattura** di Millena",
         "paragraphs": [
           "Millena è stata amputata quando era ancora molto giovane.",
           "Per anni ha convissuto con una protesi che non offriva **il comfort necessario per la sua vita quotidiana**.",
           "Con il sostegno della Fondazione, ha ricevuto un ginocchio elettronico e ha affrontato una nuova fase di **protesizzazione e riabilitazione**.",
           "La sua storia mostra qualcosa di importante: avere una protesi non significa necessariamente avere la soluzione adatta a quella persona.",
           "Tecnologia, invasatura, adattamento e accompagnamento fanno anch’essi parte di questo percorso."
+        ]
+      },
+      {
+        "name": "Maria Vitória",
+        "invoice": "Visualizza qui la **fattura** di Maria Vitória",
+        "paragraphs": [
+          "Maria Vitória, conosciuta come Mavi, aveva 19 anni quando, nel novembre 2025, un grave incidente ha reso necessaria l’amputazione di una gamba.",
+          "La Fondazione ha iniziato a seguirla nel percorso di protesizzazione. Durante la valutazione, il team della Clinica Da Vinci ha individuato una sporgenza ossea che ostacolava l’adattamento della protesi.",
+          "Mavi si è già sottoposta all’intervento per correggere il problema e ora **è in attesa della protesi**."
+        ]
+      },
+      {
+        "name": "Júlio",
+        "invoice": "Visualizza qui la **fattura** di Júlio",
+        "paragraphs": [
+          "Nel 2015 Júlio ha perso una gamba e si è fratturato l’altra in un incidente in moto. La prima protesi non si è adattata al suo corpo. Dopo un altro intervento, per anni non è riuscito a usare una protesi.",
+          "Per averne una nuova, ha raccolto fondi ai semafori e online. Juliana ha condiviso i suoi video e ha fatto arrivare la sua storia a Bia e alla Fondazione.",
+          "A 31 anni Júlio è tornato a camminare. Oggi lavora con la protesi, sogna una casa tutta sua ed è tornato a **giocare con i suoi tre figli**."
         ]
       }
     ],

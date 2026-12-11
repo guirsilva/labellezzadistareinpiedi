@@ -15,12 +15,15 @@ import { slugify } from "@/lib/slug";
 
 /** Fotos por nome (como aparece no texto). */
 const photos: Record<string, string> = {
-  Juliana: "/images/stories/juliana.jpg",
-  Isabela: "/images/stories/isabela.jpg",
+  Juliana: "/images/stories/juliana.webp",
+  Isabela: "/images/stories/isabela.webp",
   Malu: "/images/stories/malu.webp",
   Ana: "/images/stories/ana.webp",
+  Daniella: "/images/stories/daniella.webp",
   Millena: "/images/stories/millena.webp",
-  Raiely: "/images/stories/raiely.jpg",
+  Raiely: "/images/stories/raiely.webp",
+  "Maria Vitória": "/images/stories/maria-vitoria.webp",
+  Júlio: "/images/stories/julio.webp",
 };
 
 export function generateMetadata({ params }: LangParams) {
@@ -35,6 +38,8 @@ export default async function StoriesPage({ params }: LangParams) {
     ...person,
     anchor: slugify(person.name),
     photo: photos[person.name],
+    // nota fiscal em public/notas-fiscais/<âncora>.pdf
+    invoiceHref: `/notas-fiscais/${slugify(person.name)}.pdf`,
   }));
   const reel: ReelPerson[] = people.flatMap(({ name, anchor, photo }) =>
     photo ? [{ name, anchor, photo }] : [],
@@ -62,6 +67,7 @@ export default async function StoriesPage({ params }: LangParams) {
                 <span className="relative block aspect-[4/5] max-h-[420px] overflow-hidden rounded-md bg-placeholder">
                   <Image
                     src={person.photo}
+                    unoptimized
                     alt={format(ui.photoOf, { name: person.name })}
                     fill
                     sizes="(min-width: 768px) 340px, 300px"
@@ -85,6 +91,14 @@ export default async function StoriesPage({ params }: LangParams) {
                   />
                 </p>
               ))}
+              <a
+                href={person.invoiceHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block text-[0.953125rem] text-forest underline decoration-gold underline-offset-4 transition-colors hover:text-sage min-[721px]:text-base"
+              >
+                <Markup text={person.invoice} strongClassName="font-semibold" />
+              </a>
             </Reveal>
           </article>
         ))}

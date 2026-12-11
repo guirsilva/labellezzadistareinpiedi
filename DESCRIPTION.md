@@ -1,5 +1,3 @@
-1. Ajuste os negritos para ficarem com uma leitura mais confortável. Deixe os negritos mais parecidos com o da versão que minha namorada fez. Se possível, iguais.
+1. Adicionei as fotos originais do projeto (está na pasta /fotos) para que você substitua todas pelos arquivos originais para preservarmos a qualidade
 
-- No mobile
-
-1. No Hero, percebi que na animação da prótese, o início da linha e da bolinha foi "cortado" ou "coberto". Ajuste isso para que a bolinha e linha apareçam normalmente.
+2. Foi adicionada uma nova história: a da Daniella Acesse https://la-bellezza-fondazione-previa.leticiacvh-g01.chatgpt.site/pt/ para ver como está a história dela.

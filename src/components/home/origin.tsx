@@ -3,6 +3,7 @@ import { Kicker, sectionTitleClass } from "@/components/shared/kicker";
 import { Markup } from "@/components/shared/markup";
 import { Reveal } from "@/components/shared/reveal";
 import type { Dictionary } from "@/i18n/dictionaries";
+import { FounderGallery } from "./founder-gallery";
 import { MapRoute } from "./map-route";
 
 type OriginProps = {
@@ -12,7 +13,7 @@ type OriginProps = {
 const countryCaption =
   "mt-1.5 font-serif text-lg italic min-[721px]:mt-0 min-[721px]:text-[23px]";
 
-/** Itália + Brasil: a história da Bia, o mapa com a rota e o manifesto. */
+/** Itália + Brasil: a história da Bia, as fotos dela, o mapa com a rota e o manifesto. */
 export function Origin({ content }: OriginProps) {
   return (
     <section
@@ -37,26 +38,16 @@ export function Origin({ content }: OriginProps) {
             ))}
           </div>
         </Reveal>
-        <Reveal
-          delay={120}
-          className="w-[min(66vw,235px)] justify-self-center min-[621px]:w-full"
-        >
-          <figure>
-            <Image
-              src="/images/home/bia.webp"
-              alt={content.photoAlt}
-              width={720}
-              height={875}
-              sizes="(min-width: 621px) 278px, 66vw"
-              className="block h-auto w-full rounded-[5px]"
-            />
-            <figcaption className="mt-2.5 flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5 text-[#214738]">
-              <strong className="font-serif text-[25px] leading-[1.05] font-normal italic">
-                {content.founderName}
-              </strong>
-              <span className="text-sm">{content.founderRole}</span>
-            </figcaption>
-          </figure>
+        <Reveal delay={120} className="min-w-0">
+          <FounderGallery
+            label={content.galleryLabel}
+            portraitAlt={content.photoAlt}
+            founderName={content.founderName}
+            founderRole={content.founderRole}
+            extraAlts={content.galleryAlts}
+            previousLabel={content.previousPhoto}
+            nextLabel={content.nextPhoto}
+          />
         </Reveal>
       </div>
 
