@@ -24,6 +24,8 @@ const photos: Record<string, string> = {
   Raiely: "/images/stories/raiely.webp",
   "Maria Vitória": "/images/stories/maria-vitoria.webp",
   Júlio: "/images/stories/julio.webp",
+  Margareth: "/images/stories/margareth.webp",
+  Leandro: "/images/stories/leandro.webp",
 };
 
 export function generateMetadata({ params }: LangParams) {
@@ -91,14 +93,20 @@ export default async function StoriesPage({ params }: LangParams) {
                   />
                 </p>
               ))}
-              <a
-                href={person.invoiceHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block text-[0.953125rem] text-forest underline decoration-gold underline-offset-4 transition-colors hover:text-sage min-[721px]:text-base"
-              >
-                <Markup text={person.invoice} strongClassName="font-semibold" />
-              </a>
+              {/* sem texto de nota fiscal (ainda não disponível) → sem link */}
+              {person.invoice ? (
+                <a
+                  href={person.invoiceHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-block text-[0.953125rem] text-forest underline decoration-gold underline-offset-4 transition-colors hover:text-sage min-[721px]:text-base"
+                >
+                  <Markup
+                    text={person.invoice}
+                    strongClassName="font-semibold"
+                  />
+                </a>
+              ) : null}
             </Reveal>
           </article>
         ))}

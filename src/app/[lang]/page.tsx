@@ -2,6 +2,7 @@ import { Hero } from "@/components/home/hero";
 import { HowWeHelp } from "@/components/home/how-we-help";
 import { Impact } from "@/components/home/impact";
 import { Origin } from "@/components/home/origin";
+import { SponsorHome } from "@/components/home/sponsor-home";
 import { WhatWeDo } from "@/components/home/what-we-do";
 import { getDictionary, resolveLocale } from "@/i18n/dictionaries";
 import { buildPageMetadata, type LangParams } from "@/i18n/metadata";
@@ -21,6 +22,7 @@ export default async function HomePage({ params }: LangParams) {
         hero={home.hero}
         institutional={home.institutional}
       />
+      <SponsorHome locale={locale} content={home.sponsor} />
       <WhatWeDo content={home.whatWeDo} />
       <Origin content={home.origin} />
       <HowWeHelp locale={locale} content={home.howWeHelp} />

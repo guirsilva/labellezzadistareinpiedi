@@ -1,3 +1,3 @@
-1. Adicionei as fotos originais do projeto (está na pasta /fotos) para que você substitua todas pelos arquivos originais para preservarmos a qualidade
+1. Vá em https://la-bellezza-fondazione-previa.leticiacvh-g01.chatgpt.site/pt/doe/ e veja que tem duas histórias adicionadas, a da Margareth e a do Leandro. Implemente ambas no nosso site. Eu sei que não tem a nota fiscal, mas tudo bem. Quando eu tiver elas, peço pra você implementar.
 
-2. Foi adicionada uma nova história: a da Daniella Acesse https://la-bellezza-fondazione-previa.leticiacvh-g01.chatgpt.site/pt/ para ver como está a história dela.
+2. Na página Apadrinhe, substitua a parte de "Escolha quem apoiar" e os casos por uma frase que diz: "Em breve", para que os usuários saibam que aquela parte ainda está em desenvolvimento. Mantenha o texto "Sua doação pode mudar..." até o botão.

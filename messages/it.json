@@ -7,6 +7,7 @@
     "home": "La Fondazione",
     "transparency": "Trasparenza",
     "stories": "Storie",
+    "sponsor": "Sostieni",
     "contact": "Contatti",
     "partners": "Partner",
     "donate": "Dona",
@@ -139,7 +140,53 @@
       "text": "Ha già scelto la prossima sfida: salire e scendere le scale alternando le gambe. L’allenamento prosegue con la sua équipe.",
       "cta": "Leggi la storia di Malu",
       "photoAlt": "Malu"
+    },
+    "sponsor": {
+      "title": "Sostieni una persona",
+      "text": "La tua donazione aiuta le persone amputate in Brasile a ricevere una protesi e a migliorare la propria autonomia e qualità di vita.",
+      "cta": "Sostieni ora"
     }
+  },
+  "sponsor": {
+    "eyebrow": "Sostegno individuale",
+    "title": "La tua donazione può cambiare",
+    "accent": "la vita di una persona.",
+    "lead": "Puoi conoscere le storie e **scegliere chi vuoi sostenere**! La tua donazione va alla campagna di quella persona e aiuta a raggiungere l’obiettivo, affinché possa **ricevere la protesi e continuare la riabilitazione**.",
+    "cta": "Scopri le storie",
+    "comingSoon": "Prossimamente",
+    "profilesTitle": "Scegli chi sostenere",
+    "previewNote": "Anteprima con profili e importi fittizi",
+    "readMore": "Scopri di più",
+    "readLess": "Mostra meno",
+    "goal": "Obiettivo",
+    "raised": "Raccolti",
+    "progressLabel": "Avanzamento dell’obiettivo fittizio",
+    "people": [
+      {
+        "id": "mariana",
+        "name": "Mariana",
+        "city": "Recife, PE",
+        "intro": "Mariana è una sarta di Recife. Ha imparato a cucire da sua madre e, col tempo, ha iniziato a fare riparazioni e abiti su misura per le persone del quartiere.",
+        "more": "In seguito a un incidente in moto, Mariana ha subito l’amputazione di una gamba. Da allora sta riorganizzando la sua quotidianità e vorrebbe riprendere gradualmente le ordinazioni. Il suo sogno più grande è aprire una sartoria tutta sua e insegnare a cucire ad altre donne. L’obiettivo comprende la protesi e le sedute di adattamento.",
+        "goal": "R$ 12.000",
+        "raised": "R$ 4.800",
+        "progress": 40,
+        "cta": "Sostieni Mariana",
+        "note": "In una campagna attiva, questo passaggio aprirebbe PayPal per contribuire all’obiettivo di Mariana. Questa anteprima non accetta pagamenti."
+      },
+      {
+        "id": "rafael",
+        "name": "Rafael",
+        "city": "Campinas, SP",
+        "intro": "Rafael vive a Campinas, è padre di una bambina e ha la passione per la falegnameria. Nel tempo libero restaura mobili e realizza piccoli progetti in casa.",
+        "more": "Dopo un incidente sul lavoro, Rafael ha subito l’amputazione di parte di una gamba. Durante la riabilitazione sta cercando di riprendere i suoi progetti al banco da lavoro. Il suo sogno più grande è aprire una falegnameria. L’obiettivo comprende una protesi e il sostegno durante la riabilitazione.",
+        "goal": "R$ 16.000",
+        "raised": "R$ 5.600",
+        "progress": 35,
+        "cta": "Sostieni Rafael",
+        "note": "In una campagna attiva, questo passaggio aprirebbe PayPal per contribuire all’obiettivo di Rafael. Questa anteprima non accetta pagamenti."
+      }
+    ]
   },
   "footer": {
     "name": "Fondazione La Bellezza di Stare in Piedi ETS",
@@ -496,6 +543,24 @@
           "Nel 2015 Júlio ha perso una gamba e si è fratturato l’altra in un incidente in moto. La prima protesi non si è adattata al suo corpo. Dopo un altro intervento, per anni non è riuscito a usare una protesi.",
           "Per averne una nuova, ha raccolto fondi ai semafori e online. Juliana ha condiviso i suoi video e ha fatto arrivare la sua storia a Bia e alla Fondazione.",
           "A 31 anni Júlio è tornato a camminare. Oggi lavora con la protesi, sogna una casa tutta sua ed è tornato a **giocare con i suoi tre figli**."
+        ]
+      },
+      {
+        "name": "Margareth",
+        "invoice": "",
+        "paragraphs": [
+          "Margareth ha 66 anni. A sette anni è stata investita da un autobus mentre attraversava la strada per raggiungere la scuola.",
+          "Ha usato la stessa protesi per circa vent’anni. Quando si è guastata, **la Fondazione le ha donato una nuova protesi** perché potesse continuare a contare su quel sostegno.",
+          "Oggi Margareth è tornata a casa e ha ripreso la sua vita quotidiana."
+        ]
+      },
+      {
+        "name": "Leandro",
+        "invoice": "",
+        "paragraphs": [
+          "Leandro aveva già fatto prendere le misure tramite il servizio sanitario pubblico brasiliano quando ha saputo che l’attesa per una protesi poteva durare dai tre ai quattro anni. Sua madre ha trovato la Fondazione su Instagram e ha raccontato la sua storia a Bia.",
+          "Con il sostegno della Fondazione, di Bion Center e di Juliana, Leandro **ha ricevuto una protesi**. Quando sua madre gli ha detto di prepararsi a partire per San Paolo, stentava a crederci.",
+          "La notizia è diventata più concreta quando ha saputo che Ana Raerotti, amica della sua stessa città e ambasciatrice della Fondazione, gli sarebbe stata accanto. Ana aveva perso una gamba in un incidente alcuni mesi prima di lui."
         ]
       }
     ],

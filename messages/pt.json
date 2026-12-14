@@ -7,6 +7,7 @@
     "home": "A Fundação",
     "transparency": "Transparência",
     "stories": "Histórias",
+    "sponsor": "Apadrinhe",
     "contact": "Contato",
     "partners": "Parceiros",
     "donate": "Doar",
@@ -140,7 +141,53 @@
       "text": "Ela já escolheu o próximo desafio: subir e descer escadas alternando as pernas. O treino continua junto à equipe.",
       "cta": "Ler a história de Malu",
       "photoAlt": "Malu"
+    },
+    "sponsor": {
+      "title": "Apadrinhe uma pessoa",
+      "text": "Sua doação ajuda pessoas amputadas no Brasil a receber uma prótese e ter mais autonomia e qualidade de vida.",
+      "cta": "Apadrinhe agora"
     }
+  },
+  "sponsor": {
+    "eyebrow": "Apadrinhamento",
+    "title": "Sua doação pode mudar",
+    "accent": "a vida de alguém.",
+    "lead": "Você pode conhecer as histórias e **escolher quem quer apoiar**! Sua doação vai para a campanha dessa pessoa e ajuda a alcançar a meta para que ela **receba a prótese e continue a reabilitação**.",
+    "cta": "Conheça as histórias",
+    "comingSoon": "Em breve",
+    "profilesTitle": "Escolha quem apoiar",
+    "previewNote": "Prévia com perfis e valores fictícios",
+    "readMore": "Saiba mais",
+    "readLess": "Mostrar menos",
+    "goal": "Meta",
+    "raised": "Arrecadado",
+    "progressLabel": "Progresso da meta fictícia",
+    "people": [
+      {
+        "id": "mariana",
+        "name": "Mariana",
+        "city": "Recife, PE",
+        "intro": "Mariana é costureira no Recife. Aprendeu a costurar com a mãe e, com o tempo, passou a fazer ajustes e peças sob medida para pessoas do bairro.",
+        "more": "Um acidente de moto causou a amputação de uma de suas pernas. Desde então, Mariana está reorganizando sua rotina e quer retomar as encomendas aos poucos. Seu maior sonho é abrir um ateliê próprio e ensinar outras mulheres a costurar. A meta reúne a prótese e as sessões de adaptação.",
+        "goal": "R$ 12.000",
+        "raised": "R$ 4.800",
+        "progress": 40,
+        "cta": "Apadrinhar Mariana",
+        "note": "Em uma campanha ativa, esta etapa abriria o PayPal para contribuir com a meta de Mariana. Esta prévia não recebe pagamentos."
+      },
+      {
+        "id": "rafael",
+        "name": "Rafael",
+        "city": "Campinas, SP",
+        "intro": "Rafael mora em Campinas, é pai de uma menina e gosta de marcenaria. Nas horas livres, costuma restaurar móveis e fazer pequenos projetos em casa.",
+        "more": "Depois de um acidente de trabalho, Rafael precisou amputar parte de uma perna. Durante a reabilitação, tem buscado maneiras de retomar os projetos na bancada. Seu maior sonho é montar uma oficina de marcenaria. A meta inclui uma prótese e apoio durante a reabilitação.",
+        "goal": "R$ 16.000",
+        "raised": "R$ 5.600",
+        "progress": 35,
+        "cta": "Apadrinhar Rafael",
+        "note": "Em uma campanha ativa, esta etapa abriria o PayPal para contribuir com a meta de Rafael. Esta prévia não recebe pagamentos."
+      }
+    ]
   },
   "footer": {
     "name": "Fondazione La Bellezza di Stare in Piedi ETS",
@@ -497,6 +544,24 @@
           "Em 2015, Júlio perdeu uma perna e fraturou a outra em um acidente de moto. A primeira prótese não se adaptou ao seu corpo. Depois de outra cirurgia, ele passou anos sem conseguir usar uma prótese.",
           "Para conseguir uma nova, fez campanhas nos semáforos e vaquinhas pela internet. Juliana compartilhou seus vídeos e fez sua história chegar à Bia e à Fundação.",
           "Aos 31 anos, Júlio voltou a andar. Hoje trabalha com a prótese, sonha com a casa própria e voltou a **brincar com os três filhos**."
+        ]
+      },
+      {
+        "name": "Margareth",
+        "invoice": "",
+        "paragraphs": [
+          "Margareth tem 66 anos. Aos sete, foi atropelada por um ônibus ao atravessar a rua quando chegava à escola.",
+          "Ela usou a mesma prótese por cerca de 20 anos. Quando ela deixou de funcionar, **a Fundação doou uma nova prótese** para que Margareth não ficasse sem esse apoio.",
+          "Hoje, Margareth já está em casa e retomou sua rotina."
+        ]
+      },
+      {
+        "name": "Leandro",
+        "invoice": "",
+        "paragraphs": [
+          "Leandro já havia feito as medidas pelo SUS quando soube que a espera por uma prótese poderia levar de três a quatro anos. Sua mãe encontrou a Fundação no Instagram e contou a história dele à Bia.",
+          "Com o apoio da Fundação, da Bion Center e de Juliana, Leandro **conseguiu uma prótese**. Quando a mãe disse que ele precisava se preparar para ir a São Paulo, ele mal conseguia acreditar.",
+          "A notícia ficou mais real quando soube que Ana Raerotti, amiga da mesma cidade e embaixadora da Fundação, estaria ao seu lado. Ana havia perdido uma perna em um acidente alguns meses antes dele."
         ]
       }
     ],

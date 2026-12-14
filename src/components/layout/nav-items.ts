@@ -10,6 +10,7 @@ export type NavItem = {
 const regularKeys = [
   "home",
   "stories",
+  "sponsor",
   "partners",
   "transparency",
   "contact",
