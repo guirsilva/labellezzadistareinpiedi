@@ -3,6 +3,13 @@ import { Reveal } from "@/components/shared/reveal";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { SponsorStory } from "./sponsor-story";
 
+/*
+ * Perfis "Escolha quem apoiar" (da prévia). Fora da página por enquanto: a
+ * seção mostra "Em breve" até o apadrinhamento estar pronto. Para voltar,
+ * renderize <SponsorProfiles content={sponsor} /> no lugar do "Em breve" em
+ * app/[lang]/sponsor/page.tsx.
+ */
+
 /** Fotos dos perfis, pelo `id` de cada pessoa no dicionário. */
 const photos: Record<string, string> = {
   mariana: "/images/sponsor/mariana.webp",
@@ -13,7 +20,6 @@ const photos: Record<string, string> = {
 const pillButton =
   "inline-flex h-12 items-center justify-center rounded-full bg-forest-deep px-6 text-[0.95rem] font-semibold text-cream transition-colors duration-200 hover:bg-[#28654c]";
 
-/** Perfis "Escolha quem apoiar": cards com relato, meta e progresso. */
 export function SponsorProfiles({
   content: sponsor,
 }: {

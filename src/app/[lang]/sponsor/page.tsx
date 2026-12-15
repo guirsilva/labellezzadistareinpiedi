@@ -1,5 +1,5 @@
 import { Markup } from "@/components/shared/markup";
-import { SponsorProfiles } from "@/components/sponsor/sponsor-profiles";
+import { Reveal } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
 import { getDictionary, resolveLocale } from "@/i18n/dictionaries";
 import { buildPageMetadata, type LangParams } from "@/i18n/metadata";
@@ -48,12 +48,16 @@ export default async function SponsorPage({ params }: LangParams) {
         </div>
       </section>
 
+      {/* Perfis em desenvolvimento: ver components/sponsor/sponsor-profiles.tsx */}
       <section
         id={PROFILES_ID}
-        aria-labelledby="escolha-quem-apoiar"
-        className={`${wrap} scroll-mt-6 py-[42px] sm:py-[82px]`}
+        className={`${wrap} scroll-mt-6 py-[42px] text-center sm:py-[82px]`}
       >
-        <SponsorProfiles content={sponsor} />
+        <Reveal>
+          <h2 className="m-0 text-[clamp(1.8rem,4vw,3rem)] tracking-[-0.045em] text-forest">
+            {sponsor.comingSoon}
+          </h2>
+        </Reveal>
       </section>
     </>
   );
