@@ -1,3 +1,13 @@
+/** Formulários aceitos por `/api/forms`. */
+export type FormId = "contact" | "partners" | "receipt" | "help";
+
+/** Limite do anexo (a Resend aceita até 40 MB por e-mail). */
+export const ATTACHMENT_MAX_BYTES = 10 * 1024 * 1024;
+
+export function isAcceptedAttachment(file: File): boolean {
+  return file.type.startsWith("image/") || file.type === "application/pdf";
+}
+
 export type FieldErrors = Record<string, string>;
 
 export type FieldRule = {

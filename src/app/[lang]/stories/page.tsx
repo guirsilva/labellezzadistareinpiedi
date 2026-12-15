@@ -50,7 +50,7 @@ export default async function StoriesPage({ params }: LangParams) {
   return (
     <div className="pt-7 pb-[52px] sm:pt-[52px] sm:pb-[70px]">
       <div className="mx-auto w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] sm:w-[89%]">
-        <h1 className="mb-[22px] animate-reveal text-[clamp(34px,8.6vw,44px)] leading-[1.07] tracking-[-0.06em] min-[721px]:mb-[26px] min-[721px]:text-[clamp(50px,6vw,85px)] min-[721px]:leading-[1.08]">
+        <h1 className="mb-[22px] animate-reveal text-center text-[clamp(34px,8.6vw,44px)] leading-[1.07] tracking-[-0.06em] min-[721px]:mb-[26px] min-[721px]:text-[clamp(50px,6vw,85px)] min-[721px]:leading-[1.08]">
           {stories.title}
         </h1>
       </div>

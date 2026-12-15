@@ -2,7 +2,7 @@
 
 import { PaperclipIcon } from "lucide-react";
 import { useState } from "react";
-import { FieldShell } from "./field-shell";
+import { errorId, FieldShell } from "./field-shell";
 
 type FileFieldProps = {
   name: string;
@@ -10,6 +10,7 @@ type FileFieldProps = {
   chooseLabel: string;
   emptyLabel: string;
   accept?: string;
+  error?: string;
   idPrefix?: string;
 };
 
@@ -20,13 +21,14 @@ export function FileField({
   chooseLabel,
   emptyLabel,
   accept,
+  error,
   idPrefix = "f",
 }: FileFieldProps) {
   const id = `${idPrefix}-${name}`;
   const [fileName, setFileName] = useState<string | null>(null);
 
   return (
-    <FieldShell id={id} label={label}>
+    <FieldShell id={id} label={label} error={error}>
       <div className="flex flex-wrap items-center gap-3">
         <input
           id={id}
@@ -34,6 +36,8 @@ export function FileField({
           type="file"
           accept={accept}
           data-field={name}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId(id) : undefined}
           className="peer sr-only"
           onChange={(event) =>
             setFileName(event.currentTarget.files?.[0]?.name ?? null)

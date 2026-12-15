@@ -2,7 +2,7 @@
 
 Next.js 16 (App Router) · TypeScript · Tailwind 4 · shadcn/ui · Biome.
 
-**Status:** primeira versão (somente visual) — 7 páginas em IT/PT, formulários com envio simulado.
+**Status:** primeira versão — páginas em IT/PT, formulários enviados por e-mail (Resend).
 
 ## Estrutura
 
@@ -54,12 +54,21 @@ Abra http://localhost:3000. O endereço redireciona para `/it` (italiano é o id
 
 Os slugs ficam em `src/i18n/config.ts`. O `src/proxy.ts` faz a tradução de slug → pasta interna (`src/app/[lang]/<chave>`).
 
+## Formulários
+
+Todos os formulários enviam os dados para `POST /api/forms`, que manda um e-mail pela Resend para `info@labellezzadistareinpiedi.org` (destinatário e remetente em `src/app/api/forms/route.ts`, conteúdo em `src/lib/form-email.ts`).
+
+A chave `RESEND_API_KEY` fica no `.dev.vars` (local) e nos secrets do Worker (produção):
+
+```bash
+npx wrangler secret put RESEND_API_KEY
+```
+
 ## Pendências conhecidas
 
 - Logo: usado o PNG atual (`public/images/logo.png`, fundo verde) dentro de um selo. Substituir por versão com fundo transparente quando houver.
 - Fotos: espaços reservados cinza até recebermos as imagens.
 - Política de Privacidade, Informativa sulla privacy e "Scopri di più sui benefici fiscali": links ainda sem destino.
-- Formulários: envio apenas simulado.
 
 ## Verificação
 

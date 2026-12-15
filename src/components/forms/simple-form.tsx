@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import {
   type FieldErrors,
   type FieldRule,
+  type FormId,
   focusFirstError,
   hasErrors,
   type ValidationMessages,
@@ -13,9 +14,11 @@ import {
 } from "@/lib/forms";
 import { cn } from "@/lib/utils";
 import { type ChoiceOption, RadioField } from "./radio-field";
+import { SubmitError } from "./submit-error";
 import { SuccessMessage } from "./success-message";
 import { TextAreaField } from "./text-area-field";
 import { TextField } from "./text-field";
+import { useFormSubmit } from "./use-form-submit";
 
 export type SimpleFieldSpec =
   | {
@@ -36,19 +39,21 @@ export type SimpleFieldSpec =
     };
 
 type SimpleFormProps = {
+  form: FormId;
   idPrefix: string;
   fields: readonly SimpleFieldSpec[];
   submitLabel: string;
   successMessage: string;
-  messages: ValidationMessages;
+  messages: ValidationMessages & { sending: string; sendError: string };
   className?: string;
 };
 
 /**
  * Formulário simples (Contato, Parceiros): todos os campos obrigatórios,
- * envio simulado e mensagem de confirmação no lugar dos campos.
+ * envio por e-mail e mensagem de confirmação no lugar dos campos.
  */
 export function SimpleForm({
+  form: formId,
   idPrefix,
   fields,
   submitLabel,
@@ -58,9 +63,9 @@ export function SimpleForm({
 }: SimpleFormProps) {
   const [choices, setChoices] = useState<Record<string, string>>({});
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [sent, setSent] = useState(false);
+  const { status, submit } = useFormSubmit(formId);
 
-  if (sent)
+  if (status === "sent")
     return <SuccessMessage title={successMessage} className={className} />;
 
   const rules: FieldRule[] = fields
@@ -74,7 +79,8 @@ export function SimpleForm({
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const form = event.currentTarget;
-    const nextErrors = validateFields(new FormData(form), rules, messages);
+    const data = new FormData(form);
+    const nextErrors = validateFields(data, rules, messages);
     for (const field of fields) {
       if (field.kind === "radio" && !choices[field.name]) {
         nextErrors[field.name] = messages.required;
@@ -85,8 +91,8 @@ export function SimpleForm({
       focusFirstError(form, nextErrors);
       return;
     }
-    // Envio ainda não implementado: apenas simula o sucesso.
-    setSent(true);
+    for (const [name, value] of Object.entries(choices)) data.set(name, value);
+    void submit(data);
   };
 
   return (
@@ -159,14 +165,18 @@ export function SimpleForm({
             return null;
         }
       })}
-      <div className="sm:col-span-2">
+      <div className="flex flex-col items-start gap-3 sm:col-span-2">
+        {status === "error" ? (
+          <SubmitError message={messages.sendError} />
+        ) : null}
         <Button
           type="submit"
+          disabled={status === "sending"}
           variant="forest"
           size="cta"
           className="w-full sm:w-auto"
         >
-          {submitLabel}
+          {status === "sending" ? messages.sending : submitLabel}
         </Button>
       </div>
     </form>

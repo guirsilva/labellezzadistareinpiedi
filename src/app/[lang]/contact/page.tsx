@@ -23,10 +23,16 @@ export default async function ContactPage({ params }: LangParams) {
           {contact.formTitle}
         </h2>
         <SimpleForm
+          form="contact"
           idPrefix="contato"
           submitLabel={contact.submit}
           successMessage={contact.success}
-          messages={{ required: ui.required, invalidEmail: ui.invalidEmail }}
+          messages={{
+            required: ui.required,
+            invalidEmail: ui.invalidEmail,
+            sending: ui.sending,
+            sendError: ui.sendError,
+          }}
           fields={[
             {
               kind: "text",

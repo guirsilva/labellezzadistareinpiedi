@@ -69,10 +69,16 @@ export default async function PartnersPage({ params }: LangParams) {
         <Reveal className={pageWidth}>
           <SimpleForm
             className="max-w-[850px]"
+            form="partners"
             idPrefix="parceria"
             submitLabel={form.submit}
             successMessage={form.success}
-            messages={{ required: ui.required, invalidEmail: ui.invalidEmail }}
+            messages={{
+              required: ui.required,
+              invalidEmail: ui.invalidEmail,
+              sending: ui.sending,
+              sendError: ui.sendError,
+            }}
             fields={[
               {
                 kind: "text",

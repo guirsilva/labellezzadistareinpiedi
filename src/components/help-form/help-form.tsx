@@ -3,7 +3,9 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { ConsentCheckbox } from "@/components/forms/consent-checkbox";
+import { SubmitError } from "@/components/forms/submit-error";
 import { SuccessMessage } from "@/components/forms/success-message";
+import { useFormSubmit } from "@/components/forms/use-form-submit";
 import { Prose } from "@/components/shared/prose";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
@@ -35,6 +37,8 @@ type HelpFormProps = {
     | "selectAtLeastOne"
     | "otherPlaceholder"
     | "optional"
+    | "sending"
+    | "sendError"
   >;
 };
 
@@ -54,7 +58,7 @@ function scrollIntoViewRespectingMotion(element: HTMLElement | null) {
 
 /**
  * Formulário "Preciso de ajuda": introdução → 5 etapas (uma por vez) → confirmação.
- * O envio é apenas simulado nesta versão.
+ * As respostas são enviadas por e-mail à Fundação.
  */
 export function HelpForm({ texts, ui }: HelpFormProps) {
   const [mode, setMode] = useState<Mode>("intro");
@@ -62,6 +66,7 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
   const [values, setValues] = useState<HelpFormValues>(initialValues);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [consent, setConsent] = useState(false);
+  const { status, submit } = useFormSubmit("help");
 
   const rootRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -102,7 +107,7 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
     return true;
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!validateCurrent()) return;
     if (step < TOTAL_STEPS) {
@@ -110,8 +115,11 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
       return;
     }
     if (!consent) return;
-    // Envio ainda não implementado: apenas simula o sucesso.
-    goTo("sent");
+    const data = new FormData();
+    for (const [key, value] of Object.entries(values)) {
+      for (const item of [value].flat()) data.append(key, item);
+    }
+    if (await submit(data)) goTo("sent");
   };
 
   const handleBack = () => {
@@ -185,6 +193,7 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
             <button
               type="button"
               onClick={handleBack}
+              disabled={status === "sending"}
               aria-label={ui.previousStep}
               className="flex size-11 shrink-0 items-center justify-center rounded-full border border-forest/20 text-forest transition-colors hover:border-forest hover:bg-forest hover:text-cream focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
             >
@@ -243,7 +252,10 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
             ) : null}
           </div>
 
-          <div className="mt-10 flex justify-end">
+          <div className="mt-10 flex flex-col items-end gap-3">
+            {step === TOTAL_STEPS && status === "error" ? (
+              <SubmitError message={ui.sendError} />
+            ) : null}
             {step < TOTAL_STEPS ? (
               <Button
                 type="submit"
@@ -259,10 +271,10 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
                 type="submit"
                 variant="forest"
                 size="cta"
-                disabled={!consent}
+                disabled={!consent || status === "sending"}
                 className="w-full sm:w-auto"
               >
-                {texts.submit}
+                {status === "sending" ? ui.sending : texts.submit}
               </Button>
             )}
           </div>

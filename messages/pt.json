@@ -34,6 +34,8 @@
     "selectAtLeastOne": "Selecione ao menos uma opção",
     "otherPlaceholder": "Qual?",
     "optional": "Opcional",
+    "sending": "Enviando…",
+    "sendError": "Não foi possível enviar. Tente novamente em alguns instantes.",
     "photoOf": "Foto de {name}",
     "notFoundTitle": "Página não encontrada",
     "backHome": "Voltar para a Home"
@@ -191,7 +193,7 @@
   },
   "footer": {
     "name": "Fondazione La Bellezza di Stare in Piedi ETS",
-    "email": "labellezzadistareinpiedi@gmail.com",
+    "email": "info@labellezzadistareinpiedi.org",
     "instagram": "@labellezzadistareinpiedi",
     "privacy": "Política de Privacidade & Cookies",
     "transparency": "Transparência",
@@ -292,7 +294,10 @@
           "required": "Campo obbligatorio",
           "invalidEmail": "Inserisci un indirizzo e-mail valido",
           "chooseFile": "Scegli file",
-          "noFile": "Nessun file selezionato"
+          "noFile": "Nessun file selezionato",
+          "invalidFile": "Allega un’immagine o un PDF di massimo 10 MB",
+          "sending": "Invio in corso…",
+          "sendError": "Non è stato possibile inviare. Riprova tra qualche istante."
         }
       },
       "tax": {

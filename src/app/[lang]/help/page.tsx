@@ -23,6 +23,8 @@ export default async function HelpPage({ params }: LangParams) {
             selectAtLeastOne: ui.selectAtLeastOne,
             otherPlaceholder: ui.otherPlaceholder,
             optional: ui.optional,
+            sending: ui.sending,
+            sendError: ui.sendError,
           }}
         />
       </div>

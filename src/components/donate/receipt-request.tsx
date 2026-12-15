@@ -3,15 +3,19 @@
 import { type FormEvent, useState } from "react";
 import { ConsentCheckbox } from "@/components/forms/consent-checkbox";
 import { FileField } from "@/components/forms/file-field";
+import { SubmitError } from "@/components/forms/submit-error";
 import { SuccessMessage } from "@/components/forms/success-message";
 import { TextField } from "@/components/forms/text-field";
+import { useFormSubmit } from "@/components/forms/use-form-submit";
 import { Button } from "@/components/ui/button";
 import type { Dictionary } from "@/i18n/dictionaries";
 import {
+  ATTACHMENT_MAX_BYTES,
   type FieldErrors,
   type FieldRule,
   focusFirstError,
   hasErrors,
+  isAcceptedAttachment,
   validateFields,
   withoutError,
 } from "@/lib/forms";
@@ -30,14 +34,14 @@ const rules: FieldRule[] = [
   { name: "date", required: true },
 ];
 
-/** Botão "Richiedi la ricevuta" que abre um formulário curto (envio simulado). */
+/** Botão "Richiedi la ricevuta" que abre um formulário curto, enviado por e-mail. */
 export function ReceiptRequest({ ctaLabel, form }: ReceiptRequestProps) {
   const [open, setOpen] = useState(false);
   const [consent, setConsent] = useState(false);
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [sent, setSent] = useState(false);
+  const { status, submit } = useFormSubmit("receipt");
 
-  if (sent) {
+  if (status === "sent") {
     return (
       <SuccessMessage
         title={form.success.title}
@@ -65,18 +69,22 @@ export function ReceiptRequest({ ctaLabel, form }: ReceiptRequestProps) {
     event.preventDefault();
     if (!consent) return;
     const formElement = event.currentTarget;
-    const nextErrors = validateFields(
-      new FormData(formElement),
-      rules,
-      form.ui,
-    );
+    const data = new FormData(formElement);
+    const nextErrors = validateFields(data, rules, form.ui);
+    const file = data.get("attachment");
+    if (
+      file instanceof File &&
+      file.size > 0 &&
+      (file.size > ATTACHMENT_MAX_BYTES || !isAcceptedAttachment(file))
+    ) {
+      nextErrors.attachment = form.ui.invalidFile;
+    }
     setErrors(nextErrors);
     if (hasErrors(nextErrors)) {
       focusFirstError(formElement, nextErrors);
       return;
     }
-    // Envio ainda não implementado: apenas simula o sucesso.
-    setSent(true);
+    void submit(data);
   };
 
   const { fields } = form;
@@ -150,6 +158,7 @@ export function ReceiptRequest({ ctaLabel, form }: ReceiptRequestProps) {
         chooseLabel={form.ui.chooseFile}
         emptyLabel={form.ui.noFile}
         accept="image/*,application/pdf"
+        error={errors.attachment}
       />
       <ConsentCheckbox
         id="ricevuta-consent"
@@ -157,14 +166,15 @@ export function ReceiptRequest({ ctaLabel, form }: ReceiptRequestProps) {
         checked={consent}
         onCheckedChange={setConsent}
       />
+      {status === "error" ? <SubmitError message={form.ui.sendError} /> : null}
       <Button
         type="submit"
         variant="forest"
         size="cta"
-        disabled={!consent}
+        disabled={!consent || status === "sending"}
         className="w-full sm:w-auto sm:self-start"
       >
-        {form.submit}
+        {status === "sending" ? form.ui.sending : form.submit}
       </Button>
     </form>
   );
