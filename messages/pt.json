@@ -46,7 +46,7 @@
       "titleAccent": "seguir em frente.",
       "lead": "A La Bellezza doa **próteses a pessoas amputadas no Brasil** e apoia sua reabilitação.",
       "ctaSupport": "Apoiar a Fundação",
-      "ctaStories": "Conheça as histórias",
+      "ctaStories": "Histórias que já apoiamos",
       "mobileTitleLines": [
         "Da Itália",
         "ao Brasil,",
@@ -375,7 +375,7 @@
     "afterDonation": {
       "title": "O que acontece depois da doação?",
       "text": "Sua doação se soma a outras contribuições para que mais pessoas possam receber uma prótese no Brasil. Quando um atendimento é aprovado, a Fundação **paga diretamente à clínica**. É lá que a pessoa faz a avaliação, recebe a prótese e conta com apoio para **os ajustes e a reabilitação**.",
-      "cta": "Conheça as histórias"
+      "cta": "Histórias que já apoiamos"
     },
     "thanks": {
       "title": "Obrigado",
@@ -450,7 +450,7 @@
     "after": {
       "title": "Depois da entrega",
       "text": "Acompanhamos a **adaptação, a reabilitação e os próximos passos**. Cada história é compartilhada de acordo com as autorizações da pessoa atendida.",
-      "cta": "Conheça as histórias"
+      "cta": "Histórias que já apoiamos"
     },
     "tax": {
       "title": "Doações com benefício fiscal",

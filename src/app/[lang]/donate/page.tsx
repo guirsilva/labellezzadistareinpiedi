@@ -77,7 +77,7 @@ export default async function DonatePage({ params }: LangParams) {
                 asChild
                 variant="forest"
                 size="cta"
-                className="mt-5 max-[720px]:hidden"
+                className="mt-5 hidden min-[721px]:inline-flex"
               >
                 <Link href={href(locale, "stories")}>{afterDonation.cta}</Link>
               </Button>

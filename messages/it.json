@@ -46,7 +46,7 @@
       "titleAccent": "andare avanti.",
       "lead": "La Bellezza **dona protesi alle persone amputate in Brasile** e ne sostiene la riabilitazione.",
       "ctaSupport": "Sostieni la Fondazione",
-      "ctaStories": "Scopri le storie",
+      "ctaStories": "Storie che abbiamo sostenuto",
       "mobileTitleLines": [
         "Dall’Italia",
         "al Brasile,",
@@ -374,7 +374,7 @@
     "afterDonation": {
       "title": "Cosa succede dopo la donazione?",
       "text": "La tua donazione si unisce alle altre per permettere a più persone in Brasile di ricevere una protesi. Quando un percorso viene approvato, la Fondazione **paga direttamente la clinica**. Qui la persona viene valutata, riceve la protesi e trova sostegno per **gli adattamenti e la riabilitazione**.",
-      "cta": "Scopri le storie"
+      "cta": "Storie che abbiamo sostenuto"
     },
     "thanks": {
       "title": "Grazie",
@@ -449,7 +449,7 @@
     "after": {
       "title": "Dopo la consegna",
       "text": "Seguiamo **l’adattamento, la riabilitazione e i passi successivi**. Ogni storia viene condivisa nel rispetto delle autorizzazioni della persona interessata.",
-      "cta": "Scopri le storie"
+      "cta": "Storie che abbiamo sostenuto"
     },
     "tax": {
       "title": "Donazioni con benefici fiscali",

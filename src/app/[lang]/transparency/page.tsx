@@ -100,7 +100,7 @@ export default async function TransparencyPage({ params }: LangParams) {
           asChild
           variant="forest"
           size="cta"
-          className="mt-4 max-[720px]:hidden"
+          className="mt-4 hidden min-[721px]:inline-flex"
         >
           <Link href={href(locale, "stories")}>{after.cta}</Link>
         </Button>
