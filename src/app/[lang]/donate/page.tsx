@@ -15,7 +15,7 @@ export function generateMetadata({ params }: LangParams) {
 }
 
 const endingGrid =
-  "grid items-start gap-4 py-[clamp(36px,5vw,72px)] md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-[clamp(28px,5vw,84px)]";
+  "grid items-start gap-4 py-[clamp(36px,5vw,72px)] min-[701px]:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] min-[701px]:gap-[clamp(28px,5vw,84px)]";
 const endingTitle =
   "text-[clamp(26px,6.9vw,34px)] leading-[1.12] tracking-[-0.045em] min-[721px]:text-[clamp(2rem,3.4vw,3.2rem)] min-[721px]:leading-[1.06] min-[721px]:tracking-[-0.055em]";
 const endingText =
@@ -34,7 +34,7 @@ export default async function DonatePage({ params }: LangParams) {
         <div className={pageWidth}>
           <div className="animate-reveal">
             <h1
-              className={`${pageTitleClass} max-w-[16ch] max-[720px]:mx-auto max-[720px]:text-center`}
+              className={`${pageTitleClass} max-w-[min(16ch,660px)] max-[720px]:mx-auto max-[720px]:text-center`}
             >
               {donate.title}
             </h1>
@@ -95,7 +95,9 @@ export default async function DonatePage({ params }: LangParams) {
                 {thanks.accent}
               </em>
             </h2>
-            <p className={`${endingText} mx-auto`}>{thanks.text}</p>
+            <p className={`${endingText} mx-auto max-w-[52ch]`}>
+              {thanks.text}
+            </p>
           </section>
         </Reveal>
       </div>

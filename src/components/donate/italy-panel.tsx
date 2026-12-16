@@ -15,7 +15,8 @@ export function groupIban(iban: string) {
   return iban.replace(/(.{4})/g, "$1 ").trim();
 }
 
-const cardClass = "rounded-3xl border border-border bg-card p-6 sm:p-8";
+const cardClass =
+  "rounded-3xl border border-border bg-card p-[18px] min-[721px]:p-8";
 const titleClass = "font-heading text-2xl leading-snug text-forest sm:text-3xl";
 
 export function ItalyPanel({ content }: ItalyPanelProps) {
@@ -24,7 +25,7 @@ export function ItalyPanel({ content }: ItalyPanelProps) {
   return (
     <div lang="it" className="flex flex-col gap-5 sm:gap-6">
       {/* 1. Dados + copiar */}
-      <div className="relative overflow-hidden rounded-3xl bg-forest p-6 text-cream sm:p-8">
+      <div className="relative overflow-hidden rounded-3xl bg-forest p-[18px] text-cream min-[721px]:p-8">
         <span
           aria-hidden="true"
           className="absolute top-0 left-6 h-1 w-14 bg-gold sm:left-8"
@@ -69,7 +70,7 @@ export function ItalyPanel({ content }: ItalyPanelProps) {
       </div>
 
       {/* 4. Benefícios fiscais */}
-      <div className="rounded-3xl border border-sage/40 bg-sage/10 p-6 sm:p-8">
+      <div className="rounded-3xl border border-sage/40 bg-sage/10 p-[18px] min-[721px]:p-8">
         <h2 className={titleClass}>{tax.title}</h2>
         <p className="mt-3 text-lg leading-relaxed font-medium text-forest">
           {tax.lead}

@@ -11,7 +11,7 @@ export function generateMetadata({ params }: LangParams) {
 const PROFILES_ID = "perfis";
 
 const wrap =
-  "mx-auto w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] sm:w-[89%]";
+  "mx-auto w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] min-[721px]:w-[90%] min-[951px]:w-[89%]";
 
 export default async function SponsorPage({ params }: LangParams) {
   const locale = await resolveLocale(params);
@@ -36,10 +36,10 @@ export default async function SponsorPage({ params }: LangParams) {
               {sponsor.accent}
             </em>
           </h1>
-          <p className="mt-2.5 mb-5 max-w-[43ch] text-base leading-[1.55] text-[#495d50] [text-wrap:pretty] min-[721px]:mx-auto min-[721px]:mt-0 min-[721px]:mb-6 min-[721px]:max-w-[64ch] min-[721px]:text-[inherit] min-[721px]:leading-[1.6] min-[721px]:[text-wrap:balance]">
+          <p className="mt-2.5 mb-5 max-w-[43ch] text-base leading-[1.55] text-[#495d50] [text-wrap:pretty] min-[721px]:mx-auto min-[721px]:mt-0 min-[721px]:mb-6 min-[721px]:max-w-[64ch] min-[721px]:text-[17px] min-[721px]:leading-[1.6] min-[721px]:[text-wrap:balance]">
             <Markup
               text={sponsor.lead}
-              strongClassName="font-[650] text-forest min-[721px]:font-[inherit] min-[721px]:text-[inherit]"
+              strongClassName="font-[650] text-forest min-[721px]:font-normal min-[721px]:text-inherit"
             />
           </p>
           <Button asChild variant="forest" size="cta">
@@ -51,7 +51,7 @@ export default async function SponsorPage({ params }: LangParams) {
       {/* Perfis em desenvolvimento: ver components/sponsor/sponsor-profiles.tsx */}
       <section
         id={PROFILES_ID}
-        className={`${wrap} scroll-mt-6 py-[42px] text-center sm:py-[82px]`}
+        className={`${wrap} scroll-mt-6 py-[42px] text-center min-[721px]:py-[82px]`}
       >
         <Reveal>
           <h2 className="m-0 text-[clamp(1.8rem,4vw,3rem)] tracking-[-0.045em] text-forest">

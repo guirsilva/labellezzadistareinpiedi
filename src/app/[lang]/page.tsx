@@ -16,7 +16,7 @@ export default async function HomePage({ params }: LangParams) {
   const { home } = getDictionary(locale);
 
   return (
-    <>
+    <div className="natural-wrap contents">
       <Hero
         locale={locale}
         hero={home.hero}
@@ -27,6 +27,6 @@ export default async function HomePage({ params }: LangParams) {
       <Origin content={home.origin} />
       <HowWeHelp locale={locale} content={home.howWeHelp} />
       <Impact locale={locale} content={home.impact} />
-    </>
+    </div>
   );
 }

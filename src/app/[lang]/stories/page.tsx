@@ -48,23 +48,23 @@ export default async function StoriesPage({ params }: LangParams) {
   );
 
   return (
-    <div className="pt-7 pb-[52px] sm:pt-[52px] sm:pb-[70px]">
-      <div className="mx-auto w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] sm:w-[89%]">
-        <h1 className="mb-[22px] animate-reveal text-center text-[min(6.2vw,44px)] leading-[1.07] tracking-[-0.06em] whitespace-nowrap min-[721px]:mb-[26px] min-[721px]:text-[min(6vw,85px)] min-[721px]:leading-[1.08]">
+    <div className="natural-wrap pt-7 pb-[52px] min-[721px]:pt-[52px] min-[721px]:pb-[70px]">
+      <div className="mx-auto w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] min-[721px]:w-[90%] min-[951px]:w-[89%]">
+        <h1 className="mb-[22px] animate-reveal text-center text-[clamp(17px,6.35vw,36px)] leading-[1.07] tracking-[-0.045em] whitespace-nowrap min-[721px]:mb-[26px] min-[721px]:text-[clamp(50px,6vw,85px)] min-[721px]:leading-[1.08] min-[721px]:tracking-[-0.06em]">
           {stories.title}
         </h1>
       </div>
 
       <StoriesReel people={reel} />
 
-      <div className="mx-auto mt-[clamp(24px,4vw,64px)] w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1020px] sm:w-[89%]">
+      <div className="mx-auto mt-[clamp(24px,4vw,64px)] w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1020px] min-[721px]:w-[90%] min-[951px]:w-[89%]">
         {people.map((person) => (
           <article
             key={person.name}
             id={person.anchor}
-            className="scroll-mt-5 border-b border-line py-[26px] min-[721px]:py-8 md:grid md:grid-cols-[minmax(170px,0.68fr)_1.3fr] md:items-center md:gap-[7%] md:py-[55px]"
+            className="scroll-mt-5 border-b border-line py-[26px] min-[671px]:grid min-[671px]:grid-cols-[minmax(170px,0.68fr)_1.3fr] min-[671px]:items-center min-[671px]:gap-[7%] min-[721px]:py-[55px]"
           >
-            <Reveal className="mb-4 w-[min(58%,205px)] min-[721px]:mb-5 min-[721px]:w-[min(100%,300px)] md:mb-0 md:w-full">
+            <Reveal className="mb-4 w-[min(58%,205px)] min-[721px]:mb-0 min-[721px]:w-full">
               {person.photo ? (
                 <span className="relative block aspect-[4/5] max-h-[420px] overflow-hidden rounded-md bg-placeholder">
                   <Image
@@ -72,7 +72,7 @@ export default async function StoriesPage({ params }: LangParams) {
                     unoptimized
                     alt={format(ui.photoOf, { name: person.name })}
                     fill
-                    sizes="(min-width: 768px) 340px, 300px"
+                    sizes="(min-width: 721px) 340px, 205px"
                     className="object-cover object-top"
                   />
                 </span>
@@ -85,7 +85,7 @@ export default async function StoriesPage({ params }: LangParams) {
               {person.paragraphs.map((paragraph) => (
                 <p
                   key={paragraph}
-                  className="mb-[0.85em] max-w-[760px] text-[0.953125rem] leading-[1.62] text-[#405647] min-[721px]:my-[15px] min-[721px]:text-base min-[721px]:leading-relaxed"
+                  className="mb-[0.85em] max-w-[760px] text-base leading-[1.55] text-[#405647] min-[721px]:my-[15px] min-[721px]:text-[17px]"
                 >
                   <Markup
                     text={paragraph}
@@ -99,7 +99,7 @@ export default async function StoriesPage({ params }: LangParams) {
                   href={person.invoiceHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block text-[0.953125rem] text-forest underline decoration-gold underline-offset-4 transition-colors hover:text-sage min-[721px]:text-base"
+                  className="inline-block text-base text-forest underline decoration-gold underline-offset-4 transition-colors hover:text-sage min-[721px]:text-[17px]"
                 >
                   <Markup
                     text={person.invoice}
@@ -111,8 +111,8 @@ export default async function StoriesPage({ params }: LangParams) {
           </article>
         ))}
 
-        <Reveal className="flex flex-col items-start gap-6 pt-10 sm:flex-row sm:items-center sm:gap-10 sm:pt-16">
-          <h2 className="max-w-[28ch] text-[clamp(22px,2.4vw,30px)] font-normal tracking-[-0.03em] text-ink-muted">
+        <Reveal className="flex flex-col items-start gap-6 pt-10 min-[721px]:flex-row min-[721px]:items-center min-[721px]:gap-10 min-[721px]:pt-16">
+          <h2 className="max-w-[23ch] text-[clamp(26px,6.9vw,34px)] font-normal leading-[1.12] tracking-[-0.045em] min-[721px]:max-w-none min-[721px]:text-[clamp(22px,2.4vw,30px)] min-[721px]:leading-[1.09] min-[721px]:tracking-[-0.03em] text-ink-muted">
             {stories.follow.title}
           </h2>
           <Link

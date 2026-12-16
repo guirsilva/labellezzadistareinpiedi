@@ -152,10 +152,10 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
               paragraphs={texts.intro.paragraphs}
               size="lg"
               strongClassName={helpStrong}
-              className="max-w-[64ch] gap-[0.8rem] text-forest/85 max-sm:text-base max-sm:leading-[1.55]"
+              className="max-w-[712px] gap-[0.8rem] text-base text-forest/85 max-[720px]:leading-[1.55] sm:text-base min-[45.0625rem]:text-xl"
             />
           </div>
-          <div className="relative overflow-hidden rounded-[14px] border border-border bg-card p-[18px] min-[721px]:rounded-3xl min-[721px]:p-6 sm:p-8">
+          <div className="relative overflow-hidden rounded-[14px] border border-border bg-card p-[18px] min-[721px]:rounded-3xl min-[721px]:p-8">
             <span
               aria-hidden="true"
               className="absolute top-0 left-6 h-1 w-14 bg-gold sm:left-8"
@@ -166,7 +166,7 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
             <Prose
               paragraphs={texts.before.paragraphs}
               strongClassName={helpStrong}
-              className="mt-4 max-w-[76ch] gap-3 text-left text-forest/85 [&_p]:leading-[1.65] [&_p]:[text-wrap:wrap] max-sm:[&_p]:leading-[1.55]"
+              className="mt-4 max-w-[76ch] gap-3 text-left text-forest/85 sm:text-base min-[45.0625rem]:text-[1.0625rem] min-[721px]:[&_p]:leading-[1.65] min-[721px]:[&_p]:[text-wrap:wrap] max-[720px]:[&_p]:leading-[1.55]"
             />
           </div>
           <Button
@@ -187,7 +187,7 @@ export function HelpForm({ texts, ui }: HelpFormProps) {
           ref={formRef}
           noValidate
           onSubmit={handleSubmit}
-          className="rounded-[14px] border border-border bg-card p-[18px] shadow-sm shadow-forest/5 min-[721px]:rounded-3xl sm:p-8"
+          className="rounded-[14px] border border-border bg-card p-5 shadow-sm shadow-forest/5 min-[721px]:rounded-3xl sm:p-8"
         >
           <div className="flex items-center gap-4">
             <button

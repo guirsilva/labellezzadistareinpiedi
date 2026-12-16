@@ -19,7 +19,7 @@ export function Origin({ content }: OriginProps) {
     <section
       id="bia"
       aria-labelledby="italia-brasil"
-      className="mx-auto w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] py-[42px] sm:w-[89%] sm:py-[82px]"
+      className="mx-auto w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] py-[42px] min-[721px]:w-[90%] min-[951px]:w-[89%] min-[721px]:py-[82px]"
     >
       <div className="mx-auto grid max-w-[970px] items-center gap-5 min-[621px]:grid-cols-[minmax(0,1fr)_minmax(180px,278px)] min-[621px]:gap-[clamp(28px,6vw,90px)]">
         <Reveal>
@@ -27,7 +27,7 @@ export function Origin({ content }: OriginProps) {
           <h2 id="italia-brasil" className={`${sectionTitleClass} mb-5`}>
             <Markup text={content.title} />
           </h2>
-          <div className="flex max-w-[55ch] flex-col gap-[0.85em] leading-[1.55] text-forest min-[721px]:text-ink-muted">
+          <div className="flex max-w-[55ch] flex-col gap-[0.85em] leading-[1.55] text-forest min-[721px]:text-[17px] min-[721px]:text-ink-muted">
             {content.paragraphs.map((paragraph) => (
               <p key={paragraph}>
                 <Markup

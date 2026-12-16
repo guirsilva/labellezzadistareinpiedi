@@ -122,6 +122,10 @@
     text-wrap: pretty;
     hyphens: manual;
   }
+  /* Home e Histórias: quebra de linha natural do navegador, como na prévia */
+  .natural-wrap :is(h1, h2, h3, p, li, blockquote) {
+    text-wrap: wrap;
+  }
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -351,6 +355,10 @@ giro-protese {
   }
   .opening-mtitle > span {
     white-space: nowrap;
+  }
+  /* o destaque pode quebrar ("di andare / avanti."), como na prévia */
+  .opening-mtitle em {
+    white-space: normal;
   }
   .opening-lead {
     display: none;

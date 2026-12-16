@@ -35,7 +35,7 @@ export default async function TransparencyPage({ params }: LangParams) {
 
       <EditorialSection id="quem-somos" title={official.title}>
         <p className={editorialText}>{official.name}</p>
-        <dl className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 min-[721px]:gap-6 md:grid-cols-4">
+        <dl className="mt-5 grid grid-cols-2 gap-x-3 gap-y-4 min-[721px]:gap-6 min-[721px]:grid-cols-4">
           {official.items.map((item) => (
             <div key={item.label}>
               <dt className="text-sm text-[#526555]">{item.label}</dt>
@@ -61,7 +61,7 @@ export default async function TransparencyPage({ params }: LangParams) {
 
       <EditorialSection id="percurso" title={journey.title}>
         <ol
-          className={`${mobileCarousel} mt-6 min-[721px]:grid-cols-2 min-[721px]:gap-x-[18px] min-[721px]:gap-y-5 md:grid-cols-3 md:gap-x-[clamp(20px,3vw,44px)] md:gap-y-6`}
+          className={`${mobileCarousel} mt-6 min-[721px]:grid-cols-3 min-[721px]:gap-x-[clamp(20px,3vw,44px)] min-[721px]:gap-y-6`}
         >
           {journey.steps.map((step, index) => (
             <li key={step.title} className={`${mobileCard} min-w-0`}>
@@ -73,7 +73,7 @@ export default async function TransparencyPage({ params }: LangParams) {
                   >
                     {index + 1}
                   </span>
-                  <h3 className="min-w-0 text-lg leading-[1.25] tracking-[-0.035em] [overflow-wrap:break-word] min-[721px]:text-[clamp(1.18rem,1.65vw,1.5rem)] min-[721px]:leading-[1.16]">
+                  <h3 className="min-w-0 text-[clamp(1.18rem,1.65vw,1.5rem)] leading-[1.25] tracking-[-0.035em] [overflow-wrap:break-word] min-[721px]:leading-[1.16]">
                     {step.title}
                   </h3>
                 </div>

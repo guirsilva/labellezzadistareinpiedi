@@ -36,12 +36,12 @@ export default async function PartnersPage({ params }: LangParams) {
 
         <EditorialSection id="formas-de-apoiar" title={ways.title}>
           <div
-            className={`${mobileCarousel} mt-1 min-[721px]:mt-0 md:grid-cols-3 md:gap-6`}
+            className={`${mobileCarousel} mt-1 min-[721px]:mt-0 min-[721px]:grid-cols-3 min-[721px]:gap-6`}
           >
             {ways.options.map((option) => (
               <article
                 key={option.title}
-                className={`${mobileCard} min-[721px]:border-t min-[721px]:border-[#cad3c5] min-[721px]:py-[15px] md:py-5`}
+                className={`${mobileCard} min-[721px]:border-t min-[721px]:border-[#cad3c5] min-[721px]:py-5`}
               >
                 <h3 className="text-lg leading-[1.25] min-[721px]:text-[clamp(20px,1.8vw,27px)] min-[721px]:leading-[1.09]">
                   {option.title}

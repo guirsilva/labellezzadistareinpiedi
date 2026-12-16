@@ -14,13 +14,15 @@ type HowWeHelpProps = {
 export function HowWeHelp({ locale, content }: HowWeHelpProps) {
   return (
     <section aria-labelledby="como-ajudamos" className="bg-soft">
-      <div className="mx-auto grid w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] items-start gap-[23px] py-[42px] sm:w-[89%] sm:py-[82px] md:grid-cols-2 md:gap-[9%] [&>*]:min-w-0">
-        <Reveal className="md:sticky md:top-[70px]">
+      <div className="mx-auto grid w-[calc(100%-2*clamp(24px,8vw,44px))] max-w-[1240px] items-start gap-[23px] py-[42px] min-[721px]:w-[90%] min-[951px]:w-[89%] min-[721px]:py-[82px] min-[721px]:grid-cols-2 min-[721px]:gap-[9%] [&>*]:min-w-0">
+        <Reveal className="min-[721px]:sticky min-[721px]:top-[70px]">
           <Kicker>{content.kicker}</Kicker>
           <h2 id="como-ajudamos" className={sectionTitleClass}>
             {content.title}
           </h2>
-          <p className="mt-[13px] text-ink-muted">{content.text}</p>
+          <p className="mt-[13px] text-ink-muted min-[721px]:text-[17px] min-[721px]:leading-[1.55]">
+            {content.text}
+          </p>
           <Button
             asChild
             variant="forest"
@@ -48,7 +50,7 @@ export function HowWeHelp({ locale, content }: HowWeHelpProps) {
                 <h3 className="text-lg leading-[1.25] tracking-[-0.035em] min-[721px]:text-[25px] min-[721px]:leading-[1.18]">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-ink-muted min-[721px]:mt-[13px]">
+                <p className="mt-2 text-ink-muted min-[721px]:mt-[13px] min-[721px]:text-[17px] min-[721px]:leading-[1.55]">
                   {step.text}
                 </p>
               </Reveal>

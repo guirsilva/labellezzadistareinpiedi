@@ -46,7 +46,7 @@ export function Footer({ locale, dict }: FooterProps) {
       <div className="mx-auto grid w-full max-w-[42rem] gap-6 px-5 pt-10 pb-[42px] lg:max-w-6xl lg:grid-cols-[1.3fr_1fr_auto] lg:gap-12 lg:px-6 lg:py-12">
         <div className="flex flex-col gap-5">
           <BrandLockup alt={ui.logoAlt} tone="dark" />
-          <p className="text-sm leading-[1.65] text-[#d5ded3] lg:text-[13px] lg:leading-relaxed lg:text-[#d1dbce]">
+          <p className="text-sm leading-[1.65] [text-wrap:wrap] text-[#d5ded3] lg:text-[13px] lg:leading-relaxed lg:text-[#d1dbce]">
             {footer.name}
             <br />
             {footer.addressLine}
